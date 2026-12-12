@@ -27,27 +27,82 @@
     transition:transform .12s}
   .btn:active{transform:translateY(1px)}
   .btn.on{background:linear-gradient(180deg,#c83243,#94192a);color:#fff6d8}
+  .btn:disabled,.btn.off{opacity:.42;cursor:default}
+
+  /* 顶部：布阵进度 */
+  .step{display:flex;align-items:center;gap:8px;justify-content:center;
+    margin:0 0 8px;font-size:11px;letter-spacing:1px;color:#e8c98a}
+  .step .track{width:150px;height:5px;border-radius:3px;overflow:hidden;
+    background:rgba(0,0,0,.34);border:1px solid rgba(217,178,92,.35)}
+  .step .fill{height:100%;width:0;background:linear-gradient(90deg,#d4a12f,#ffe9ad);transition:width .18s}
+  .step .now{color:#fff3c8;font-weight:700}
+
   canvas{display:block;touch-action:none}
   .tip{margin-top:8px;font-size:12px;color:#f0d69a;text-align:center;min-height:18px;letter-spacing:1px}
   .legend{margin-top:6px;font-size:11px;color:#d9b878;text-align:center;line-height:1.7}
   .legend b{color:#ffe9ad}
+  .legend .row{margin:2px 0}
+  .legend .k{display:inline-block;min-width:34px;color:#fff3c8;font-weight:700}
+
+  /* 转炮口弹窗：顺时针 / 逆时针 / 取消 */
+  .mask{position:fixed;inset:0;z-index:50;display:none;
+    background:rgba(20,4,8,.62);align-items:center;justify-content:center;padding:16px}
+  .mask.show{display:flex}
+  .modal{width:270px;max-width:100%;border-radius:14px;padding:16px 14px 14px;
+    text-align:center;color:#f6e3b4;
+    background:linear-gradient(180deg,#7d1420,#4a0b13);
+    border:1px solid #d9b25c;
+    box-shadow:0 12px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+  .modal h3{margin:0 0 4px;font-size:15px;letter-spacing:2px;color:#fff3c8}
+  .modal p{margin:0 0 12px;font-size:11px;line-height:1.6;color:#d9b878}
+  .modal .cur{display:inline-block;margin:0 0 12px;padding:3px 10px;border-radius:10px;
+    font-size:11px;color:#ffe9ad;border:1px solid rgba(217,178,92,.5);
+    background:rgba(0,0,0,.22)}
+  .mbtn{display:block;width:100%;margin:6px 0;padding:9px 10px;border-radius:10px;
+    cursor:pointer;font-size:12px;letter-spacing:1px;
+    border:1px solid #d9b25c;color:#ffe9ad;
+    background:linear-gradient(180deg,#8d1b28,#63101a);
+    box-shadow:0 2px 0 rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.16)}
+  .mbtn:active{transform:translateY(1px)}
+  .mbtn.ghost{background:transparent;color:#d9b878;border-color:rgba(217,178,92,.4);
+    box-shadow:none;font-size:11px;padding:6px 10px}
 </style>
 </head>
 <body>
-  <div class="title">兵 棋<small>BINGQI · 10 × 11 · 布阵阶段</small></div>
+  <div class="title">兵 棋<small>BINGQI · 10 × 11 · 布阵 / 开战</small></div>
+
+  <div class="step">
+    <span id="stepTxt">布阵 0/10</span>
+    <span class="track"><span class="fill" id="stepFill"></span></span>
+    <span class="now" id="stepNow">红方 放 元首</span>
+  </div>
+
   <div class="bar">
     <span class="btn on" id="ph">布阵阶段</span>
+    <span class="btn off" id="turn">↻ 转向</span>
     <span class="btn" id="clear">清空</span>
     <span class="btn" id="start">开战</span>
   </div>
   <canvas id="cv" width="620" height="680"></canvas>
   <div class="tip" id="tip">红方先放元首 · 点击己方格子</div>
   <div class="legend">
-    <b>硬上限：每方 1 元首 + 1 步兵 + 1 坦克</b>　·　顺序：<b>红元首 → 黑元首 → 红步兵 → 黑步兵 → 红坦克 → 黑坦克</b><br>
-    <b>元首</b> 上下左右各一格　　<b>步兵</b> 正前／左前／右前各一格<br>
-    <b>坦克</b> 走子＝自身周围 8 格（王）；吃子＝横竖斜任意距离（后），但只有那格有敌子才能过去<br>
-    <b>胜利</b>：先摧毁对方元首，再让<b>两枚己方棋子</b>分别进驻<b>对方两个大本营</b>；<b>元首不得进入大本营</b><br>
-    中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>。其余格子都是普通格。
+    <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮</b>，顺序红黑交替各放一枚</div>
+    <div class="row"><span class="k">大炮</span> <b>一次只朝一个方向</b>（上／右／下／左），这一向<b>无限格</b>射到底：<b>可越过棋子、没有遮挡</b>，空格可走、每个敌子都能打。点「↻ 转向」弹窗自选<b>顺时针／逆时针</b>，一次只转 <b>90°</b>（上转下要两次），<b>耗一回合</b></div>
+    <div class="row"><span class="k">胜利</span> 先摧毁对方元首，再让<b>两枚己方棋子</b>分别进驻<b>对方两个大本营</b>；<b>元首不得进入大本营</b></div>
+    <div class="row"><span class="k">飞机</span> 竖／横两轴双向无限格、<b>遇子即停</b>（敌可吃己不可越）；转向直接对调，不弹窗</div>
+    <div class="row"><span class="k">棋盘</span> 中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>。其余格子都是普通格</div>
+  </div>
+
+  <!-- 大炮转炮口：一次只转 90°，方向由用户选 -->
+  <div class="mask" id="mask">
+    <div class="modal">
+      <h3>转 炮 口</h3>
+      <p>一次只能转 <b>90°</b>（上 ↔ 下 要转两次）<br>选完消耗这一回合</p>
+      <div class="cur" id="curDir">当前朝 上</div>
+      <div class="mbtn" id="mCw">↻ 顺时针 90°</div>
+      <div class="mbtn" id="mCcw">↺ 逆时针 90°</div>
+      <div class="mbtn ghost" id="mCancel">取消（不耗回合）</div>
+    </div>
   </div>
 
 <script>
@@ -56,8 +111,12 @@
    棋子放在【格子中心】，不是网格线交点。
    行 0 在上（黑方），行 10 在下（红方）。
    布阵：红方 6..10 行 / 黑方 0..4 行；第 5 行中立。
-   每方 1 元首 + 1 步兵 + 1 坦克，严格交替：
-   红K → 黑K → 红P → 黑P → 红T → 黑T。
+   每方 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮，严格交替：
+   红K → 黑K → 红P → 黑P → 红T → 黑T → 红F → 黑F → 红C → 黑C。
+   飞机 F：有朝向 d（'V' 竖 / 'H' 横），沿朝向双向无限格飞、遇子即停；转向耗一回合。
+   大炮 C：朝向 d（U/R/D/L），仅该向无限格射到底；红默认 U、黑默认 D。
+           可越过棋子、无遮挡规则（空格可走 / 每个敌子可打 / 己子越过去）。
+           转炮口一次只转 90°，顺时针或逆时针由用户弹窗自选；上转下需两次，耗一回合。
    雷区：第 5 行中间两格（列 4、5）。
    大本营：上下底线左右各一处（列 1..3 与 6..8）。
    ============================================================ */
@@ -75,7 +134,7 @@
 
   function fit() {
     var availW = Math.min(window.innerWidth - 16, 620);
-    var availH = window.innerHeight - 190;
+    var availH = window.innerHeight - 235;
     var s = Math.min(availW / W, availH / H, 1.15);
     cv.style.width = (W * s) + 'px';
     cv.style.height = (H * s) + 'px';
@@ -83,14 +142,19 @@
   window.addEventListener('resize', fit);
 
   var RED = 'red', BLACK = 'black';
+  // 大炮朝向：一次只开放一个方向；转炮口一次转 90°，顺/逆时针用户自选
+  var CANON_DIR = { U: [-1, 0], R: [0, 1], D: [1, 0], L: [0, -1] };
+  var CANON_SEQ = ['U', 'R', 'D', 'L'];   // 顺时针：上 → 右 → 下 → 左 → 上
+  var CANON_TXT = { U: '上', R: '右', D: '下', L: '左' };
+  var modalOpen = false;                  // 转炮口弹窗开着时锁住棋盘点击
   var board = [];
   var phase = 'deploy';
   var turn = RED;
   var sel = null;
   var moves = [];
-  var hand = { red: { K: 1, P: 1, T: 1 }, black: { K: 1, P: 1, T: 1 } };
-  // 硬限制：每方最多 1 元首 + 1 步兵 + 1 坦克，任何途径都不许超出
-  var CAP = { K: 1, P: 1, T: 1 };
+  var hand = { red: { K: 1, P: 1, T: 1, F: 1, C: 1 }, black: { K: 1, P: 1, T: 1, F: 1, C: 1 } };
+  // 硬限制：每方最多 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮，任何途径都不许超出
+  var CAP = { K: 1, P: 1, T: 1, F: 1, C: 1 };
   function countOf(side, t) {
     var n = 0;
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++)
@@ -98,23 +162,35 @@
     return n;
   }
   function canPlace(side, t) { return countOf(side, t) < CAP[t]; }
-  function tName(t) { return t === 'K' ? '元首' : t === 'P' ? '步兵' : '坦克'; }
-  function tSym(t)  { return t === 'K' ? '★'    : t === 'P' ? '▲'    : '◆';    }
+  function tName(t) {
+    return t === 'K' ? '元首' : t === 'P' ? '步兵' : t === 'T' ? '坦克' :
+           t === 'F' ? '飞机' : '大炮';
+  }
+  function tSym(t) {
+    return t === 'K' ? '★' : t === 'P' ? '▲' : t === 'T' ? '◆' :
+           t === 'F' ? '↑' : '※';
+  }
   function enforceCap() {
     ['red', 'black'].forEach(function (s) {
       hand[s].K = Math.max(0, CAP.K - countOf(s, 'K'));
       hand[s].P = Math.max(0, CAP.P - countOf(s, 'P'));
       hand[s].T = Math.max(0, CAP.T - countOf(s, 'T'));
+      hand[s].F = Math.max(0, CAP.F - countOf(s, 'F'));
+      hand[s].C = Math.max(0, CAP.C - countOf(s, 'C'));
     });
   }
-  // 布阵顺序：红元首 → 黑元首 → 红步兵 → 黑步兵 → 红坦克 → 黑坦克
+  // 布阵顺序：… → 红飞机 → 黑飞机 → 红大炮 → 黑大炮
   var DEPLOY_ORDER = [
     { s: RED,   t: 'K' },
     { s: BLACK, t: 'K' },
     { s: RED,   t: 'P' },
     { s: BLACK, t: 'P' },
     { s: RED,   t: 'T' },
-    { s: BLACK, t: 'T' }
+    { s: BLACK, t: 'T' },
+    { s: RED,   t: 'F' },
+    { s: BLACK, t: 'F' },
+    { s: RED,   t: 'C' },
+    { s: BLACK, t: 'C' }
   ];
   var deployStep = 0;
   function expectDeploy() {
@@ -152,6 +228,44 @@
     var p = board[r][c], out = [];
     if (!p) return out;
     var i, nr, nc, dirs;
+
+    /* 大炮：一次只朝【一个】方向（上/右/下/左）打，这一向上无限格。
+             可越过棋子、没有遮挡规则：一路扫到底，空格可走、每个敌子都可打，
+             己方子不能落但照样越过去，绝不遇子即停。
+             想换方向必须点「转向」，一次只转 90°（顺/逆时针用户自选），耗一回合。 */
+    if (p.t === 'C') {
+      var cd = CANON_DIR[p.d] || CANON_DIR.U;
+      var cr = r + cd[0], cc = c + cd[1];
+      while (inB(cr, cc)) {
+        var cq = board[cr][cc];
+        if (!cq) out.push({ r: cr, c: cc });          // 空格：可走
+        else if (cq.s !== p.s) out.push({ r: cr, c: cc }); // 敌子：可打（不拦路）
+        // 己方子：不能落，但直接越过去，继续往后扫
+        cr += cd[0]; cc += cd[1];
+      }
+      return out;
+    }
+
+    /* 飞机：只沿当前朝向飞「无限格」
+             竖 V＝上下、横 H＝左右；一路滑到底，遇子即停（敌子可吃、己子不可过）
+             想换轴就点「↻ 转向」直接对调，代价是白耗一回合 —— 这就是它的惩罚 */
+    if (p.t === 'F') {
+      var axis = p.d === 'H' ? [[0, -1], [0, 1]] : [[-1, 0], [1, 0]];
+      for (i = 0; i < 2; i++) {
+        var fdr = axis[i][0], fdc = axis[i][1];
+        var fr = r + fdr, fc = c + fdc;
+        while (inB(fr, fc)) {
+          var fq = board[fr][fc];
+          if (fq) {
+            if (fq.s !== p.s) out.push({ r: fr, c: fc });
+            break;
+          }
+          out.push({ r: fr, c: fc });
+          fr += fdr; fc += fdc;
+        }
+      }
+      return out;
+    }
 
     /* 坦克：走子＝国际象棋的王（自身周围 8 格，且只能落在空格）
              吃子＝国际象棋的后（横竖斜任意距离），但那格必须真有敌子；
@@ -480,8 +594,25 @@
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = 'bold 15px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
     g.fillText(tSym(p.t), 0, -6);
-    g.font = 'bold 11px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
-    g.fillText(tName(p.t), 0, 11);
+
+    // 大炮：牌面上只有【当前朝向】一枚箭头，转到哪指哪（不是四向齐开）
+    if (p.t === 'C') {
+      var ci = Math.max(0, CANON_SEQ.indexOf(p.d));
+      g.save();
+      g.rotate(ci * Math.PI / 2);         // 箭头默认朝上，顺时针转
+      g.fillStyle = p.s === RED ? 'rgba(255,235,190,0.95)' : 'rgba(238,240,242,0.9)';
+      g.beginPath();
+      g.moveTo(0, -19); g.lineTo(4.2, -12); g.lineTo(1.8, -12);
+      g.lineTo(1.8, -8); g.lineTo(-1.8, -8); g.lineTo(-1.8, -12);
+      g.lineTo(-4.2, -12);
+      g.closePath(); g.fill();
+      g.restore();
+    }
+
+    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' ? 10 : 11) + 'px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
+    var dirTxt = p.t === 'F' ? (p.d === 'H' ? '←→' : '↑↓')
+               : p.t === 'C' ? ('朝' + (CANON_TXT[p.d] || '上')) : '';
+    g.fillText(tName(p.t) + dirTxt, 0, 11);
     g.restore();
   }
 
@@ -569,7 +700,7 @@
   function say(s) { tipEl.textContent = s; }
 
   function onTap(pos) {
-    if (!pos || phase === 'over') return;
+    if (modalOpen || !pos || phase === 'over') return;
     var r = pos.r, c = pos.c, p = board[r][c];
 
     if (phase === 'deploy') {
@@ -610,10 +741,12 @@
     var sideNow = turn;
     if (t === 'K' && isBaseCell(r, c)) { say('元首不得进入大本营，换个格子'); return; }
     if (!canPlace(sideNow, t)) {
-      say('上限：每人最多 1 元首 + 1 步兵 + 1 坦克，不能再放了');
+      say('上限：每人最多 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮，不能再放了');
       return;
     }
-    board[r][c] = { t: t, s: sideNow };
+    // 飞机默认竖轴；大炮默认正对敌方（红朝上 U / 黑朝下 D）
+    var d0 = t === 'C' ? (sideNow === RED ? 'U' : 'D') : 'V';
+    board[r][c] = { t: t, s: sideNow, d: d0 };
     hand[sideNow][t]--;
     deployStep++;
     sel = null; moves = [];
@@ -625,7 +758,7 @@
           ' 放' + tName(exp.t));
     } else {
       turn = RED;
-      say('双方布阵完毕（各 1 元首 + 1 步兵 + 1 坦克）· 点「开战」');
+      say('双方布阵完毕（各 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮）· 点「开战」');
     }
   }
 
@@ -670,13 +803,15 @@
   }, { passive: false });
 
   document.getElementById('clear').onclick = function () {
+    closeTurnModal();
     board = emptyBoard();
-    hand = { red: { K: 1, P: 1, T: 1 }, black: { K: 1, P: 1, T: 1 } };
+    hand = { red: { K: 1, P: 1, T: 1, F: 1, C: 1 }, black: { K: 1, P: 1, T: 1, F: 1, C: 1 } };
     deployStep = 0;
     turn = RED; sel = null; moves = []; phase = 'deploy'; anim = null;
     enforceCap();
     document.getElementById('ph').textContent = '布阵阶段';
     document.getElementById('ph').classList.add('on');
+    document.getElementById('turn').classList.add('off');
     say('已清空 · 红方先放元首');
   };
   document.getElementById('start').onclick = function () {
@@ -693,11 +828,82 @@
     say('开战！红方先走');
   };
 
+  /* 转向：原地不动、消耗一回合（惩罚）
+     飞机：竖 V ↔ 横 H，直接对调，不弹窗
+     大炮：弹窗问「顺时针 / 逆时针 / 取消」，一次只转 90°
+           顺时针 U→R→D→L→U，逆时针 U→L→D→R→U
+           所以「上」想变「下」必须转两次 */
+  function turnableSelected() {
+    return phase === 'battle' && !anim && sel &&
+      board[sel.r][sel.c] &&
+      (board[sel.r][sel.c].t === 'F' || board[sel.r][sel.c].t === 'C') &&
+      board[sel.r][sel.c].s === turn;
+  }
+  function closeTurnModal() {
+    modalOpen = false;
+    document.getElementById('mask').classList.remove('show');
+  }
+  function openTurnModal(p) {
+    modalOpen = true;
+    document.getElementById('curDir').textContent =
+      '当前朝 ' + (CANON_TXT[p.d] || '上') + '　·　转一次只动 90°';
+    document.getElementById('mask').classList.add('show');
+  }
+  // dir: +1 顺时针 / -1 逆时针
+  function applyCanonTurn(dir) {
+    if (!turnableSelected()) { closeTurnModal(); return; }
+    var p = board[sel.r][sel.c];
+    if (p.t !== 'C') { closeTurnModal(); return; }
+    var idx = Math.max(0, CANON_SEQ.indexOf(p.d));
+    p.d = CANON_SEQ[(idx + (dir > 0 ? 1 : 3)) % 4];
+    closeTurnModal();
+    sel = null; moves = [];
+    var msg = (turn === RED ? '红方' : '黑方') + '大炮' +
+              (dir > 0 ? '顺时针 ↻ ' : '逆时针 ↺ ') + '转 90° → 朝' + CANON_TXT[p.d] +
+              '（只有这一向能无限格打） · 消耗一回合';
+    turn = (turn === RED ? BLACK : RED);
+    afterTurn();
+    if (phase !== 'over') say(msg + '　｜　' + tipEl.textContent);
+  }
+  function turnPiece() {
+    if (phase === 'over' || modalOpen) return;
+    if (!turnableSelected()) {
+      say(phase === 'deploy' ? '开战后、选中自己的飞机或大炮才能转向'
+                            : '先选中自己的飞机或大炮，再点「↻ 转向」');
+      return;
+    }
+    var p = board[sel.r][sel.c];
+    if (p.t === 'F') {                       // 飞机：竖↔横，直接转
+      p.d = p.d === 'H' ? 'V' : 'H';
+      var msg = (turn === RED ? '红方' : '黑方') + '飞机转向 ' +
+                (p.d === 'H' ? '横（左右）' : '竖（上下）') + ' · 消耗一回合';
+      sel = null; moves = [];
+      turn = (turn === RED ? BLACK : RED);
+      afterTurn();
+      if (phase !== 'over') say(msg + '　｜　' + tipEl.textContent);
+    } else {                                 // 大炮：弹窗让用户选方向
+      openTurnModal(p);
+      say('大炮转炮口：选顺时针还是逆时针（一次只转 90°）');
+    }
+  }
+  document.getElementById('turn').onclick = turnPiece;
+  document.getElementById('mCw').onclick = function () { applyCanonTurn(1); };
+  document.getElementById('mCcw').onclick = function () { applyCanonTurn(-1); };
+  document.getElementById('mCancel').onclick = function () {
+    closeTurnModal(); say('取消转炮口 · 未消耗回合');
+  };
+  document.getElementById('mask').addEventListener('click', function (e) {
+    if (e.target === this && modalOpen) {
+      closeTurnModal(); say('取消转炮口 · 未消耗回合');
+    }
+  });
+
   function afterTurn() {
     // 吃掉元首不算赢：还要两枚己方棋子分别进驻对方两个大本营
     var win = checkWin();
     if (win) {
       phase = 'over'; sel = null; moves = []; flash = null;
+      document.getElementById('ph').textContent = '对局结束';
       say((win === RED ? '红方' : '黑方') +
           '胜！对方元首已摧毁，且两枚棋子进驻对方两个大本营');
       return;
@@ -710,8 +916,35 @@
     if (inCheck(turn)) { flash = { side: turn }; say((turn === RED ? '红方' : '黑方') + '元首被将军！'); }
     else { flash = null; say((turn === RED ? '红方' : '黑方') + '行动'); }
   }
+  /* 顶部进度条：布阵走到第几步 / 战斗轮到谁 / 已结束 */
+  function updateStep() {
+    var txt = document.getElementById('stepTxt');
+    var fill = document.getElementById('stepFill');
+    var now = document.getElementById('stepNow');
+    var total = DEPLOY_ORDER.length;
+    if (phase === 'deploy') {
+      var exp = expectDeploy();
+      txt.textContent = '布阵 ' + deployStep + '/' + total;
+      fill.style.width = (deployStep / total * 100) + '%';
+      now.textContent = exp
+        ? (exp.s === RED ? '红方' : '黑方') + ' 放 ' + tName(exp.t)
+        : '布阵完毕 · 点开战';
+    } else if (phase === 'battle') {
+      txt.textContent = '战斗阶段';
+      fill.style.width = '100%';
+      now.textContent = (turn === RED ? '红方' : '黑方') + '行动';
+    } else {
+      txt.textContent = '对局结束';
+      fill.style.width = '100%';
+      now.textContent = '胜负已分';
+    }
+  }
   function loop() {
     pulse++;
+    var canTurn = !!turnableSelected() && !modalOpen;
+    document.getElementById('turn').classList.toggle('on', canTurn);
+    document.getElementById('turn').classList.toggle('off', !canTurn);
+    updateStep();
     if (anim) {
       var done = false;
       if (anim.timeBased) {
