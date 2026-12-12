@@ -12,6 +12,8 @@
     font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
     color:#f6e3b4;display:flex;flex-direction:column;align-items:center;
     min-height:100%;padding:10px 8px 24px;
+    -webkit-text-size-adjust:100%;text-size-adjust:100%;
+    overflow-x:hidden;overscroll-behavior:none;
   }
   .title{font-size:22px;font-weight:800;letter-spacing:6px;
     background:linear-gradient(180deg,#fff3c8 0%,#f0cf7a 45%,#d4a12f 55%,#f7e39c 100%);
@@ -29,20 +31,21 @@
   .btn.on{background:linear-gradient(180deg,#c83243,#94192a);color:#fff6d8}
   .btn:disabled,.btn.off{opacity:.42;cursor:default}
 
-  /* 顶部：布阵进度 */
-  .step{display:flex;align-items:center;gap:8px;justify-content:center;
-    margin:0 0 8px;font-size:11px;letter-spacing:1px;color:#e8c98a}
-  .step .track{width:150px;height:5px;border-radius:3px;overflow:hidden;
-    background:rgba(0,0,0,.34);border:1px solid rgba(217,178,92,.35)}
-  .step .fill{height:100%;width:0;background:linear-gradient(90deg,#d4a12f,#ffe9ad);transition:width .18s}
-  .step .now{color:#fff3c8;font-weight:700}
-
-  canvas{display:block;touch-action:none}
+  canvas{display:block;touch-action:none;max-width:100%}
   .tip{margin-top:8px;font-size:12px;color:#f0d69a;text-align:center;min-height:18px;letter-spacing:1px}
   .legend{margin-top:6px;font-size:11px;color:#d9b878;text-align:center;line-height:1.7}
   .legend b{color:#ffe9ad}
   .legend .row{margin:2px 0}
   .legend .k{display:inline-block;min-width:34px;color:#fff3c8;font-weight:700}
+
+  /* 规则说明：手机上可收起，给棋盘腾高度 */
+  .rules{max-width:620px;width:100%;margin-top:6px;text-align:center}
+  .rules summary{display:inline-block;padding:3px 14px;border-radius:12px;cursor:pointer;
+    font-size:11px;letter-spacing:2px;color:#ffe9ad;list-style:none;
+    border:1px solid rgba(217,178,92,.55);background:rgba(0,0,0,.2)}
+  .rules summary::-webkit-details-marker{display:none}
+  .rules summary::after{content:' ▾'}
+  .rules[open] summary::after{content:' ▴'}
 
   /* 转炮口弹窗：顺时针 / 逆时针 / 取消 */
   .mask{position:fixed;inset:0;z-index:50;display:none;
@@ -66,37 +69,57 @@
   .mbtn:active{transform:translateY(1px)}
   .mbtn.ghost{background:transparent;color:#d9b878;border-color:rgba(217,178,92,.4);
     box-shadow:none;font-size:11px;padding:6px 10px}
+
+  /* 手机竖屏：按钮触控目标、字号、弹窗宽度 */
+  @media (max-width:520px){
+    body{padding:8px 6px 16px}
+    .title{font-size:18px;letter-spacing:4px;margin:0 0 6px}
+    .title small{font-size:10px;letter-spacing:1px}
+    .bar{gap:6px;margin-bottom:6px}
+    .btn{padding:8px 13px;font-size:12px;min-height:36px;
+      display:inline-flex;align-items:center;justify-content:center}
+    .tip{font-size:11px;margin-top:6px;min-height:16px}
+    .legend{font-size:10px;line-height:1.55}
+    .legend .k{min-width:30px}
+    .modal{width:min(280px,86vw)}
+    .mbtn{min-height:44px;display:flex;align-items:center;justify-content:center}
+    .mbtn.ghost{min-height:34px}
+  }
 </style>
 </head>
 <body>
   <div class="title">兵 棋<small>BINGQI · 10 × 11 · 布阵 / 开战</small></div>
 
-  <div class="step">
-    <span id="stepTxt">布阵 0/10</span>
-    <span class="track"><span class="fill" id="stepFill"></span></span>
-    <span class="now" id="stepNow">红方 放 元首</span>
-  </div>
-
   <div class="bar">
     <span class="btn on" id="ph">布阵阶段</span>
     <span class="btn off" id="turn">↻ 转向</span>
+    <span class="btn off" id="burn">✺ 喷火</span>
+    <span class="btn on" id="snd">♪ 音效</span>
     <span class="btn" id="clear">清空</span>
     <span class="btn" id="start">开战</span>
   </div>
+
   <canvas id="cv" width="620" height="680"></canvas>
   <div class="tip" id="tip">红方先放元首 · 点击己方格子</div>
-  <div class="legend">
-    <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮</b>，顺序红黑交替各放一枚</div>
-    <div class="row"><span class="k">大炮</span> <b>一次只朝一个方向</b>（上／右／下／左），这一向<b>无限格</b>射到底：<b>可越过棋子、没有遮挡</b>，空格可走、每个敌子都能打。点「↻ 转向」弹窗自选<b>顺时针／逆时针</b>，一次只转 <b>90°</b>（上转下要两次），<b>耗一回合</b></div>
-    <div class="row"><span class="k">胜利</span> 先摧毁对方元首，再让<b>两枚己方棋子</b>分别进驻<b>对方两个大本营</b>；<b>元首不得进入大本营</b></div>
-    <div class="row"><span class="k">飞机</span> 竖／横两轴双向无限格、<b>遇子即停</b>（敌可吃己不可越）；转向直接对调，不弹窗</div>
-    <div class="row"><span class="k">棋盘</span> 中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>。其余格子都是普通格</div>
-  </div>
+  <details class="rules" id="rules" open>
+    <summary>规 则</summary>
+    <div class="legend">
+      <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵</b>，红黑交替各放一枚</div>
+      <div class="row"><span class="k">狙击手</span> <b>本身不能动</b>，只能靠吃子移动；<b>上下左右斜 8 向无视距离、无视遮挡</b>直取任意敌子。<b>无视医院、单方面杀</b>：打医院或医院护住的棋子都不会同归于尽；但打<b>医院护住的棋子</b>只能<b>远程射击</b>（点它再点目标，目标爆开，自己原地不动）。<b>狙击手一旦阵亡</b>，其所属方下个回合<b>直接跳过</b>＝击杀方连走两步</div>
+      <div class="row"><span class="k">喷火兵</span> 正常走（正前／左前／右前各一格）；可<b>转 90°</b>（弹窗选顺逆、耗一回合），朝向决定<b>前方三格</b>：正前＋两个斜前。<b>喷火＝群体伤害</b>，一次烧掉三格内所有敌子、<b>自己原地不动</b>、<b>无视医院</b>。喷完<b>充能 3 个己方回合</b>：期间不能动、活靶子、不受医院保护</div>
+      <div class="row"><span class="k">医院</span> 自身周围 <b>8 格</b>走动；<b>护住身边 8 格的己方棋子</b>，<b>真的吃掉</b>它们才<b>同归于尽</b>。<b>元首不受护</b>；<b>打／吃医院本体不会反击、不会同归于尽</b>，也护不了自己；<b>大炮射线只是喷到不算</b>，落在空格也不算。医院一死其余棋子立刻失去保护</div>
+      <div class="row"><span class="k">精锐</span> 只有<b>步兵</b>能升变：<b>走到对方底线</b>或<b>累计吃掉对方 2 子</b> → 精锐步兵，走法变成<b>周围 8 格 + 马步 8 格＝16 格</b>（马不蹩腿）。若升变那一步吃到医院护住的棋子，<b>照样同归于尽</b></div>
+      <div class="row"><span class="k">大炮</span> <b>一次只朝一个方向</b>（上／右／下／左），这一向<b>无限格</b>射到底：<b>可越过棋子、没有遮挡</b>，空格可走、每个敌子都能打。点「↻ 转向」弹窗自选<b>顺时针／逆时针</b>，一次只转 <b>90°</b>（上转下要两次），<b>耗一回合</b></div>
+      <div class="row"><span class="k">飞机</span> 竖／横两轴双向无限格、<b>遇子即停</b>（敌可吃己不可越）；转向直接对调，不弹窗</div>
+      <div class="row"><span class="k">胜利</span> 先摧毁对方元首，再让<b>两枚己方棋子</b>分别进驻<b>对方两个大本营</b>；<b>元首不得进入大本营</b></div>
+      <div class="row"><span class="k">棋盘</span> 中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>。其余格子都是普通格</div>
+    </div>
+  </details>
 
-  <!-- 大炮转炮口：一次只转 90°，方向由用户选 -->
+  <!-- 大炮 / 喷火兵 转向：一次只转 90°，方向由用户选 -->
   <div class="mask" id="mask">
     <div class="modal">
-      <h3>转 炮 口</h3>
+      <h3>转 向</h3>
       <p>一次只能转 <b>90°</b>（上 ↔ 下 要转两次）<br>选完消耗这一回合</p>
       <div class="cur" id="curDir">当前朝 上</div>
       <div class="mbtn" id="mCw">↻ 顺时针 90°</div>
@@ -111,12 +134,22 @@
    棋子放在【格子中心】，不是网格线交点。
    行 0 在上（黑方），行 10 在下（红方）。
    布阵：红方 6..10 行 / 黑方 0..4 行；第 5 行中立。
-   每方 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮，严格交替：
-   红K → 黑K → 红P → 黑P → 红T → 黑T → 红F → 黑F → 红C → 黑C。
+   每方 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵，
+   严格交替：…→ 红H → 黑H → 红S → 黑S → 红B → 黑B。
    飞机 F：有朝向 d（'V' 竖 / 'H' 横），沿朝向双向无限格飞、遇子即停；转向耗一回合。
    大炮 C：朝向 d（U/R/D/L），仅该向无限格射到底；红默认 U、黑默认 D。
            可越过棋子、无遮挡规则（空格可走 / 每个敌子可打 / 己子越过去）。
            转炮口一次只转 90°，顺时针或逆时针由用户弹窗自选；上转下需两次，耗一回合。
+   医院 H：周围 8 格走动；只有吃掉身边 8 格内受护棋子才同归于尽；
+           守护不了元首，也护不了自己；打/吃医院本体不反击，射线喷到不算；
+           医院死后光环立即消失。
+   精锐步兵：步兵到对方底线 或 累计吃 2 子 → 升变，走法 周围8格+马步8格=16格（不蹩腿）；
+           同归于尽优先于升变（但该步必须真吃掉受护棋子）。
+   狙击手 S：不移动，只靠吃子移动；8 向无视距离/遮挡吃子；无视医院，单方面杀；
+           打医院护住的棋子只能【远程射击】（原地不动，目标爆开）；
+           狙击手一旦阵亡，其所属方的下个回合被跳过（击杀方连走两步）。
+   喷火兵 B：正常走；90° 顺逆转向（弹窗/耗一回合）；朝向前方三格群体烧敌子，
+           原地不动、无视医院；喷完充能 3 个己方回合（不能动/活靶子/不受护）。
    雷区：第 5 行中间两格（列 4、5）。
    大本营：上下底线左右各一处（列 1..3 与 6..8）。
    ============================================================ */
@@ -132,29 +165,132 @@
   var ctx = cv.getContext('2d');
   var tipEl = document.getElementById('tip');
 
+  /* ---------- 音效：Web Audio 内联合成，无外部文件、不联网、断网可响 ----------
+     只有两种主音：走子「嗒」/ 吃子「咔砰」。
+     浏览器要求用户手势后才能出声，所以音频上下文延迟到第一次点击再建；
+     不支持或被系统静音就静默跳过，绝不弹错、绝不卡住走子逻辑。 */
+  var sndOn = true, actx = null;
+  function audio() {
+    if (!sndOn) return null;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended' && actx.resume) actx.resume();
+      return actx;
+    } catch (e) { return null; }
+  }
+  function tone(a, type, f0, f1, t0, dur, vol) {
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t0);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + Math.min(0.008, dur / 3));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t0); o.stop(t0 + dur + 0.01);
+  }
+  function noise(a, t0, dur, vol, cut) {
+    var len = Math.max(1, Math.ceil(a.sampleRate * dur));
+    var buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = buf;
+    f.type = 'lowpass'; f.frequency.setValueAtTime(cut, t0);
+    g.gain.setValueAtTime(vol, t0);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(a.destination);
+    src.start(t0); src.stop(t0 + dur + 0.01);
+  }
+  // 走子：木板轻「嗒」——短低频 + 一点敲击噪声
+  function sfxMove() {
+    var a = audio(); if (!a) return;
+    try {
+      var t = a.currentTime;
+      tone(a, 'triangle', 230, 105, t, 0.075, 0.14);
+      noise(a, t, 0.032, 0.10, 1800);
+    } catch (e) {}
+  }
+  // 吃子：重「咔砰」——低频撞击 + 噪声爆 + 一点金属泛音
+  function sfxEat() {
+    var a = audio(); if (!a) return;
+    try {
+      var t = a.currentTime;
+      tone(a, 'sine', 175, 48, t, 0.19, 0.30);
+      tone(a, 'square', 920, 430, t, 0.055, 0.045);
+      noise(a, t, 0.13, 0.22, 2600);
+      noise(a, t + 0.045, 0.09, 0.09, 900);
+    } catch (e) {}
+  }
+  var sndBtn = document.getElementById('snd');
+  function syncSnd() {
+    sndBtn.classList.toggle('on', sndOn);
+    sndBtn.classList.toggle('off', !sndOn);
+    sndBtn.textContent = sndOn ? '♪ 音效' : '♪ 静音';
+  }
+  sndBtn.onclick = function () {
+    sndOn = !sndOn;
+    syncSnd();
+    if (sndOn) { sfxMove(); say('音效已开启 · 走子「嗒」/ 吃子「咔砰」'); }
+    else say('音效已关闭');
+  };
+  syncSnd();
+
+  /* 手机适配：按「除棋盘外实际占掉的高度」算剩余空间，不再写死数值。
+     横竖屏、地址栏收放、规则展开/收起都会重算。 */
+  var rulesEl = document.getElementById('rules');
+  var rulesTouched = false;
+  rulesEl.querySelector('summary').addEventListener('click', function () {
+    rulesTouched = true;
+    setTimeout(fit, 0);
+  });
   function fit() {
-    var availW = Math.min(window.innerWidth - 16, 620);
-    var availH = window.innerHeight - 235;
+    var small = window.innerWidth <= 520;
+    if (!rulesTouched) rulesEl.open = !small;   // 手机默认收起规则，给棋盘腾高度
+
+    var other = 0;
+    var kids = document.body.children;
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i];
+      if (el === cv || el.id === 'mask') continue;   // 弹窗是 fixed，不占布局
+      var h = el.offsetHeight;
+      if (!h && el.getBoundingClientRect) h = el.getBoundingClientRect().height;
+      other += h || 0;
+    }
+    var availW = Math.max(240, Math.min(window.innerWidth - 12, 620));
+    var availH = Math.max(240, window.innerHeight - other - (small ? 18 : 30));
     var s = Math.min(availW / W, availH / H, 1.15);
     cv.style.width = (W * s) + 'px';
     cv.style.height = (H * s) + 'px';
   }
   window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function () { setTimeout(fit, 120); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fit);
 
   var RED = 'red', BLACK = 'black';
   // 大炮朝向：一次只开放一个方向；转炮口一次转 90°，顺/逆时针用户自选
   var CANON_DIR = { U: [-1, 0], R: [0, 1], D: [1, 0], L: [0, -1] };
   var CANON_SEQ = ['U', 'R', 'D', 'L'];   // 顺时针：上 → 右 → 下 → 左 → 上
   var CANON_TXT = { U: '上', R: '右', D: '下', L: '左' };
+  var ARROW = { U: '↑', R: '→', D: '↓', L: '←' };
+  // 喷火兵「前方三格」：正前 + 两个斜前（朝向 ±45°）
+  var CONE = {
+    U: [[-1, 0], [-1, -1], [-1, 1]],
+    R: [[ 0, 1], [-1,  1], [ 1, 1]],
+    D: [[ 1, 0], [ 1, -1], [ 1, 1]],
+    L: [[ 0,-1], [-1, -1], [ 1,-1]]
+  };
   var modalOpen = false;                  // 转炮口弹窗开着时锁住棋盘点击
   var board = [];
   var phase = 'deploy';
   var turn = RED;
   var sel = null;
   var moves = [];
-  var hand = { red: { K: 1, P: 1, T: 1, F: 1, C: 1 }, black: { K: 1, P: 1, T: 1, F: 1, C: 1 } };
-  // 硬限制：每方最多 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮，任何途径都不许超出
-  var CAP = { K: 1, P: 1, T: 1, F: 1, C: 1 };
+  var hand = { red: { K: 1, P: 1, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 },
+                black: { K: 1, P: 1, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 } };
+  // 硬限制：每方最多 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵
+  var CAP = { K: 1, P: 1, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 };
   function countOf(side, t) {
     var n = 0;
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++)
@@ -164,12 +300,28 @@
   function canPlace(side, t) { return countOf(side, t) < CAP[t]; }
   function tName(t) {
     return t === 'K' ? '元首' : t === 'P' ? '步兵' : t === 'T' ? '坦克' :
-           t === 'F' ? '飞机' : '大炮';
+           t === 'F' ? '飞机' : t === 'C' ? '大炮' : t === 'H' ? '医院' :
+           t === 'S' ? '狙击手' : '喷火兵';
   }
-  function tSym(t) {
-    return t === 'K' ? '★' : t === 'P' ? '▲' : t === 'T' ? '◆' :
-           t === 'F' ? '↑' : '※';
-  }
+  /* 全部用纯文本几何/丁巴特符号，不用任何 emoji。
+     FE0E 是「文本呈现」选择符，防止个别系统把符号渲染成彩色 emoji。 */
+  var TEXT_VS = '\uFE0E';
+  var SYM = {
+    K: '★',   // 五角星
+    P: '▲',   // 三角
+    T: '◆',   // 菱形（四边形）
+    F: '➤',   // 箭头（替代原来的飞机 emoji）
+    C: '◎',   // 双圆
+    H: '✚',   // 十字
+    S: '⌖',   // 瞄准位（狙击手，纯文本符号）
+    B: '✺'    // 火花（喷火兵，纯文本符号）
+  };
+  var ELITE_SYM = '✦';                 // 精锐步兵：四角星，同样是纯文本符号
+  function tSym(t) { return (SYM[t] || '◆') + TEXT_VS; }
+  function glyph(p) { return (p && p.elite ? ELITE_SYM : (SYM[p.t] || '◆')) + TEXT_VS; }
+  function label(p) { return p && p.elite ? '精锐步兵' : tName(p.t); }
+  // 牌面窄，精锐只写两字；提示栏用全名
+  function shortLabel(p) { return p && p.elite ? '精锐' : tName(p.t); }
   function enforceCap() {
     ['red', 'black'].forEach(function (s) {
       hand[s].K = Math.max(0, CAP.K - countOf(s, 'K'));
@@ -177,9 +329,12 @@
       hand[s].T = Math.max(0, CAP.T - countOf(s, 'T'));
       hand[s].F = Math.max(0, CAP.F - countOf(s, 'F'));
       hand[s].C = Math.max(0, CAP.C - countOf(s, 'C'));
+      hand[s].H = Math.max(0, CAP.H - countOf(s, 'H'));
+      hand[s].S = Math.max(0, CAP.S - countOf(s, 'S'));
+      hand[s].B = Math.max(0, CAP.B - countOf(s, 'B'));
     });
   }
-  // 布阵顺序：… → 红飞机 → 黑飞机 → 红大炮 → 黑大炮
+  // 布阵顺序：… → 红医院 → 黑医院 → 红狙击手 → 黑狙击手 → 红喷火兵 → 黑喷火兵
   var DEPLOY_ORDER = [
     { s: RED,   t: 'K' },
     { s: BLACK, t: 'K' },
@@ -190,7 +345,13 @@
     { s: RED,   t: 'F' },
     { s: BLACK, t: 'F' },
     { s: RED,   t: 'C' },
-    { s: BLACK, t: 'C' }
+    { s: BLACK, t: 'C' },
+    { s: RED,   t: 'H' },
+    { s: BLACK, t: 'H' },
+    { s: RED,   t: 'S' },
+    { s: BLACK, t: 'S' },
+    { s: RED,   t: 'B' },
+    { s: BLACK, t: 'B' }
   ];
   var deployStep = 0;
   function expectDeploy() {
@@ -199,6 +360,7 @@
   var anim = null;
   var pulse = 0;
   var flash = null;
+  var burnFx = [];            // 喷火命中格子的火焰特效
 
   function emptyBoard() {
     var b = [];
@@ -267,6 +429,38 @@
       return out;
     }
 
+    /* 狙击手：本身不能动，只能靠吃子来动。
+       上下左右斜 8 向、无视距离、无视遮挡：每一路扫到棋盘边，
+       路上隔多少个棋子都不管，所有敌子都能打。
+       例外：目标若被医院护住，只能【远程射击】——点它再点目标，
+       目标爆开、自己原地不动，不能落到那个格子。 */
+    if (p.t === 'S') {
+      var ray8 = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+      for (i = 0; i < 8; i++) {
+        var sr = r + ray8[i][0], sc = c + ray8[i][1];
+        while (inB(sr, sc)) {
+          var sq = board[sr][sc];
+          if (sq && sq.s !== p.s)
+            out.push({ r: sr, c: sc, remote: isGuarded(sr, sc, sq.s) });
+          sr += ray8[i][0]; sc += ray8[i][1];
+        }
+      }
+      return out;
+    }
+
+    /* 喷火兵：充能中不能动；否则按「朝向的前方三格」正常走一格，只能落空格。
+       那三格里的敌子不走过去吃，而是用「喷火」原地烧（见 burnTargets）。 */
+    if (p.t === 'B') {
+      if (p.cd > 0) return out;
+      var cone = CONE[p.d] || CONE.U;
+      for (i = 0; i < 3; i++) {
+        nr = r + cone[i][0]; nc = c + cone[i][1];
+        if (!inB(nr, nc) || board[nr][nc]) continue;
+        out.push({ r: nr, c: nc });
+      }
+      return out;
+    }
+
     /* 坦克：走子＝国际象棋的王（自身周围 8 格，且只能落在空格）
              吃子＝国际象棋的后（横竖斜任意距离），但那格必须真有敌子；
              路上不能越子，没得吃就不许像后一样滑过去 */
@@ -297,6 +491,40 @@
       return out;
     }
 
+    /* 医院：自身周围 8 格（九宫格）走动，空格可走、敌子可吃 */
+    if (p.t === 'H') {
+      var ring = [[-1, -1], [-1, 0], [-1, 1],
+                  [ 0, -1],           [ 0, 1],
+                  [ 1, -1], [ 1, 0], [ 1, 1]];
+      for (i = 0; i < 8; i++) {
+        nr = r + ring[i][0]; nc = c + ring[i][1];
+        if (!inB(nr, nc)) continue;
+        var hq = board[nr][nc];
+        if (hq && hq.s === p.s) continue;
+        out.push({ r: nr, c: nc });
+      }
+      return out;
+    }
+
+    /* 精锐步兵（升变后）：自身周围 8 格 + 国际象棋马的 8 格 = 16 格。
+       马步不蹩腿、不检查中间格；空格可走、敌子可吃、己子不可落。 */
+    if (p.elite && p.t === 'P') {
+      var king8 = [[-1, -1], [-1, 0], [-1, 1],
+                   [ 0, -1],           [ 0, 1],
+                   [ 1, -1], [ 1, 0], [ 1, 1]];
+      var knight8 = [[-2, -1], [-2, 1], [-1, -2], [-1, 2],
+                     [ 1, -2], [ 1, 2], [ 2, -1], [ 2, 1]];
+      var eliteDirs = king8.concat(knight8);
+      for (i = 0; i < eliteDirs.length; i++) {
+        nr = r + eliteDirs[i][0]; nc = c + eliteDirs[i][1];
+        if (!inB(nr, nc)) continue;
+        var eq = board[nr][nc];
+        if (eq && eq.s === p.s) continue;
+        out.push({ r: nr, c: nc });
+      }
+      return out;
+    }
+
     if (p.t === 'K') {
       // 上下左右各一格，全盘可走
       dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
@@ -320,6 +548,101 @@
         if (board[r][c] && board[r][c].s === side && board[r][c].t === 'K') return { r: r, c: c };
     return null;
   }
+  /* 医院光环：某格的己方棋子若处在己方医院周围 8 格内，就受保护。
+     · 元首不受保护（守护不了元首）
+     · 医院本体不受保护，也不保护自己；直接打／吃医院本体【不会】同归于尽
+     · 只有【真的吃掉】8 格内那个受护棋子才同归于尽；大炮射线只是「喷到」
+       （扫过那一格却没落子、或落在空格上）一律不算
+     · 光环实时扫描：医院一死，旁边棋子立刻失去保护
+     注意本函数只看「这一格上有没有受护棋子」，不负责判断落点，落点在 doMove。 */
+  function isGuarded(r, c, side) {
+    var q = board[r][c];
+    if (!q || q.s !== side || q.t === 'K' || q.t === 'H') return false;
+    if (q.t === 'B' && q.cd > 0) return false;   // 充能中的喷火兵是活靶子，不受医院保护
+    for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue;
+      var hr = r + dr, hc = c + dc;
+      if (!inB(hr, hc)) continue;
+      var h = board[hr][hc];
+      if (h && h.t === 'H' && h.s === side) return true;
+    }
+    return false;
+  }
+  /* 狙击手阵亡：任何原因死亡都算（被吃、被烧、同归于尽）。
+     记录它所属的一方，等本回合切换后再把那一方的下个回合跳过，
+     结果就是击杀方连走两步。 */
+  var sniperDead = [];
+  function killSniper(p) { if (p && p.t === 'S') sniperDead.push(p.s); }
+  function takeSniperSkip() {
+    if (!sniperDead.length) return '';
+    var sides = sniperDead.slice(); sniperDead.length = 0;
+    if (phase === 'over' || sides.indexOf(turn) < 0) return '';
+    var loser = turn;
+    turn = (turn === RED ? BLACK : RED);
+    return (loser === RED ? '红方' : '黑方') + '狙击手阵亡 → 跳过该回合，' +
+           (turn === RED ? '红方' : '黑方') + '连走两步';
+  }
+  /* 远程射击：狙击手原地不动，目标爆开。
+     单方面杀、无视医院（不会同归于尽）；消耗这一回合。 */
+  function doSnipe(from, to, p) {
+    var victim = board[to.r][to.c];
+    if (!victim) return false;
+    board[to.r][to.c] = null;
+    killSniper(victim);
+    sfxEat();                 // 远程射击＝吃子音
+    burnFx.push({ r: to.r, c: to.c, born: pulse, snipe: true });
+    sel = null; moves = [];
+    var msg = (turn === RED ? '红方' : '黑方') + '狙击手远程射击！' +
+              label(victim) + ' 爆开（原地不动、无视医院）';
+    var actor = turn;
+    turn = (turn === RED ? BLACK : RED);
+    var skMsg = takeSniperSkip();
+    afterTurn(actor);
+    var tail = msg + (skMsg ? '　｜　' + skMsg : '');
+    if (phase !== 'over') say(tipEl.textContent + '　｜　' + tail);
+    return true;
+  }
+
+  /* 喷火兵：返回朝向前方三格里【真的有敌子】的格子。
+     喷到空格不算；只烧敌子，不烧己方；无视医院（不触发同归于尽）。 */
+  function burnTargets(r, c, p) {
+    var out = [], cone = CONE[p.d] || CONE.U;
+    if (p.cd > 0) return out;
+    for (var i = 0; i < 3; i++) {
+      var nr = r + cone[i][0], nc = c + cone[i][1];
+      if (!inB(nr, nc)) continue;
+      var q = board[nr][nc];
+      if (q && q.s !== p.s) out.push({ r: nr, c: nc });
+    }
+    return out;
+  }
+  /* 喷火：群体伤害，一次烧掉三格内全部敌子，自己原地不动、完好无损。
+     无视医院，也无视医院光环（不会同归于尽）。烧完进入 3 回合充能。 */
+  function doBurn(r, c, p) {
+    var targets = burnTargets(r, c, p);
+    if (!targets.length) return false;
+    var n = targets.length;
+    for (var i = 0; i < n; i++) {
+      killSniper(board[targets[i].r][targets[i].c]);
+      board[targets[i].r][targets[i].c] = null;
+      burnFx.push({ r: targets[i].r, c: targets[i].c, born: pulse });
+    }
+    p.cd = 3;                 // 充能 3 个己方回合
+    p.justBurned = true;      // 本回合刚烧，不消耗充能计数
+    sfxEat();                 // 群体烧掉敌子＝吃子音（只响一次）
+    sel = null; moves = [];
+    var msg = (turn === RED ? '红方' : '黑方') + '喷火兵喷火！烧掉 ' + n +
+        ' 枚敌子（无视医院）· 原地不动，接下来 3 个己方回合充能';
+    var actor = turn;
+    turn = (turn === RED ? BLACK : RED);
+    var skMsg = takeSniperSkip();
+    afterTurn(actor);
+    // 回合提示会覆盖播报，把喷火结果追加回来
+    if (phase !== 'over')
+      say(tipEl.textContent + '　｜　' + msg + (skMsg ? '　｜　' + skMsg : ''));
+    return true;
+  }
+
   function inCheck(side) {
     var k = findKing(side);
     if (!k) return false;
@@ -579,13 +902,14 @@
     g.strokeStyle = p.s === RED ? '#5a111c' : '#0c0d0f';
     roundRect(g, -w / 2, -h / 2, w, h, r); g.stroke();
 
-    // 顶部阵营色条
-    g.fillStyle = p.s === RED ? '#e2606a' : '#8b929c';
+    // 顶部阵营色条（精锐步兵改金色，一眼分得出）
+    g.fillStyle = p.elite ? '#e2b446' : (p.s === RED ? '#e2606a' : '#8b929c');
     roundRect(g, -w / 2 + 4, -h / 2 + 3.5, w - 8, 4, 2); g.fill();
 
     // 内框细线（兵棋算子的框，不是象棋金圈）
     g.lineWidth = 1;
-    g.strokeStyle = p.s === RED ? 'rgba(240,190,150,0.35)' : 'rgba(220,220,220,0.22)';
+    g.strokeStyle = p.elite ? 'rgba(226,180,70,0.75)'
+                  : (p.s === RED ? 'rgba(240,190,150,0.35)' : 'rgba(220,220,220,0.22)');
     roundRect(g, -w / 2 + 4.5, -h / 2 + 9, w - 9, h - 13.5, 3); g.stroke();
 
     // 兵种符号 + 名称
@@ -593,26 +917,30 @@
     g.fillStyle = ink;
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = 'bold 15px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
-    g.fillText(tSym(p.t), 0, -6);
+    g.fillText(glyph(p), 0, -6);
 
-    // 大炮：牌面上只有【当前朝向】一枚箭头，转到哪指哪（不是四向齐开）
-    if (p.t === 'C') {
+    /* 大炮 / 喷火兵朝向罗盘：固定在牌面右上角的小三角，就地旋转。
+       原先以牌心旋转的长箭头，朝下（黑炮默认）会落到 y=8..19，
+       正好压住 y=11 的名称文字 —— 这就是「卡到文字那边」的 bug。
+       现在旋转中心固定在 (13,-14)，半径只有 5，四个朝向都碰不到文字和符号。 */
+    if (p.t === 'C' || p.t === 'B') {
       var ci = Math.max(0, CANON_SEQ.indexOf(p.d));
       g.save();
-      g.rotate(ci * Math.PI / 2);         // 箭头默认朝上，顺时针转
-      g.fillStyle = p.s === RED ? 'rgba(255,235,190,0.95)' : 'rgba(238,240,242,0.9)';
+      g.translate(13, -14);
+      g.rotate(ci * Math.PI / 2);        // 默认朝上，顺时针转
+      g.fillStyle = p.t === 'B' ? 'rgba(255,170,90,0.95)' : 'rgba(255,225,140,0.95)';
       g.beginPath();
-      g.moveTo(0, -19); g.lineTo(4.2, -12); g.lineTo(1.8, -12);
-      g.lineTo(1.8, -8); g.lineTo(-1.8, -8); g.lineTo(-1.8, -12);
-      g.lineTo(-4.2, -12);
+      g.moveTo(0, -5); g.lineTo(3.2, 2.4); g.lineTo(-3.2, 2.4);
       g.closePath(); g.fill();
       g.restore();
     }
 
-    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' ? 10 : 11) + 'px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
+    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' || p.t === 'B' ? 10 : 11) +
+             'px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
     var dirTxt = p.t === 'F' ? (p.d === 'H' ? '←→' : '↑↓')
-               : p.t === 'C' ? ('朝' + (CANON_TXT[p.d] || '上')) : '';
-    g.fillText(tName(p.t) + dirTxt, 0, 11);
+               : p.t === 'C' ? (ARROW[p.d] || '↑')
+               : p.t === 'B' ? (p.cd > 0 ? '充能' + p.cd : (ARROW[p.d] || '↑')) : '';
+    g.fillText(shortLabel(p) + dirTxt, 0, 11);
     g.restore();
   }
 
@@ -627,6 +955,33 @@
         drawArrow(gx(sel.c), gy(sel.r), gx(moves[i].c), gy(moves[i].r),
           mySide === BLACK ? 'rgba(28,26,24,0.82)' : 'rgba(190,32,45,0.82)',
           board[moves[i].r][moves[i].c] ? 0.55 : 1);
+        // 医院护住的敌子：加个金环，提醒「吃它会同归于尽」
+        var tg = board[moves[i].r][moves[i].c];
+        var myP = board[sel.r][sel.c];
+        var ignoreHospital = myP && myP.t === 'S';   // 狙击手无视医院
+        if (tg && tg.s !== mySide && !ignoreHospital &&
+            isGuarded(moves[i].r, moves[i].c, tg.s)) {
+          g.save();
+          g.strokeStyle = 'rgba(226,180,70,0.95)'; g.lineWidth = 2;
+          g.beginPath();
+          g.arc(gx(moves[i].c), gy(moves[i].r), 14, 0, Math.PI * 2);
+          g.stroke(); g.restore();
+        }
+        // 狙击手的远程射击目标：金色爆开靶标（自己不会落到这一格）
+        if (moves[i].remote) {
+          var mx = gx(moves[i].c), my = gy(moves[i].r);
+          g.save();
+          g.strokeStyle = 'rgba(230,170,60,0.95)'; g.lineWidth = 2;
+          g.beginPath(); g.arc(mx, my, 11, 0, Math.PI * 2); g.stroke();
+          for (var q = 0; q < 4; q++) {
+            var an = q * Math.PI / 2;
+            g.beginPath();
+            g.moveTo(mx + 14 * Math.cos(an), my + 14 * Math.sin(an));
+            g.lineTo(mx + 19 * Math.cos(an), my + 19 * Math.sin(an));
+            g.stroke();
+          }
+          g.restore();
+        }
       }
     }
     // 选中框（贴着格子边）
@@ -650,6 +1005,26 @@
       if (!pc) continue;
       if (skipKey && skipKey.r === r && skipKey.c === c) continue;
       drawPiece(pc, gx(c), gy(r), 1, 1);
+    }
+    // 喷火命中格的火焰特效（约 30 帧淡出扩散）
+    for (var k = burnFx.length - 1; k >= 0; k--) {
+      var fx = burnFx[k], age = pulse - fx.born;
+      if (age > 30) { burnFx.splice(k, 1); continue; }
+      var ft = age / 30;
+      g.save();
+      g.globalAlpha = (1 - ft) * 0.8;
+      if (fx.snipe) {          // 狙击命中：金色爆开环
+        g.strokeStyle = '#f0c24a'; g.lineWidth = 3;
+        g.beginPath();
+        g.arc(gx(fx.c), gy(fx.r), 5 + 24 * ft, 0, Math.PI * 2);
+        g.stroke();
+      } else {
+        g.fillStyle = ft < 0.5 ? '#ffcf5a' : '#e2622a';
+        g.beginPath();
+        g.arc(gx(fx.c), gy(fx.r), 7 + 20 * ft, 0, Math.PI * 2);
+        g.fill();
+      }
+      g.restore();
     }
     drawAnim();
   }
@@ -692,8 +1067,11 @@
           { sx: 1 - 0.7 * d, sy: 1 - 0.7 * d, rot: d * 0.9 });
       }
     }
-    // 移动的那枚
-    drawPiece(a.piece, ax, ay, sc, 1, { sx: sx, sy: sy, rot: rot });
+    // 移动的那枚；同归于尽时和被吃子一起淡出
+    var aAlpha = 1;
+    if (a.mutual && a.phase !== 'fly')
+      aAlpha = 1 - Math.min(1, a.t / a.durDie) * 0.95;
+    drawPiece(a.piece, ax, ay, sc, aAlpha, { sx: sx, sy: sy, rot: rot });
   }
 
   /* ---------- 交互 ---------- */
@@ -706,7 +1084,7 @@
     if (phase === 'deploy') {
       if (!ownZone(turn, r)) { say('只能布置在自己半边（红方下方 6~10 行 / 黑方上方 0~4 行）'); return; }
       if (p) {
-        if (p.s === turn) { sel = { r: r, c: c }; say('已选中自己的' + tName(p.t) + '，点空格可挪位置'); }
+        if (p.s === turn) { sel = { r: r, c: c }; say('已选中自己的' + label(p) + '，点空格可挪位置'); }
         else say('现在轮到 ' + (turn === RED ? '红方' : '黑方') + ' 放' +
                  (expectDeploy() ? tName(expectDeploy().t) : '棋子') + '，先别动这枚');
         moves = []; return;
@@ -727,12 +1105,31 @@
     if (phase === 'battle') {
       if (anim) return;
       if (sel) {
+        // 喷火兵：点前方三格里的敌子 → 群体喷火，自己原地不动
+        var sp = board[sel.r][sel.c];
+        if (sp && sp.t === 'B' && sp.s === turn && !sp.cd &&
+            burnTargets(sel.r, sel.c, sp).some(function (x) { return x.r === r && x.c === c; })) {
+          doBurn(sel.r, sel.c, sp); return;
+        }
         for (var i = 0; i < moves.length; i++)
-          if (moves[i].r === r && moves[i].c === c) { doMove(sel, moves[i]); return; }
+          if (moves[i].r === r && moves[i].c === c) {
+            // 医院护住的目标：狙击手只能远程点射，原地不动让目标爆开
+            if (moves[i].remote && sp && sp.t === 'S')
+              doSnipe(sel, moves[i], sp);
+            else doMove(sel, moves[i]);
+            return;
+          }
       }
       if (p && p.s === turn) {
         sel = { r: r, c: c }; moves = genMoves(r, c);
-        say((turn === RED ? '红方' : '黑方') + '选中了' + tName(p.t) + '，可走 ' + moves.length + ' 处');
+        var extra = p.t === 'B'
+          ? (p.cd ? '（充能中，还需 ' + p.cd + ' 个己方回合）'
+                  : '，前方三格有 ' + burnTargets(r, c, p).length + ' 个可烧目标')
+          : (p.t === 'S' ? '，可无视距离越子狙杀' +
+              (function(){ var n = 0; for (var j = 0; j < moves.length; j++) if (moves[j].remote) n++;
+                           return n ? '（其中 ' + n + ' 处需远程射击）' : ''; })() : '');
+        say((turn === RED ? '红方' : '黑方') + '选中了' + label(p) +
+            '，可走 ' + moves.length + ' 处' + extra);
       } else { sel = null; moves = []; }
     }
   }
@@ -741,12 +1138,15 @@
     var sideNow = turn;
     if (t === 'K' && isBaseCell(r, c)) { say('元首不得进入大本营，换个格子'); return; }
     if (!canPlace(sideNow, t)) {
-      say('上限：每人最多 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮，不能再放了');
+      say('上限：每人最多 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵，不能再放了');
       return;
     }
-    // 飞机默认竖轴；大炮默认正对敌方（红朝上 U / 黑朝下 D）
-    var d0 = t === 'C' ? (sideNow === RED ? 'U' : 'D') : 'V';
-    board[r][c] = { t: t, s: sideNow, d: d0 };
+    // 飞机默认竖轴；大炮/喷火兵默认正对敌方（红朝上 U / 黑朝下 D）
+    var d0 = (t === 'C' || t === 'B') ? (sideNow === RED ? 'U' : 'D') : 'V';
+    var pc = { t: t, s: sideNow, d: d0 };
+    if (t === 'B') pc.cd = 0;          // 喷火兵燃料：0＝可喷火
+    board[r][c] = pc;
+    sfxMove();                 // 布阵落子＝走子音
     hand[sideNow][t]--;
     deployStep++;
     sel = null; moves = [];
@@ -758,18 +1158,34 @@
           ' 放' + tName(exp.t));
     } else {
       turn = RED;
-      say('双方布阵完毕（各 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮）· 点「开战」');
+      say('双方布阵完毕（各 1 元首 + 1 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵）· 点「开战」');
     }
   }
 
   function doMove(from, to) {
     var piece = board[from.r][from.c];
     var victim = board[to.r][to.c];
+    var wasElite = !!piece.elite;
+    // 必须在覆盖落点之前判定：只有【吃掉】医院 8 格内受护的棋子才同归于尽。
+    // 「喷到」不算（射线扫过／空格落点），吃到医院本体也不算；victim 为空直接不触发。
+    // 狙击手无视医院：吃受护棋子也不会同归于尽。
+    var mutual = !!victim && piece.t !== 'S' && isGuarded(to.r, to.c, victim.s);
+    killSniper(victim);       // 被吃的若是狙击手，记下阵亡（跳过其所属方下回合）
     board[from.r][from.c] = null;
     board[to.r][to.c] = piece;
     sel = null; moves = [];
+
+    /* 步兵升变（只有步兵）：到【对方底线】或累计吃掉对方 2 子 → 精锐步兵。
+       同归于尽优先：这一步人都要没了，就不给他升变（照样死）。
+       注意：打到医院本体不会同归于尽，所以那一步可以正常升变。 */
+    if (!mutual && !wasElite && piece.t === 'P') {
+      if (victim) piece.kills = (piece.kills || 0) + 1;   // victim 必为敌子
+      var enemyBase = piece.s === RED ? 0 : ROWS - 1;
+      if (to.r === enemyBase || piece.kills >= 2) piece.elite = true;
+    }
     var fx = gx(from.c), fy = gy(from.r), tx = gx(to.c), ty = gy(to.r);
     var capture = !!victim;
+    if (capture) sfxEat(); else sfxMove();   // 落子/吃子音效，与动画同时起
     var startAt = (typeof performance !== 'undefined' && performance.now)
       ? performance.now() : Date.now();
     anim = {
@@ -780,16 +1196,27 @@
       durFly:  capture ? 300 : 12,
       durLand: 6,
       durDie:  capture ? 200 : 9,
-      piece: piece, victim: victim,
+      piece: piece, victim: victim, mutual: mutual, actor: turn,
+      promo: piece.elite && !wasElite && !mutual,
       dist: Math.sqrt((tx - fx) * (tx - fx) + (ty - fy) * (ty - fy)),
       from: { x: fx, y: fy }, to: { x: tx, y: ty },
       key: { r: to.r, c: to.c }
     };
-    if (victim && victim.t === 'K')
-      say((turn === RED ? '红方' : '黑方') + '摧毁对方元首！还需两子进驻对方两个大本营才获胜');
-    else
-      say((turn === RED ? '红方' : '黑方') + tName(piece.t) +
-          (victim ? ' 吃掉对方的' + tName(victim.t) + '！' : ' 前进'));
+    var sideTxt = turn === RED ? '红方' : '黑方';
+    if (mutual) {
+      say(sideTxt + label(piece) + ' 吃掉了医院护住的' + label(victim) +
+          '！医院反击 → 同归于尽');
+    } else {
+      // 这一步若刚升变，走子播报仍用升变前的兵种名，升变单独追加
+      var actorTxt = piece.elite && !wasElite ? tName(piece.t) : label(piece);
+      var msg = victim && victim.t === 'K'
+        ? sideTxt + '摧毁对方元首！还需两子进驻对方两个大本营才获胜'
+        : sideTxt + actorTxt +
+          (victim ? ' 吃掉对方的' + label(victim) + '！' : ' 前进');
+      if (piece.elite && !wasElite)
+        msg += '　｜　升变为精锐步兵（周围 8 格 + 马步 8 格）';
+      say(msg);
+    }
   }
 
   cv.addEventListener('click', function (e) {
@@ -804,14 +1231,18 @@
 
   document.getElementById('clear').onclick = function () {
     closeTurnModal();
+    burnFx.length = 0;
+    sniperDead.length = 0;
     board = emptyBoard();
-    hand = { red: { K: 1, P: 1, T: 1, F: 1, C: 1 }, black: { K: 1, P: 1, T: 1, F: 1, C: 1 } };
+    hand = { red: { K: 1, P: 1, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 },
+                black: { K: 1, P: 1, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 } };
     deployStep = 0;
     turn = RED; sel = null; moves = []; phase = 'deploy'; anim = null;
     enforceCap();
     document.getElementById('ph').textContent = '布阵阶段';
     document.getElementById('ph').classList.add('on');
     document.getElementById('turn').classList.add('off');
+    document.getElementById('burn').classList.add('off');
     say('已清空 · 红方先放元首');
   };
   document.getElementById('start').onclick = function () {
@@ -830,14 +1261,20 @@
 
   /* 转向：原地不动、消耗一回合（惩罚）
      飞机：竖 V ↔ 横 H，直接对调，不弹窗
-     大炮：弹窗问「顺时针 / 逆时针 / 取消」，一次只转 90°
+     大炮 / 喷火兵：弹窗问「顺时针 / 逆时针 / 取消」，一次只转 90°
            顺时针 U→R→D→L→U，逆时针 U→L→D→R→U
            所以「上」想变「下」必须转两次 */
   function turnableSelected() {
-    return phase === 'battle' && !anim && sel &&
-      board[sel.r][sel.c] &&
-      (board[sel.r][sel.c].t === 'F' || board[sel.r][sel.c].t === 'C') &&
-      board[sel.r][sel.c].s === turn;
+    if (!(phase === 'battle' && !anim && sel && board[sel.r][sel.c])) return false;
+    var p = board[sel.r][sel.c];
+    return p.s === turn &&
+      (p.t === 'F' || p.t === 'C' || (p.t === 'B' && !p.cd));
+  }
+  function burnableSelected() {
+    if (!(phase === 'battle' && !anim && sel && board[sel.r][sel.c])) return false;
+    var p = board[sel.r][sel.c];
+    return p.s === turn && p.t === 'B' && !p.cd &&
+      burnTargets(sel.r, sel.c, p).length > 0;
   }
   function closeTurnModal() {
     modalOpen = false;
@@ -850,17 +1287,19 @@
     document.getElementById('mask').classList.add('show');
   }
   // dir: +1 顺时针 / -1 逆时针
-  function applyCanonTurn(dir) {
+  function applyTurn(dir) {
     if (!turnableSelected()) { closeTurnModal(); return; }
     var p = board[sel.r][sel.c];
-    if (p.t !== 'C') { closeTurnModal(); return; }
+    if (p.t !== 'C' && p.t !== 'B') { closeTurnModal(); return; }
     var idx = Math.max(0, CANON_SEQ.indexOf(p.d));
     p.d = CANON_SEQ[(idx + (dir > 0 ? 1 : 3)) % 4];
+    sfxMove();                 // 转炮口＝走子音
     closeTurnModal();
     sel = null; moves = [];
-    var msg = (turn === RED ? '红方' : '黑方') + '大炮' +
+    var msg = (turn === RED ? '红方' : '黑方') + tName(p.t) +
               (dir > 0 ? '顺时针 ↻ ' : '逆时针 ↺ ') + '转 90° → 朝' + CANON_TXT[p.d] +
-              '（只有这一向能无限格打） · 消耗一回合';
+              (p.t === 'C' ? '（只有这一向能无限格打）' : '（前方三格随之改变）') +
+              ' · 消耗一回合';
     turn = (turn === RED ? BLACK : RED);
     afterTurn();
     if (phase !== 'over') say(msg + '　｜　' + tipEl.textContent);
@@ -868,37 +1307,57 @@
   function turnPiece() {
     if (phase === 'over' || modalOpen) return;
     if (!turnableSelected()) {
-      say(phase === 'deploy' ? '开战后、选中自己的飞机或大炮才能转向'
-                            : '先选中自己的飞机或大炮，再点「↻ 转向」');
+      say(phase === 'deploy' ? '开战后、选中自己的飞机／大炮／喷火兵才能转向'
+                            : '先选中自己的飞机／大炮／喷火兵，再点「↻ 转向」');
       return;
     }
     var p = board[sel.r][sel.c];
     if (p.t === 'F') {                       // 飞机：竖↔横，直接转
       p.d = p.d === 'H' ? 'V' : 'H';
+      sfxMove();
       var msg = (turn === RED ? '红方' : '黑方') + '飞机转向 ' +
                 (p.d === 'H' ? '横（左右）' : '竖（上下）') + ' · 消耗一回合';
       sel = null; moves = [];
       turn = (turn === RED ? BLACK : RED);
       afterTurn();
       if (phase !== 'over') say(msg + '　｜　' + tipEl.textContent);
-    } else {                                 // 大炮：弹窗让用户选方向
+    } else {                                 // 大炮 / 喷火兵：弹窗选方向
       openTurnModal(p);
-      say('大炮转炮口：选顺时针还是逆时针（一次只转 90°）');
+      say(tName(p.t) + '转向：选顺时针还是逆时针（一次只转 90°）');
     }
   }
   document.getElementById('turn').onclick = turnPiece;
-  document.getElementById('mCw').onclick = function () { applyCanonTurn(1); };
-  document.getElementById('mCcw').onclick = function () { applyCanonTurn(-1); };
+  document.getElementById('burn').onclick = function () {
+    if (phase === 'over' || modalOpen || anim) return;
+    if (!burnableSelected()) {
+      say('先选中自己的喷火兵，且前方三格要有敌子才能喷火'); return;
+    }
+    var p = board[sel.r][sel.c];
+    doBurn(sel.r, sel.c, p);
+  };
+  document.getElementById('mCw').onclick = function () { applyTurn(1); };
+  document.getElementById('mCcw').onclick = function () { applyTurn(-1); };
   document.getElementById('mCancel').onclick = function () {
-    closeTurnModal(); say('取消转炮口 · 未消耗回合');
+    closeTurnModal(); say('取消转向 · 未消耗回合');
   };
   document.getElementById('mask').addEventListener('click', function (e) {
     if (e.target === this && modalOpen) {
-      closeTurnModal(); say('取消转炮口 · 未消耗回合');
+      closeTurnModal(); say('取消转向 · 未消耗回合');
     }
   });
 
-  function afterTurn() {
+  function afterTurn(actor) {
+    /* 喷火兵充能：在「刚行动完那一方」的回合末扣 1。
+       刚喷火那一回合带 justBurned 标记不扣，于是接下来正好 3 个己方回合不能动。
+       狙击手阵亡可能额外跳过一个回合，所以刚行动方由调用处显式传入。 */
+    var justMoved = actor || (turn === RED ? BLACK : RED);
+    for (var br = 0; br < ROWS; br++) for (var bc = 0; bc < COLS; bc++) {
+      var q = board[br][bc];
+      if (q && q.t === 'B' && q.s === justMoved && q.cd > 0) {
+        if (q.justBurned) q.justBurned = false;
+        else q.cd--;
+      }
+    }
     // 吃掉元首不算赢：还要两枚己方棋子分别进驻对方两个大本营
     var win = checkWin();
     if (win) {
@@ -916,35 +1375,14 @@
     if (inCheck(turn)) { flash = { side: turn }; say((turn === RED ? '红方' : '黑方') + '元首被将军！'); }
     else { flash = null; say((turn === RED ? '红方' : '黑方') + '行动'); }
   }
-  /* 顶部进度条：布阵走到第几步 / 战斗轮到谁 / 已结束 */
-  function updateStep() {
-    var txt = document.getElementById('stepTxt');
-    var fill = document.getElementById('stepFill');
-    var now = document.getElementById('stepNow');
-    var total = DEPLOY_ORDER.length;
-    if (phase === 'deploy') {
-      var exp = expectDeploy();
-      txt.textContent = '布阵 ' + deployStep + '/' + total;
-      fill.style.width = (deployStep / total * 100) + '%';
-      now.textContent = exp
-        ? (exp.s === RED ? '红方' : '黑方') + ' 放 ' + tName(exp.t)
-        : '布阵完毕 · 点开战';
-    } else if (phase === 'battle') {
-      txt.textContent = '战斗阶段';
-      fill.style.width = '100%';
-      now.textContent = (turn === RED ? '红方' : '黑方') + '行动';
-    } else {
-      txt.textContent = '对局结束';
-      fill.style.width = '100%';
-      now.textContent = '胜负已分';
-    }
-  }
   function loop() {
     pulse++;
     var canTurn = !!turnableSelected() && !modalOpen;
+    var canBurn = !!burnableSelected() && !modalOpen;
     document.getElementById('turn').classList.toggle('on', canTurn);
     document.getElementById('turn').classList.toggle('off', !canTurn);
-    updateStep();
+    document.getElementById('burn').classList.toggle('on', canBurn);
+    document.getElementById('burn').classList.toggle('off', !canBurn);
     if (anim) {
       var done = false;
       if (anim.timeBased) {
@@ -970,9 +1408,20 @@
         else if (anim.phase === 'die' && anim.t >= anim.durDie) done = true;
       }
       if (done) {
+        var a = anim;
+        if (a.mutual) {                            // 攻击方一起消失
+          killSniper(board[a.key.r][a.key.c]);
+          board[a.key.r][a.key.c] = null;
+        }
         anim = null;
         turn = (turn === RED ? BLACK : RED);
-        afterTurn();
+        var skMsg = takeSniperSkip();
+        afterTurn(a.actor);
+        // 回合提示会覆盖走子播报，升变这种大事再追加回来
+        if (a.promo && phase !== 'over')
+          say(tipEl.textContent + '　｜　升变为精锐步兵（周围 8 格 + 马步 8 格）');
+        if (skMsg && phase !== 'over')
+          say(tipEl.textContent + '　｜　' + skMsg);
       }
     }
     draw();
