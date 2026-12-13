@@ -94,6 +94,8 @@
     <span class="btn on" id="ph">布阵阶段</span>
     <span class="btn off" id="turn">↻ 转向</span>
     <span class="btn off" id="burn">✺ 喷火</span>
+    <span class="btn off" id="bomb">✷ 轰炸</span>
+    <span class="btn off" id="bombOk">✓ 确认轰炸</span>
     <span class="btn on" id="snd">♪ 音效</span>
     <span class="btn off" id="stopChain">⤫ 收手</span>
     <span class="btn off" id="dismount">▤ 下车</span>
@@ -106,7 +108,7 @@
   <details class="rules" id="rules" open>
     <summary>规 则</summary>
     <div class="legend">
-      <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车</b>，红黑交替各放一枚（步兵分两次放），共 20 步</div>
+      <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车</b>，红黑交替各放一枚（步兵分两次放），共 22 步</div>
       <div class="row"><span class="k">狙击手</span> <b>本身不能动</b>，只能靠吃子移动；<b>上下左右斜 8 向无视距离、无视遮挡</b>直取任意敌子。<b>无视医院、单方面杀</b>：打医院或医院护住的棋子都不会同归于尽；但打<b>医院护住的棋子</b>只能<b>远程射击</b>（点它再点目标，目标爆开，自己原地不动）。<b>狙击手一旦阵亡</b>，其所属方下个回合<b>直接跳过</b>＝击杀方连走两步</div>
       <div class="row"><span class="k">喷火兵</span> 正常走（正前／左前／右前各一格）；可<b>转 90°</b>（弹窗选顺逆、耗一回合），朝向决定<b>前方三格</b>：正前＋两个斜前。<b>喷火＝群体伤害</b>，一次烧掉三格内所有敌子、<b>自己原地不动</b>、<b>无视医院</b>。<b>登上装甲车后照样能喷火</b>（按车上喷火兵自己的朝向算三格，车与人都原地不动）。喷完<b>充能 3 个己方回合</b>：期间不能动、活靶子、不受医院保护</div>
       <div class="row"><span class="k">医院</span> 自身周围 <b>8 格</b>走动；<b>护住身边 8 格的己方棋子</b>，<b>真的吃掉</b>它们才<b>同归于尽</b>。<b>元首不受护</b>；<b>打／吃医院本体不会反击、不会同归于尽</b>，也护不了自己；<b>大炮射线只是喷到不算</b>，落在空格也不算。医院一死其余棋子立刻失去保护</div>
@@ -114,10 +116,12 @@
       <div class="row"><span class="k">大炮</span> <b>一次只朝一个方向</b>（上／右／下／左），这一向<b>无限格</b>射到底：<b>可越过棋子、没有遮挡</b>，空格可走、每个敌子都能打。点「↻ 转向」弹窗自选<b>顺时针／逆时针</b>，一次只转 <b>90°</b>（上转下要两次），<b>耗一回合</b></div>
       <div class="row"><span class="k">飞机</span> 竖／横两轴双向无限格、<b>遇子即停</b>（敌可吃己不可越）；转向直接对调，不弹窗</div>
       <div class="row"><span class="k">装甲车</span> 重型单位。<b>自身九宫格 8 格</b> ＋ 轻微碾：<b>向前 2 格 / 向后 2 格</b>（这两格上的敌子直接被碾过）、向左 1 格、向右 1 格；朝向固定不转。<b>登车</b>：除元首、医院外，己方棋子只要站在装甲车<b>九宫格范围内</b>，点那格装甲车即可登车，<b>耗一回合</b>；一次只载 1 枚。叠子走法＝<b>装甲车走法 ∪ 车上棋子走法</b>，两者都够得到时<b>按装甲车算</b>。<b>护盾</b>：敌方来吃叠子时只炸掉外层装甲车，<b>敌方棋子留在原地</b>（像刺了一刀），车上棋子留在原格活着；狙击远程射击、喷火群体烧同样只炸外层。放车上棋子下来也要<b>耗一回合</b>（点「▤ 下车」再点相邻空格）</div>
+      <div class="row"><span class="k">轰炸车</span> 重型火力单位，补上「面」这一维。<b>上下左右各一格</b>、<b>只能走空格、不能吃子</b>；点「✷ 轰炸」→ 点一格当 <b>3×3 中心</b> → 再点一次同格或点「✓ 确认轰炸」。<b>以自身为中心各方向 4 格的 9×9 内</b>任选 3×3（超出棋盘边裁掉），范围内<b>敌我通吃、元首也吃、连自己都会炸到</b>，装甲车叠子一起清掉。用后<b>装填 5 个己方回合</b>：期间<b>不能轰炸、但照常走空格</b>。<b>四邻全被堵死（走不了）时也不能轰炸</b></div>
       <div class="row"><span class="k">雷区</span> 中间两格<b>谁都不能进入、也不能越过</b>（踩到或经过就炸）；<b>只有飞机</b>能从上方飞过、但<b>不能降落</b>在雷区。大炮/狙击/坦克/装甲车的射线一律在雷区前截断</div>
       <div class="row"><span class="k">胜利</span> ① 先摧毁对方元首，再让<b>两枚己方棋子</b>分别进驻<b>对方两个大本营</b>；<b>元首不得进入大本营</b>。② <b>全歼</b>：一方棋子被吃光，直接判负（叠子外层炸掉后车上棋子仍在，不算全歼）</div>
-      <div class="row"><span class="k">和棋</span> 轮到某方时若<b>无任何合法动作</b>（典型：只剩一个正在充能的喷火兵）→ 直接<b>和棋</b>结束，不判负、也不无限跳过回合</div>
-      <div class="row"><span class="k">棋盘</span> 10 列 × 11 行，中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>。其余格子都是普通格</div>
+      <div class="row"><span class="k">困毙</span> 轮到某方时若<b>无任何合法动作</b>（典型：轰炸车四邻全被堵、或只剩充能中的喷火兵）→ 该方<b>直接判负</b>，不判和棋。理由：四对一封死已是必败盘面，若判和，劣势方就能故意把子送到对面把不可能赢的局搓成和</div>
+      <div class="row"><span class="k">地形</span> 共 <b>3 种 × 红黑各 2 块 = 12 格</b>，<b>上下对称 + 左右对称</b>；红方半场格底微红、黑方半场微黑，格内不写字，右下角画符号。<b>✚ 治疗区</b>：站在上面的棋子<b>不能被吃</b>（含喷火、狙击、装甲车碾、轰炸清场）；<b>元首与医院可以进入，但不受保护</b>。<b>╳ 反坦克阻碍区</b>：<b>坦克、装甲车、大炮</b>不能到、也不能经过（射线与碾线在此截断）。<b>⌖ 防空区</b>：<b>飞机、狙击手</b>不能到、也不能经过（飞行线与狙击射线在此截断）</div>
+      <div class="row"><span class="k">棋盘</span> 10 列 × 11 行，中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>；12 格特殊地形与雷区、大本营互不重叠，其余是普通格</div>
     </div>
   </details>
 
@@ -149,8 +153,8 @@
    棋子放在【格子中心】，不是网格线交点。
    行 0 在上（黑方），行 10 在下（红方）。
    布阵：红方 6..10 行 / 黑方 0..4 行；第 5 行中立。
-   每方 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车，
-   严格交替：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红B→黑B→红A→黑A（20 步）。
+   每方 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车，
+   严格交替：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红A→黑A→红G→黑G（22 步）。
    飞机 F：有朝向 d（'V' 竖 / 'H' 横），沿朝向双向无限格飞、遇子即停；转向耗一回合。
    大炮 C：朝向 d（U/R/D/L），仅该向无限格射到底；红默认 U、黑默认 D。
            可越过棋子、无遮挡规则（空格可走 / 每个敌子可打 / 己子越过去）。
@@ -180,10 +184,21 @@
    喷火兵可登上装甲车后照样喷火：burnerOf(host) 取出 rider 作为实际喷火者，
            按 rider.d 的三格锥形烧，车与人都原地不动，rider.cd=3 充能。
    全歼：一方棋盘上无任何棋子 → 直接判负（叠子外层炸掉后 rider 仍在，不算全歼）。
-   和棋：轮到某方但无任何合法动作（只剩充能中的喷火兵等）→ 和棋结束，避免死锁。
+   困毙：轮到某方但无任何合法动作 → 直接判负（原为和棋，防止劣势方故意搓和）。
    雷区：第 5 行中间两格（列 4、5）。谁都不能落在上面，也不能越过（踩到/经过就炸）；
          唯一例外是飞机：可飞过、不可降落；所有其它射线遇雷区即截断。
+   轰炸车 G：上下左右各一格、只走空格、不能吃子；点「✷ 轰炸」选 3×3 中心再确认，
+           以自身为中心各方向 4 格的 9×9 内任选 3×3（中心距自身 ≤3，出棋盘裁掉），
+           范围内敌我通吃、元首也吃、自己也在范围内照样被清，叠子整格移除；
+           用后 cd=5 装填 5 个己方回合，期间不能轰炸但照常走（justBombed 与喷火兵同款）；
+           bombBlocked：genMoves 为空（四邻全堵）时连轰炸也禁；
+           轰炸不进常规 doMove，走 doBomb 直接清场 + 换手 + afterTurn。
    大本营：上下底线左右各一处（列 1..3 与 6..8）。
+   地形：3 种特殊格，红黑各 2 块、共 12 块，上下对称 (r,c)->(10-r,9-c) 且左右对称 (r,c)->(r,9-c)。
+         · 治疗区(heal)：站上去的棋子不能被吃（含喷火/轰炸/碾/狙击）；元首与医院可进入但不享受保护。
+         · 反坦克阻碍区(antiT)：坦克 T / 装甲车 A / 大炮 C 不能到、不能经过（射线与碾线在此截断）。
+         · 防空区(antiA)：飞机 F / 狙击手 S 不能到、不能经过（飞行线与狙击射线在此截断）。
+         地形格底色：红方半场微红、黑方半场微黑；格内不写字，右下角画小符号（红十字／拒马／高射炮）。
    ============================================================ */
 (function () {
   'use strict';
@@ -356,10 +371,10 @@
   var turn = RED;
   var sel = null;
   var moves = [];
-  var hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 },
-                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 } };
-  // 硬限制：每方最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车
-  var CAP = { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 };
+  var hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 },
+                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 } };
+  // 硬限制：每方最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车
+  var CAP = { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 };
   function countOf(side, t) {
     var n = 0;
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++)
@@ -370,7 +385,8 @@
   function tName(t) {
     return t === 'K' ? '元首' : t === 'P' ? '步兵' : t === 'T' ? '坦克' :
            t === 'F' ? '飞机' : t === 'C' ? '大炮' : t === 'H' ? '医院' :
-           t === 'S' ? '狙击手' : t === 'B' ? '喷火兵' : '装甲车';
+           t === 'S' ? '狙击手' : t === 'B' ? '喷火兵' :
+           t === 'A' ? '装甲车' : '轰炸车';
   }
   /* 全部用纯文本几何/丁巴特符号，不用任何 emoji。
      FE0E 是「文本呈现」选择符，防止个别系统把符号渲染成彩色 emoji。 */
@@ -384,7 +400,8 @@
     H: '✚',   // 十字
     S: '⌖',   // 瞄准位（狙击手，纯文本符号）
     B: '✺',   // 火花（喷火兵，纯文本符号）
-    A: '▤'    // 方框图（装甲车，纯文本符号）
+    A: '▤',   // 方框图（装甲车，纯文本符号）
+    G: '⊗'    // 圈叉（轰炸车：范围打击，纯文本符号）
   };
   var ELITE_SYM = '✦';                 // 精锐步兵：四角星，纯文本符号
   var CHARGE_SYM = '➶';                // 冲锋兵：箭头，纯文本符号（非 emoji）
@@ -402,6 +419,7 @@
   // 牌面窄，升变后只写两字；提示栏用全名
   function shortLabel(p) {
     return p && p.t === 'A' ? '装甲' :
+           p && p.t === 'G' ? (p.cd > 0 ? '装填' + p.cd : '轰炸') :
            p && p.v === 'charge' ? '冲锋' : p && p.elite ? '精锐' : tName(p.t);
   }
   function enforceCap() {
@@ -415,9 +433,10 @@
       hand[s].S = Math.max(0, CAP.S - countOf(s, 'S'));
       hand[s].B = Math.max(0, CAP.B - countOf(s, 'B'));
       hand[s].A = Math.max(0, CAP.A - countOf(s, 'A'));
+      hand[s].G = Math.max(0, CAP.G - countOf(s, 'G'));
     });
   }
-  // 布阵顺序：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红B→黑B→红A→黑A（共 20 步）
+  // 布阵顺序：…→红A→黑A→红G→黑G（共 22 步）
   var DEPLOY_ORDER = [
     { s: RED,   t: 'K' },
     { s: BLACK, t: 'K' },
@@ -438,7 +457,9 @@
     { s: RED,   t: 'B' },
     { s: BLACK, t: 'B' },
     { s: RED,   t: 'A' },
-    { s: BLACK, t: 'A' }
+    { s: BLACK, t: 'A' },
+    { s: RED,   t: 'G' },
+    { s: BLACK, t: 'G' }
   ];
   var deployStep = 0;
   function expectDeploy() {
@@ -457,6 +478,8 @@
   var promoOpen = false;      // 升变选兵种弹窗
   var promoTarget = null;     // 待升变的那枚棋子位置 {r,c}
   var dismount = null;        // 下车放置状态 {r,c}：选中叠子点「▤ 下车」后等一个相邻空格
+  var bomb = null;            // 轰炸瞄准状态 {r,c,center:null|{r,c}}：点「✷ 轰炸」进入
+  var BOMB_CD = 5;           // 轰炸后装填：接下来 5 个己方回合不能轰炸
 
   function emptyBoard() {
     var b = [];
@@ -471,6 +494,48 @@
   /* 雷区：第 5 行中间两格（列 4、5）。谁都不能落在上面，也不能越过；
      只有飞机可以从上方飞过、但不能降落在那里。 */
   function isMine(r, c) { return r === 5 && (c === 4 || c === 5); }
+
+  /* ---------- 地形 ----------
+     3 种 × 红黑各 2 块 = 12 格；上下对称 (r,c)->(10-r,9-c)，左右对称 (r,c)->(r,9-c)。
+     位置自定，避开雷区 (5,4)(5,5) 与上下底线的大本营。
+     红方半场（下半）格底微红、黑方半场（上半）微黑；格内不写字，右下角画小符号。 */
+  var TERRAIN = {};
+  (function () {
+    var sets = [
+      { type: 'heal',  cells: [[8, 2], [8, 7], [2, 7], [2, 2]] },  // ✚ 治疗区
+      { type: 'antiT', cells: [[7, 4], [7, 5], [3, 5], [3, 4]] },  // ╳ 反坦克阻碍区
+      { type: 'antiA', cells: [[9, 1], [9, 8], [1, 8], [1, 1]] }   // ⌖ 防空区
+    ];
+    for (var i = 0; i < sets.length; i++)
+      for (var j = 0; j < sets[i].cells.length; j++) {
+        var r = sets[i].cells[j][0], c = sets[i].cells[j][1];
+        TERRAIN[r + ',' + c] = { type: sets[i].type, side: r >= 6 ? RED : BLACK };
+      }
+  })();
+  function terrainAt(r, c) { return TERRAIN[r + ',' + c] || null; }
+  function terrainName(t) {
+    return t.type === 'heal' ? '✚ 治疗区' : t.type === 'antiT' ? '╳ 反坦克阻碍区' : '⌖ 防空区';
+  }
+  function terrainRule(t) {
+    return t.type === 'heal' ? '上面的棋子不能被吃（元首／医院除外）' :
+           t.type === 'antiT' ? '坦克／装甲车／大炮不能到、不能经过' :
+           '飞机／狙击手不能到、不能经过';
+  }
+  /* 该棋子能否落在这一格。同一批限制也用于「不能经过」：射线／碾线遇此格即截断。 */
+  function terrainBlockedFor(p, r, c) {
+    var t = terrainAt(r, c);
+    if (!t || !p) return false;
+    if (t.type === 'antiT') return p.t === 'T' || p.t === 'A' || p.t === 'C';
+    if (t.type === 'antiA') return p.t === 'F' || p.t === 'S';
+    return false;
+  }
+  /* 治疗区保护：格上是治疗区、有棋子，且不是元首／医院（它们可以进，但不免疫） */
+  function terrainProtected(r, c) {
+    var t = terrainAt(r, c);
+    if (!t || t.type !== 'heal') return false;
+    var q = board[r][c];
+    return !!q && q.t !== 'K' && q.t !== 'H';
+  }
   function opponent(s) { return s === RED ? BLACK : RED; }
   function ownZone(side, r) { return side === RED ? (r >= 6 && r <= 10) : (r >= 0 && r <= 4); }
   function forwardOf(side) { return side === RED ? -1 : 1; }
@@ -491,14 +556,18 @@
   function finishMoves(out, p, r, c, allowMount) {
     var res = [], i;
     for (i = 0; i < out.length; i++) {
-      if (isMine(out[i].r, out[i].c)) continue;     // 雷区不可降落
-      res.push(out[i]);
+      var m = out[i];
+      if (isMine(m.r, m.c)) continue;                  // 雷区不可降落
+      if (terrainBlockedFor(p, m.r, m.c)) continue;     // 反坦克／防空区：该兵种不可落地
+      if (terrainProtected(m.r, m.c)) continue;         // 治疗区：站在上面的棋子不能被吃
+      res.push(m);
     }
-    if (allowMount && p && p.t !== 'K' && p.t !== 'H' && p.t !== 'A') {
+    if (allowMount && p && p.t !== 'K' && p.t !== 'H' && p.t !== 'A' && p.t !== 'G') {
       for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
         if (!dr && !dc) continue;
         var mr = r + dr, mc = c + dc;
         if (!inB(mr, mc) || isMine(mr, mc)) continue;
+        if (terrainBlockedFor(p, mr, mc)) continue;   // 登车者也不能登上禁区里的车
         var mq = board[mr][mc];
         if (mq && mq.t === 'A' && mq.s === p.s && !mq.rider)
           res.push({ r: mr, c: mc, mount: true });
@@ -542,6 +611,7 @@
       var cr = r + cd[0], cc = c + cd[1];
       while (inB(cr, cc)) {
         if (isMine(cr, cc)) break;            // 大炮射线不能越过雷区（经过就炸）
+        if (terrainBlockedFor(p, cr, cc)) break;  // 大炮不能经过反坦克阻碍区
         var cq = board[cr][cc];
         if (!cq) out.push({ r: cr, c: cc });          // 空格：可走
         else if (cq.s !== p.s) out.push({ r: cr, c: cc }); // 敌子：可打（不拦路）
@@ -561,6 +631,7 @@
         var fr = r + fdr, fc = c + fdc;
         while (inB(fr, fc)) {
           if (isMine(fr, fc)) { fr += fdr; fc += fdc; continue; }  // 飞机在天上，飞过地雷、不降落
+          if (terrainBlockedFor(p, fr, fc)) break;                  // 飞机不能经过防空区
           var fq = board[fr][fc];
           if (fq) {
             if (fq.s !== p.s) out.push({ r: fr, c: fc });
@@ -584,6 +655,7 @@
         var sr = r + ray8[i][0], sc = c + ray8[i][1];
         while (inB(sr, sc)) {
           if (isMine(sr, sc)) break;         // 狙击射线被雷区截断
+          if (terrainBlockedFor(p, sr, sc)) break;  // 狙击手射线不能经过防空区
           var sq = board[sr][sc];
           if (sq && sq.s !== p.s)
             out.push({ r: sr, c: sc, remote: isGuarded(sr, sc, sq.s) });
@@ -626,6 +698,7 @@
         var rr = r + dr, cc = c + dc;
         while (inB(rr, cc)) {
           if (isMine(rr, cc)) break;         // 坦克后步被雷区截断
+          if (terrainBlockedFor(p, rr, cc)) break;  // 坦克不能经过反坦克阻碍区
           var q = board[rr][cc];
           if (q) {
             if (q.s !== p.s) out.push({ r: rr, c: cc });
@@ -633,6 +706,19 @@
           }
           rr += dr; cc += dc;
         }
+      }
+      return out;
+    }
+
+    /* 轰炸车 G：上下左右各一格、只能落在【空格】，不能吃子。
+       冷却 cd 只禁轰炸、不禁移动，所以这里完全不看 cd。
+       落点雷区由 finishMoves 统一滤掉；四邻全堵时 genMoves 为空 → bombBlocked。 */
+    if (p.t === 'G') {
+      var gd = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+      for (i = 0; i < 4; i++) {
+        nr = r + gd[i][0]; nc = c + gd[i][1];
+        if (!inB(nr, nc) || board[nr][nc]) continue;
+        out.push({ r: nr, c: nc });
       }
       return out;
     }
@@ -658,6 +744,8 @@
         var c1r = r + stepR, c1c = c + stepC;
         var c2r = r + stepR * 2, c2c = c + stepC * 2;
         if (!inB(c2r, c2c) || isMine(c1r, c1c) || isMine(c2r, c2c)) continue;
+        // 装甲车不能经过／落到反坦克阻碍区（碾线整条作废）
+        if (terrainBlockedFor(p, c1r, c1c) || terrainBlockedFor(p, c2r, c2c)) continue;
         var q1 = board[c1r][c1c];
         if (q1 && q1.s === p.s) continue;                  // 己方子挡住碾线
         if (q1 && q1.s !== p.s) crush.push({ r: c1r, c: c1c });
@@ -783,7 +871,7 @@
      单方面杀、无视医院（不会同归于尽）；消耗这一回合。 */
   function doSnipe(from, to, p) {
     var victim = board[to.r][to.c];
-    if (!victim) return false;
+    if (!victim || terrainProtected(to.r, to.c)) return false;   // 治疗区免疫远程射击
     var shielded = !!victim.rider;      // 装甲车护盾：只炸外层，车上棋子留在原格
     if (shielded) board[to.r][to.c] = victim.rider;
     else board[to.r][to.c] = null;
@@ -822,7 +910,7 @@
       var nr = r + cone[i][0], nc = c + cone[i][1];
       if (!inB(nr, nc)) continue;
       var q = board[nr][nc];
-      if (q && q.s !== p.s) out.push({ r: nr, c: nc });
+      if (q && q.s !== p.s && !terrainProtected(nr, nc)) out.push({ r: nr, c: nc });
     }
     return out;
   }
@@ -835,6 +923,7 @@
     var n = targets.length;
     for (var i = 0; i < n; i++) {
       var bq = board[targets[i].r][targets[i].c];
+      if (!bq || terrainProtected(targets[i].r, targets[i].c)) continue; // 治疗区免疫
       if (bq && bq.rider) board[targets[i].r][targets[i].c] = bq.rider;  // 只烧掉外层装甲车
       else { killSniper(bq); board[targets[i].r][targets[i].c] = null; }
       burnFx.push({ r: targets[i].r, c: targets[i].c, born: pulse });
@@ -854,6 +943,80 @@
     // 回合提示会覆盖播报，把喷火结果追加回来
     if (phase !== 'over')
       say(tipEl.textContent + '　｜　' + msg + (skMsg ? '　｜　' + skMsg : ''));
+    return true;
+  }
+
+  /* ---------- 轰炸车 G ---------- */
+  /* 可选中心：中心距自身 ≤3，保证整个 3×3 落在「以自身为中心各方向 4 格」的 9×9 内。
+     超出棋盘边界的格子由 bombCells 裁掉。 */
+  function bombCenters(r, c) {
+    var out = [];
+    for (var dr = -3; dr <= 3; dr++) for (var dc = -3; dc <= 3; dc++) {
+      var cr = r + dr, cc = c + dc;
+      if (inB(cr, cc)) out.push({ r: cr, c: cc });
+    }
+    return out;
+  }
+  /* 以 center 为中心的 3×3，超出棋盘边界裁掉 */
+  function bombCells(center) {
+    var out = [];
+    if (!center) return out;
+    for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+      var r = center.r + dr, c = center.c + dc;
+      if (inB(r, c)) out.push({ r: r, c: c });
+    }
+    return out;
+  }
+  /* 四邻全被堵（走不了）时连轰炸也禁 —— 对应「旁边全被黑子阻住」那种场面 */
+  function bombBlocked(r, c) { return genMoves(r, c).length === 0; }
+  /* 有没有值得炸的 3×3：范围内至少一枚棋子（避免「炸空气」被当成合法动作） */
+  function hasBombTarget(r, c) {
+    var cs = bombCenters(r, c);
+    for (var i = 0; i < cs.length; i++) {
+      var cells = bombCells(cs[i]);
+      for (var j = 0; j < cells.length; j++)
+        if (board[cells[j].r][cells[j].c] &&
+            !terrainProtected(cells[j].r, cells[j].c)) return true;
+    }
+    return false;
+  }
+  function bombableSelected() {
+    if (!(phase === 'battle' && !anim && sel && board[sel.r][sel.c])) return false;
+    var p = board[sel.r][sel.c];
+    return p.s === turn && p.t === 'G' && !p.cd &&
+           !bombBlocked(sel.r, sel.c) && hasBombTarget(sel.r, sel.c);
+  }
+  /* 执行轰炸：范围内敌我通吃、元首也吃、自己也在范围内照样被清、叠子整格移除。
+     用后 cd=BOMB_CD + justBombed 标记，afterTurn 里扣，正好装填 5 个己方回合。 */
+  function doBomb(r, c, center) {
+    var p = board[r][c];
+    if (!p || p.t !== 'G' || p.cd > 0 || bombBlocked(r, c)) return false;
+    var ok = false, cs = bombCenters(r, c), i;
+    for (i = 0; i < cs.length; i++)
+      if (cs[i].r === center.r && cs[i].c === center.c) ok = true;
+    if (!ok) return false;
+
+    var cells = bombCells(center), n = 0;
+    for (i = 0; i < cells.length; i++) {
+      var cr = cells[i].r, cc = cells[i].c, q = board[cr][cc];
+      if (!q || terrainProtected(cr, cc)) continue;   // ✚ 治疗区：不被清场（元首／医院除外）
+      killSniper(q);
+      if (q.rider) killSniper(q.rider);       // 叠子连车上棋子一起清掉
+      board[cr][cc] = null;
+      n++;
+      burnFx.push({ r: cr, c: cc, born: pulse, bomb: true });
+    }
+    p.cd = BOMB_CD;
+    p.justBombed = true;                     // 本回合刚轰炸，不扣装填计数
+    sfxEat();
+    bomb = null; sel = null; moves = [];
+    var msg = (turn === RED ? '红方' : '黑方') + '轰炸车齐射！3×3 清掉 ' + n +
+              ' 枚（敌我通吃·元首也吃）· 接下来 ' + BOMB_CD + ' 个己方回合装填，期间仍可走空格';
+    var actor = turn;
+    turn = opponent(actor);
+    var skMsg = takeSniperSkip();
+    afterTurn(actor);
+    if (phase !== 'over') say(tipEl.textContent + '　｜　' + msg + (skMsg ? '　｜　' + skMsg : ''));
     return true;
   }
 
@@ -913,10 +1076,10 @@
         ? (loser === RED ? '红方' : '黑方') + '全部棋子已被歼灭'
         : '对方元首已摧毁，且两枚棋子进驻对方两个大本营');
   }
-  /* 和棋：轮到某方却没有任何合法动作。
-     合法动作＝有走子/登车落点、能喷火、能转向、或能下车。
-     典型死锁：只剩一个正在充能的喷火兵（cd 只在自己行动后才递减，
-     不判和棋就会无限空转），这里直接结束对局。 */
+  /* 困毙：轮到某方却没有任何合法动作。
+     合法动作＝有走子/登车落点、能喷火、能转向、能下车、或能轰炸。
+     典型死锁：只剩一个正在充能的喷火兵，或轰炸车四邻全被堵死。
+     afterTurn 里据此【直接判负】，不再判和棋。 */
   function hasAnyAction(side) {
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
       var q = board[r][c];
@@ -926,6 +1089,7 @@
       if (b && burnTargets(r, c, b).length) return true; // 喷火（含车上喷火兵）
       if (q.t === 'F' || q.t === 'C' || (q.t === 'B' && !q.cd)) return true; // 可转向
       if (q.t === 'A' && q.rider && dismountSpots(r, c).length) return true;  // 可下车
+      if (q.t === 'G' && !q.cd && !bombBlocked(r, c) && hasBombTarget(r, c)) return true; // 可轰炸
     }
     return false;
   }
@@ -944,6 +1108,67 @@
   }
 
   /* ---------- 绘制 ---------- */
+  /* 地形底色 + 角落小符号：红方半场微红、黑方半场微黑，格内不写文字。
+     画进静态棋盘缓存，不占每帧开销。 */
+  function drawTerrainIcon(g, type, side) {
+    g.lineCap = 'round'; g.lineJoin = 'round';
+    if (type === 'heal') {                 // ✚ 医院十字
+      g.fillStyle = side === RED ? 'rgba(178,38,50,0.80)' : 'rgba(38,38,40,0.76)';
+      g.fillRect(-2, -6.5, 4, 13);
+      g.fillRect(-6.5, -2, 13, 4);
+      g.strokeStyle = 'rgba(255,250,235,0.85)'; g.lineWidth = 0.7;
+      g.strokeRect(-2, -6.5, 4, 13);
+      g.strokeRect(-6.5, -2, 13, 4);
+    } else if (type === 'antiT') {        // ╳ 拒马（交叉杆 + 横杆 + 四端铆钉）
+      g.strokeStyle = side === RED ? 'rgba(100,60,32,0.85)' : 'rgba(38,38,40,0.80)';
+      g.lineWidth = 2.1;
+      g.beginPath();
+      g.moveTo(-6, -6); g.lineTo(6, 6);
+      g.moveTo(6, -6); g.lineTo(-6, 6);
+      g.moveTo(-7, 0); g.lineTo(7, 0);
+      g.stroke();
+      g.fillStyle = g.strokeStyle;
+      var pts = [[-6,-6],[6,-6],[-6,6],[6,6]];
+      for (var i = 0; i < 4; i++) {
+        g.beginPath(); g.arc(pts[i][0], pts[i][1], 1.5, 0, Math.PI * 2); g.fill();
+      }
+    } else {                             // ⌖ 高射炮（底座 + 斜炮管 + 准星）
+      g.strokeStyle = side === RED ? 'rgba(40,62,92,0.88)' : 'rgba(38,38,40,0.82)';
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(-6, 6); g.lineTo(6, 6);
+      g.moveTo(-3, 6); g.lineTo(0, 1); g.lineTo(3, 6);
+      g.moveTo(0, 1); g.lineTo(6, -6);
+      g.stroke();
+      g.fillStyle = g.strokeStyle;
+      g.beginPath(); g.arc(6, -6, 1.8, 0, Math.PI * 2); g.fill();
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(-6, -4); g.lineTo(-2, -4);
+      g.moveTo(-4, -6); g.lineTo(-4, -2);
+      g.stroke();
+    }
+  }
+  function drawTerrain() {
+    var g = ctx;
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+      var t = terrainAt(r, c);
+      if (!t) continue;
+      var x = lineX(c), y = lineY(r);
+      g.save();
+      g.fillStyle = t.side === RED ? 'rgba(178,32,45,0.11)' : 'rgba(35,32,30,0.10)';
+      g.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
+      g.strokeStyle = t.side === RED ? 'rgba(178,32,45,0.28)' : 'rgba(35,32,30,0.26)';
+      g.lineWidth = 1; g.setLineDash([3, 3]);
+      g.strokeRect(x + 4, y + 4, CELL - 8, CELL - 8);
+      g.setLineDash([]);
+      // 右下角小符号：格内不写文字，只留一个图形记号
+      g.translate(x + CELL - 10, y + CELL - 10);
+      drawTerrainIcon(g, t.type, t.side);
+      g.restore();
+    }
+  }
+
   function drawBoard() {
     var g = ctx, r, c, x, y;
     var X0 = MARGIN, Y0 = MARGIN, GW = COLS * CELL, GH = ROWS * CELL;
@@ -981,6 +1206,9 @@
     g.moveTo(X0, lineY(5)); g.lineTo(X0 + GW, lineY(5));   // 靠黑方那条边
     g.moveTo(X0, lineY(6)); g.lineTo(X0 + GW, lineY(6));   // 靠红方那条边
     g.stroke();
+
+    // ===== 特殊地形：12 格，底色 + 角落符号（在网格之上，但内缩不压线） =====
+    drawTerrain();
 
     // ===== 雷区：只有中间两格（第 5 行，列 4、5），细节只在这两格里 =====
     drawMinefield();
@@ -1164,7 +1392,8 @@
     roundRect(g, -w / 2, -h / 2, w, h, r); g.stroke();
 
     // 顶部阵营色条（精锐金色 / 冲锋橙红，一眼分得出升变结果）
-    g.fillStyle = p.t === 'A' ? (p.rider ? '#d9b45e' : '#8fa6ba') :
+    g.fillStyle = p.t === 'G' ? '#e08a3c' :
+                  p.t === 'A' ? (p.rider ? '#d9b45e' : '#8fa6ba') :
                   p.v === 'charge' ? '#e8833c' :
                   p.elite ? '#e2b446' : (p.s === RED ? '#e2606a' : '#8b929c');
     roundRect(g, -w / 2 + 4, -h / 2 + 3.5, w - 8, 4, 2); g.fill();
@@ -1206,13 +1435,53 @@
       g.font = 'bold 9px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
       g.fillText(SYM[p.rider.t] || '◆', -15, -13);
     }
-    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' || p.t === 'B' || p.t === 'A' ? 10 : 11) +
+    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' || p.t === 'B' || p.t === 'A' || p.t === 'G' ? 10 : 11) +
              'px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
     var dirTxt = p.t === 'F' ? (p.d === 'H' ? '←→' : '↑↓')
                : p.t === 'C' ? (ARROW[p.d] || '↑')
                : p.t === 'B' ? (p.cd > 0 ? '充能' + p.cd : (ARROW[p.d] || '↑'))
-               : p.t === 'A' ? (p.rider ? '▸' : (ARROW[p.d] || '↑')) : '';
+               : p.t === 'A' ? (p.rider ? '▸' : (ARROW[p.d] || '↑'))
+               : p.t === 'G' ? '' : '';
     g.fillText(shortLabel(p) + dirTxt, 0, 11);
+    g.restore();
+  }
+
+  /* 轰炸瞄准层：未选中心时标出全部可选中心；选好后把 3×3 画成橙红危险区 */
+  function drawBombOverlay() {
+    if (!bomb) return;
+    var g = ctx, i, x, y;
+    g.save();
+    if (!bomb.center) {
+      var cs = bombCenters(bomb.r, bomb.c);
+      g.strokeStyle = 'rgba(232,140,60,0.55)';
+      g.fillStyle = 'rgba(232,140,60,0.13)';
+      g.lineWidth = 1;
+      for (i = 0; i < cs.length; i++) {
+        x = lineX(cs[i].c) + 3; y = lineY(cs[i].r) + 3;
+        g.fillRect(x, y, CELL - 6, CELL - 6);
+        g.strokeRect(x, y, CELL - 6, CELL - 6);
+      }
+    } else {
+      var cells = bombCells(bomb.center);
+      for (i = 0; i < cells.length; i++) {
+        x = lineX(cells[i].c); y = lineY(cells[i].r);
+        g.fillStyle = 'rgba(226,70,40,0.34)';
+        g.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
+        g.strokeStyle = 'rgba(255,190,90,0.95)'; g.lineWidth = 2;
+        g.strokeRect(x + 2, y + 2, CELL - 4, CELL - 4);
+        // 小叉：这一格会被清掉（敌我通吃）
+        g.strokeStyle = 'rgba(255,225,160,0.9)'; g.lineWidth = 1.5;
+        g.beginPath();
+        g.moveTo(gx(cells[i].c) - 7, gy(cells[i].r) - 7);
+        g.lineTo(gx(cells[i].c) + 7, gy(cells[i].r) + 7);
+        g.moveTo(gx(cells[i].c) + 7, gy(cells[i].r) - 7);
+        g.lineTo(gx(cells[i].c) - 7, gy(cells[i].r) + 7);
+        g.stroke();
+      }
+      // 中心格再套一圈金框，提示「再点一次同格即确认」
+      g.strokeStyle = '#f0c24a'; g.lineWidth = 3;
+      g.strokeRect(lineX(bomb.center.c) + 3, lineY(bomb.center.r) + 3, CELL - 6, CELL - 6);
+    }
     g.restore();
   }
 
@@ -1220,6 +1489,7 @@
     if (!bgReady) rebuildBg();
     ctx.drawImage(bg, 0, 0);      // 一次贴图，替代每帧重画整块棋盘
     drawBaseHold();
+    drawBombOverlay();
     var g = ctx, i, r, c;
 
     // 可走处：黑子黑色箭头，红子红色箭头
@@ -1299,6 +1569,14 @@
       if (!pc) continue;
       if (skipKey && skipKey.r === r && skipKey.c === c) continue;
       drawPiece(pc, gx(c), gy(r), 1, 1);
+      // ✚ 治疗区里受保护的棋子：淡金虚环，一眼看出「吃不得」
+      if (terrainProtected(r, c)) {
+        g.save();
+        g.strokeStyle = 'rgba(206,162,58,0.92)'; g.lineWidth = 2;
+        g.setLineDash([4, 3]);
+        g.beginPath(); g.arc(gx(c), gy(r), 26, 0, Math.PI * 2); g.stroke();
+        g.restore();
+      }
     }
     // 喷火命中格的火焰特效（12 帧淡出扩散，省掉长时间重绘）
     for (var k = burnFx.length - 1; k >= 0; k--) {
@@ -1307,7 +1585,16 @@
       var ft = age / FX_FRAMES;
       g.save();
       g.globalAlpha = (1 - ft) * 0.8;
-      if (fx.snipe) {          // 狙击命中：金色爆开环
+      if (fx.bomb) {           // 轰炸命中：橙红冲击环
+        g.strokeStyle = '#ff9a44'; g.lineWidth = 4;
+        g.beginPath();
+        g.arc(gx(fx.c), gy(fx.r), 6 + 26 * ft, 0, Math.PI * 2);
+        g.stroke();
+        g.fillStyle = '#ffd070';
+        g.beginPath();
+        g.arc(gx(fx.c), gy(fx.r), 9 * (1 - ft), 0, Math.PI * 2);
+        g.fill();
+      } else if (fx.snipe) {  // 狙击命中：金色爆开环
         g.strokeStyle = '#f0c24a'; g.lineWidth = 3;
         g.beginPath();
         g.arc(gx(fx.c), gy(fx.r), 5 + 24 * ft, 0, Math.PI * 2);
@@ -1410,6 +1697,9 @@
       if (put && put.s === turn) {
         if (put.t === 'K' && isBaseCell(r, c)) { say('元首不得进入大本营，换个格子'); return; }
         if (isMine(r, c)) { say('雷区不能放棋子，换个格子'); return; }
+        if (terrainBlockedFor(put, r, c)) {
+          say('『' + terrainName(terrainAt(r, c)) + '』：' + terrainRule(terrainAt(r, c)) + '，换个格子'); return;
+        }
         board[r][c] = put; board[sel.r][sel.c] = null;
         sel = { r: r, c: c }; moves = [];
         say('已调整位置，可继续调整 · 再点一次取消选中'); return;
@@ -1424,6 +1714,29 @@
 
     if (phase === 'battle') {
       if (anim) return;
+      /* 轰炸瞄准模式：先点一格当 3×3 中心，再点同一格（或点「✓ 确认轰炸」）执行。
+         选中心阶段点非法格只提示不退出；已选中心后点别处＝取消，不耗回合。 */
+      if (bomb) {
+        var cs = bombCenters(bomb.r, bomb.c);
+        var valid = false;
+        for (var bi = 0; bi < cs.length; bi++)
+          if (cs[bi].r === r && cs[bi].c === c) valid = true;
+        if (bomb.center && bomb.center.r === r && bomb.center.c === c) {
+          doBomb(bomb.r, bomb.c, bomb.center); return;
+        }
+        if (valid) {
+          bomb.center = { r: r, c: c };
+          var nr2 = bombCells(bomb.center);
+          var cnt2 = 0;
+          for (var bj = 0; bj < nr2.length; bj++)
+            if (board[nr2[bj].r][nr2[bj].c] && !terrainProtected(nr2[bj].r, nr2[bj].c)) cnt2++;
+          say('已选 3×3 中心 · 范围内 ' + cnt2 + ' 枚棋子（敌我通吃）· 再点一次同格或点「✓ 确认轰炸」；点别处取消');
+          return;
+        }
+        if (!bomb.center) { say('中心须在以轰炸车为中心的各方向 4 格（9×9）内，换个格子'); return; }
+        bomb = null; sel = null; moves = [];
+        say('已取消轰炸 · 未消耗回合'); return;
+      }
       /* 下车放置模式：只能点高亮出来的相邻空格，点别处就取消 */
       if (dismount) {
         if (doDismount(r, c)) return;
@@ -1467,6 +1780,11 @@
           : (p.t === 'S' ? '，可无视距离越子狙杀' +
               (function(){ var n = 0; for (var j = 0; j < moves.length; j++) if (moves[j].remote) n++;
                            return n ? '（其中 ' + n + ' 处需远程射击）' : ''; })() : '');
+        if (p.t === 'G') {
+          extra += p.cd ? '（装填中，还需 ' + p.cd + ' 个己方回合，但仍可走空格）'
+                        : (bombBlocked(r, c) ? '（四邻全被堵，走不了也不能轰炸）'
+                                            : '，可点「✷ 轰炸」选 3×3 范围');
+        }
         if (p.t === 'A' && p.rider) {
           extra += '（载 ' + label(p.rider) + '，走法叠加·车优先）';
           var cb = burnerOf(p);
@@ -1477,7 +1795,11 @@
             '，可走 ' + moves.length + ' 处' + extra);
       } else {
         sel = null; moves = [];
+        var th = terrainAt(r, c);
         if (isMine(r, c)) say('雷区：谁都不能进入或越过（踩到/经过就炸）· 只有✈飞机能从上空飞过、但不能降落');
+        else if (th) say(terrainName(th) + '（' + (th.side === RED ? '红方' : '黑方') + '地形）：' +
+                         terrainRule(th) +
+                         (terrainProtected(r, c) ? ' · 此格棋子当前免疫被吃' : ''));
       }
     }
   }
@@ -1486,14 +1808,19 @@
     var sideNow = turn;
     if (t === 'K' && isBaseCell(r, c)) { say('元首不得进入大本营，换个格子'); return; }
     if (isMine(r, c)) { say('雷区不能放棋子，换个格子'); return; }
+    if (terrainBlockedFor({ t: t }, r, c)) {
+      var th = terrainAt(r, c);
+      say('『' + terrainName(th) + '』：' + terrainRule(th) + '，' + tName(t) + '不能放在这里'); return;
+    }
     if (!canPlace(sideNow, t)) {
-      say('上限：每人最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车，不能再放了');
+      say('上限：每人最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车，不能再放了');
       return;
     }
     // 飞机默认竖轴；大炮/喷火兵默认正对敌方（红朝上 U / 黑朝下 D）
     var d0 = (t === 'C' || t === 'B' || t === 'A') ? (sideNow === RED ? 'U' : 'D') : 'V';
     var pc = { t: t, s: sideNow, d: d0 };
     if (t === 'B') pc.cd = 0;          // 喷火兵燃料：0＝可喷火
+    if (t === 'G') pc.cd = 0;          // 轰炸车装填：0＝可轰炸
     board[r][c] = pc;
     sfxMove();                 // 布阵落子＝走子音
     hand[sideNow][t]--;
@@ -1507,7 +1834,7 @@
           ' 放' + tName(exp.t));
     } else {
       turn = RED;
-      say('双方布阵完毕（各 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车）· 点「开战」');
+      say('双方布阵完毕（各 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车）· 点「开战」');
     }
   }
 
@@ -1537,7 +1864,7 @@
   function doMount(from, to) {
     var p = board[from.r][from.c], car = board[to.r][to.c];
     if (!p || !car || car.t !== 'A' || car.rider || car.s !== p.s) return false;
-    if (p.t === 'K' || p.t === 'H' || p.t === 'A') return false;
+    if (p.t === 'K' || p.t === 'H' || p.t === 'A' || p.t === 'G') return false;
     board[from.r][from.c] = null;
     car.rider = p;
     sfxMove();
@@ -1554,11 +1881,12 @@
   }
   /* 下车放置模式：给出装甲车周围 8 格里的空格 */
   function dismountSpots(r, c) {
-    var out = [];
+    var out = [], car = board[r][c], rider = car && car.rider;
     for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
       if (!dr && !dc) continue;
       var nr = r + dr, nc = c + dc;
-      if (inB(nr, nc) && !isMine(nr, nc) && !board[nr][nc]) out.push({ r: nr, c: nc });
+      if (inB(nr, nc) && !isMine(nr, nc) && !board[nr][nc] &&
+          !terrainBlockedFor(rider, nr, nc)) out.push({ r: nr, c: nc });
     }
     return out;
   }
@@ -1592,14 +1920,15 @@
     var wasElite = !!piece.elite;
     if (!piece) return false;
     // 装甲车护盾优先：敌方吃叠子只炸外层，攻击方原地不动，不进入常规吃子流程
-    if (victim && victim.rider && victim.s !== piece.s && !to.remote)
+    if (victim && victim.rider && victim.s !== piece.s && !to.remote &&
+        !terrainProtected(to.r, to.c))
       return shieldHit(to.r, to.c, from, piece);
     // 碾子：装甲车前/后 2 格碾线，路径上的敌子先被碾掉（叠子只炸外层）
     var crushed = 0;
     if (to.crush && to.crush.length) {
       for (var ki = 0; ki < to.crush.length; ki++) {
         var kk = to.crush[ki], kp = board[kk.r][kk.c];
-        if (!kp || kp.s === piece.s) continue;
+        if (!kp || kp.s === piece.s || terrainProtected(kk.r, kk.c)) continue; // 治疗区碾不掉
         if (kp.rider) board[kk.r][kk.c] = kp.rider;
         else { killSniper(kp); board[kk.r][kk.c] = null; }
         crushed++;
@@ -1609,7 +1938,8 @@
     // 必须在覆盖落点之前判定：只有【吃掉】医院 8 格内受护的棋子才同归于尽。
     // 「喷到」不算（射线扫过／空格落点），吃到医院本体也不算；victim 为空直接不触发。
     // 狙击手无视医院：吃受护棋子也不会同归于尽。
-    var mutual = !!victim && piece.t !== 'S' && isGuarded(to.r, to.c, victim.s);
+    var mutual = !!victim && piece.t !== 'S' &&
+                 !terrainProtected(to.r, to.c) && isGuarded(to.r, to.c, victim.s);
     killSniper(victim);       // 被吃的若是狙击手，记下阵亡（跳过其所属方下回合）
     board[from.r][from.c] = null;
     board[to.r][to.c] = piece;
@@ -1678,11 +2008,12 @@
     promoTarget = null;
     chain = null;
     dismount = null;
+    bomb = null;
     burnFx.length = 0;
     sniperDead.length = 0;
     board = emptyBoard();
-    hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 },
-                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 } };
+    hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 },
+                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 } };
     deployStep = 0;
     turn = RED; sel = null; moves = []; phase = 'deploy'; anim = null;
     enforceCap();
@@ -1692,6 +2023,8 @@
     document.getElementById('burn').classList.add('off');
     document.getElementById('stopChain').classList.add('off');
     document.getElementById('dismount').classList.add('off');
+    document.getElementById('bomb').classList.add('off');
+    document.getElementById('bombOk').classList.add('off');
     say('已清空 · 红方先放元首');
   };
   document.getElementById('start').onclick = function () {
@@ -1703,7 +2036,7 @@
       return;
     }
     phase = 'battle'; turn = RED; sel = null; moves = [];
-    chain = null; dismount = null; closePromo(); promoTarget = null;
+    chain = null; dismount = null; bomb = null; closePromo(); promoTarget = null;
     document.getElementById('ph').textContent = '战斗阶段';
     document.getElementById('ph').classList.add('on');
     say('开战！红方先走');
@@ -1775,7 +2108,7 @@
       var nr = r + ch8[i][0], nc = c + ch8[i][1];
       if (!inB(nr, nc)) continue;
       var q = board[nr][nc];
-      if (q && q.s !== p.s) out.push({ r: nr, c: nc });
+      if (q && q.s !== p.s && !terrainProtected(nr, nc)) out.push({ r: nr, c: nc });
     }
     return out;
   }
@@ -1855,6 +2188,21 @@
     var p = board[sel.r][sel.c];
     doBurn(sel.r, sel.c, burnerOf(p));
   };
+  document.getElementById('bomb').onclick = function () {
+    if (phase === 'over' || modalOpen || promoOpen || chain || anim) return;
+    if (bomb) { bomb = null; sel = null; moves = []; say('已取消轰炸 · 未消耗回合'); return; }
+    if (!bombableSelected()) {
+      say('先选中自己的⊗轰炸车（装填完毕、四邻没被堵死），再点「✷ 轰炸」'); return;
+    }
+    bomb = { r: sel.r, c: sel.c, center: null };
+    moves = [];
+    say('轰炸瞄准：以自身为中心各方向 4 格（9×9）内，点一格当 3×3 中心（橙色格可选）· 再点一次同格确认');
+  };
+  document.getElementById('bombOk').onclick = function () {
+    if (phase === 'over' || modalOpen || promoOpen || chain || anim) return;
+    if (!bomb || !bomb.center) { say('先点「✷ 轰炸」再选一格当 3×3 中心'); return; }
+    doBomb(bomb.r, bomb.c, bomb.center);
+  };
   document.getElementById('mCw').onclick = function () { applyTurn(1); };
   document.getElementById('mCcw').onclick = function () { applyTurn(-1); };
   document.getElementById('mCancel').onclick = function () {
@@ -1882,6 +2230,11 @@
         if (q.rider.justBurned) q.rider.justBurned = false;
         else q.rider.cd--;
       }
+      // 轰炸车装填：只禁轰炸、不禁移动（rawMoves 不看 cd）
+      if (q && q.t === 'G' && q.s === justMoved && q.cd > 0) {
+        if (q.justBombed) q.justBombed = false;
+        else q.cd--;
+      }
     }
     // 吃掉元首不算赢：还要两枚己方棋子分别进驻对方两个大本营
     var win = checkWin();
@@ -1891,12 +2244,15 @@
       say(winReason(win));
       return;
     }
-    // 无子可动 → 和棋（例如只剩一个充能中的喷火兵）
+    // 无子可动 → 困毙判负（不判和棋，防止劣势方故意搓和）
     if (checkDraw()) {
-      phase = 'over'; sel = null; moves = []; flash = null; chain = null; dismount = null;
-      document.getElementById('ph').textContent = '和棋';
-      say('和棋：' + (turn === RED ? '红方' : '黑方') +
-          '无任何合法动作（如仅剩充能中的喷火兵）· 对局结束');
+      var stuck = turn, stuckWin = opponent(stuck);
+      phase = 'over'; sel = null; moves = []; flash = null;
+      chain = null; dismount = null; bomb = null;
+      document.getElementById('ph').textContent = '对局结束';
+      say('困毙判负：' + (stuck === RED ? '红方' : '黑方') +
+          '无任何合法动作（如轰炸车四邻全被堵死）→ ' +
+          (stuckWin === RED ? '红方' : '黑方') + '胜！');
       return;
     }
     if (!findKing(RED) || !findKing(BLACK)) {
@@ -1921,8 +2277,12 @@
     var canStop = !!chain && !modalOpen && !promoOpen && !anim;
     var canDismount = (!!dismountableSelected() || !!dismount) &&
                       !modalOpen && !promoOpen && !chain && !anim;
+    var canBomb = !!bombableSelected() && !modalOpen && !promoOpen &&
+                  !chain && !dismount && !anim;
+    var canBombOk = !!bomb && !!bomb.center && !modalOpen && !promoOpen && !anim;
     // 只有按钮态真的变了才碰 DOM
-    var bs = { turn: canTurn, burn: canBurn, stopChain: canStop, dismount: canDismount };
+    var bs = { turn: canTurn, burn: canBurn, stopChain: canStop,
+              dismount: canDismount, bomb: canBomb, bombOk: canBombOk };
     for (var bid in bs) {
       if (btnState[bid] === bs[bid]) continue;
       btnState[bid] = bs[bid];
