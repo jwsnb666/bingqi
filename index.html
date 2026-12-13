@@ -195,6 +195,20 @@
 
   var cv = document.getElementById('cv');
   var ctx = cv.getContext('2d');
+  /* 静态棋盘缓存：桌面麻布、白纸细沙(原本每帧 4 万次 1×1 fillRect)、
+     网格、雷区斜纹、大本营字牌全画一次，之后每帧只 drawImage 一张。
+     手机掉帧的元凶就是原来每帧重画整块棋盘，这一步直接去掉。 */
+  var bg = document.createElement('canvas');
+  bg.width = W; bg.height = H;
+  var bgCtx = bg.getContext('2d');
+  var bgReady = false;
+  function rebuildBg() {
+    var real = ctx;
+    ctx = bgCtx;          // 临时把绘制目标切到离屏层
+    drawBoard();
+    ctx = real;
+    bgReady = true;
+  }
   var tipEl = document.getElementById('tip');
 
   /* ---------- 音效：Web Audio 内联合成，无外部文件、不联网、断网可响 ----------
@@ -434,6 +448,11 @@
   var pulse = 0;
   var flash = null;
   var burnFx = [];            // 喷火命中格子的火焰特效
+  var FX_FRAMES = 12;         // 特效存活帧数（原来 30）
+  var FRAME_MS = 33;          // 动画上限 30fps；静止时降到 10fps
+  var IDLE_MS = 100;
+  var lastFrame = 0;
+  var btnState = {};          // 按钮态只在变化时写 DOM
   var chain = null;           // 冲锋兵连吃状态 {r,c,side}
   var promoOpen = false;      // 升变选兵种弹窗
   var promoTarget = null;     // 待升变的那枚棋子位置 {r,c}
@@ -1059,13 +1078,23 @@
       g.textAlign = 'center'; g.textBaseline = 'middle';
       for (var j = 0; j < 3; j++) g.fillText(chars[j], gx(cs[j]), gy(r));
 
-      // 已被对方棋子占领：金框 + 右上角 ✓（只作提示，不改变规则）
+    }
+  }
+  /* 已被对方棋子占领：金框 + 右上角 ✓（只作提示，不改变规则）。
+     这块依赖棋盘实时状态，不能进静态缓存，单独每帧画。 */
+  function drawBaseHold() {
+    var g = ctx, groups = [[1, 2, 3], [6, 7, 8]];
+    for (var si = 0; si < 2; si++) {
+      var side = si === 0 ? BLACK : RED, r = side === BLACK ? 0 : ROWS - 1;
       var attacker = side === BLACK ? RED : BLACK;
-      if (baseHeld(side, i, attacker)) {
+      for (var i = 0; i < groups.length; i++) {
+        if (!baseHeld(side, i, attacker)) continue;
+        var cs = groups[i];
         g.strokeStyle = 'rgba(184,134,44,0.95)'; g.lineWidth = 2.5;
         g.strokeRect(lineX(cs[0]) + 3, lineY(r) + 3, CELL * 3 - 6, CELL - 6);
         g.fillStyle = 'rgba(140,90,20,0.95)';
         g.font = 'bold 13px sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
         g.fillText('✓', lineX(cs[2]) + CELL - 10, lineY(r) + 10);
       }
     }
@@ -1188,7 +1217,9 @@
   }
 
   function draw() {
-    drawBoard();
+    if (!bgReady) rebuildBg();
+    ctx.drawImage(bg, 0, 0);      // 一次贴图，替代每帧重画整块棋盘
+    drawBaseHold();
     var g = ctx, i, r, c;
 
     // 可走处：黑子黑色箭头，红子红色箭头
@@ -1269,11 +1300,11 @@
       if (skipKey && skipKey.r === r && skipKey.c === c) continue;
       drawPiece(pc, gx(c), gy(r), 1, 1);
     }
-    // 喷火命中格的火焰特效（约 30 帧淡出扩散）
+    // 喷火命中格的火焰特效（12 帧淡出扩散，省掉长时间重绘）
     for (var k = burnFx.length - 1; k >= 0; k--) {
       var fx = burnFx[k], age = pulse - fx.born;
-      if (age > 30) { burnFx.splice(k, 1); continue; }
-      var ft = age / 30;
+      if (age > FX_FRAMES) { burnFx.splice(k, 1); continue; }
+      var ft = age / FX_FRAMES;
       g.save();
       g.globalAlpha = (1 - ft) * 0.8;
       if (fx.snipe) {          // 狙击命中：金色爆开环
@@ -1302,10 +1333,10 @@
       t = Math.min(1, a.t / a.durFly);
       // smootherstep：起步和收尾都软，不生硬
       ease = t * t * t * (t * (t * 6 - 15) + 10);
-      var arc = Math.sin(Math.PI * t) * (9 + a.dist * 0.09);
+      var arc = Math.sin(Math.PI * t) * (5 + a.dist * 0.05);
       ax = a.from.x + (a.to.x - a.from.x) * ease;
       ay = a.from.y + (a.to.y - a.from.y) * ease - arc;
-      rot = Math.sin(Math.PI * t) * 0.09 * (a.to.x >= a.from.x ? 1 : -1);
+      rot = Math.sin(Math.PI * t) * 0.04 * (a.to.x >= a.from.x ? 1 : -1);
       sc = 1.06;
     } else if (a.phase === 'land') {
       t = Math.min(1, a.t / a.durLand);
@@ -1601,12 +1632,12 @@
       ? performance.now() : Date.now();
     anim = {
       phase: 'fly', t: 0,
-      // 吃子：一条 0.5 秒的时间轴（飞 300ms + 被吃子淡出 200ms）。
-      // 只换计时单位，缓动公式、弧线、淡出一律不动；普通走子仍按原来的帧数。
+      // 吃子：一条 190ms 的时间轴（飞 110ms + 淡出 80ms），手机不再拖半秒。
+      // timeBased 保证掉帧也不会把动画拉长；普通走子帧数一并砍半。
       timeBased: capture, t0: capture ? startAt : 0,
-      durFly:  capture ? 300 : 12,
-      durLand: 6,
-      durDie:  capture ? 200 : 9,
+      durFly:  capture ? 110 : 5,
+      durLand: 3,
+      durDie:  capture ? 80 : 4,
       piece: piece, victim: victim, mutual: mutual, actor: turn,
       needPromo: needPromo,
       // 冲锋兵吃子且没同归于尽 → 动画结束后检查能否继续连吃
@@ -1876,21 +1907,29 @@
     if (inCheck(turn)) { flash = { side: turn }; say((turn === RED ? '红方' : '黑方') + '元首被将军！'); }
     else { flash = null; say((turn === RED ? '红方' : '黑方') + '行动'); }
   }
-  function loop() {
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    /* 帧率节流：动画/特效期间上限 30fps，静止时 10fps。
+       原来每帧都重画整块棋盘 + 4 次 DOM toggle，手机上必掉帧。 */
+    var busy = !!anim || burnFx.length > 0;
+    var gap = busy ? FRAME_MS : IDLE_MS;
+    if (lastFrame && ts - lastFrame < gap) return;
+    lastFrame = ts;
     pulse++;
     var canTurn = !!turnableSelected() && !modalOpen && !promoOpen && !chain && !dismount;
     var canBurn = !!burnableSelected() && !modalOpen && !promoOpen && !chain && !dismount;
     var canStop = !!chain && !modalOpen && !promoOpen && !anim;
     var canDismount = (!!dismountableSelected() || !!dismount) &&
                       !modalOpen && !promoOpen && !chain && !anim;
-    document.getElementById('turn').classList.toggle('on', canTurn);
-    document.getElementById('turn').classList.toggle('off', !canTurn);
-    document.getElementById('burn').classList.toggle('on', canBurn);
-    document.getElementById('burn').classList.toggle('off', !canBurn);
-    document.getElementById('stopChain').classList.toggle('on', canStop);
-    document.getElementById('stopChain').classList.toggle('off', !canStop);
-    document.getElementById('dismount').classList.toggle('on', canDismount);
-    document.getElementById('dismount').classList.toggle('off', !canDismount);
+    // 只有按钮态真的变了才碰 DOM
+    var bs = { turn: canTurn, burn: canBurn, stopChain: canStop, dismount: canDismount };
+    for (var bid in bs) {
+      if (btnState[bid] === bs[bid]) continue;
+      btnState[bid] = bs[bid];
+      var be = document.getElementById(bid);
+      be.classList.toggle('on', bs[bid]);
+      be.classList.toggle('off', !bs[bid]);
+    }
     if (anim) {
       var done = false;
       if (anim.timeBased) {
@@ -1956,10 +1995,10 @@
       }
     }
     draw();
-    requestAnimationFrame(loop);
   }
 
   board = emptyBoard();
+  rebuildBg();
   fit();
   loop();
 })();
