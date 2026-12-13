@@ -1339,26 +1339,52 @@
 
   /* ---------- 交互 ---------- */
   function say(s) { tipEl.textContent = s; }
+  // 布阵阶段当前该谁放什么；布完了就提示开战
+  function deployHint() {
+    var exp = expectDeploy();
+    return exp ? '轮到 ' + (exp.s === RED ? '红方' : '黑方') + ' 放' + tName(exp.t)
+               : '双方布阵完毕 · 点「开战」';
+  }
 
   function onTap(pos) {
     if (modalOpen || promoOpen || !pos || phase === 'over') return;
     var r = pos.r, c = pos.c, p = board[r][c];
 
     if (phase === 'deploy') {
-      if (!ownZone(turn, r)) { say('只能布置在自己半边（红方下方 6~10 行 / 黑方上方 0~4 行）'); return; }
+      /* 布阵阶段选中自己的棋子只是为了「挪位置」，必须能随时退出：
+         · 再点一次同一枚 → 取消选中
+         · 点对方棋子 / 己方半场外的格子 → 也取消选中
+         不清掉 sel 的话，之后点任何空格都会被挪位置逻辑吞掉，正常布阵就卡死了。 */
+      if (!ownZone(turn, r)) {
+        if (sel) { sel = null; moves = []; say('已取消选中 · 只能布置在自己半边（红方下方 6~10 行 / 黑方上方 0~4 行）'); }
+        else say('只能布置在自己半边（红方下方 6~10 行 / 黑方上方 0~4 行）');
+        return;
+      }
       if (p) {
-        if (p.s === turn) { sel = { r: r, c: c }; say('已选中自己的' + label(p) + '，点空格可挪位置'); }
-        else say('现在轮到 ' + (turn === RED ? '红方' : '黑方') + ' 放' +
-                 (expectDeploy() ? tName(expectDeploy().t) : '棋子') + '，先别动这枚');
-        moves = []; return;
+        if (p.s === turn) {
+          if (sel && sel.r === r && sel.c === c) {
+            sel = null; moves = [];
+            say('已取消选中 · ' + deployHint());
+          } else {
+            sel = { r: r, c: c }; moves = [];
+            say('已选中自己的' + label(p) + '，点空格可挪位置 · 再点一次取消选中');
+          }
+        } else {
+          sel = null; moves = [];
+          say('先别动这枚（已取消选中）· ' + deployHint());
+        }
+        return;
       }
       var put = sel ? board[sel.r][sel.c] : null;
       if (put && put.s === turn) {
         if (put.t === 'K' && isBaseCell(r, c)) { say('元首不得进入大本营，换个格子'); return; }
+        if (isMine(r, c)) { say('雷区不能放棋子，换个格子'); return; }
         board[r][c] = put; board[sel.r][sel.c] = null;
         sel = { r: r, c: c }; moves = [];
-        say('已调整位置，可继续调整'); return;
+        say('已调整位置，可继续调整 · 再点一次取消选中'); return;
       }
+      // sel 指向的棋子若已不在（例如被清掉），先收干净再按正常顺序落子
+      if (sel) { sel = null; moves = []; }
       var exp = expectDeploy();
       if (!exp) { say('双方都放完了，点「开战」'); return; }
       place(r, c, exp.t);
