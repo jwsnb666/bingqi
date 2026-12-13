@@ -96,6 +96,7 @@
     <span class="btn off" id="burn">✺ 喷火</span>
     <span class="btn on" id="snd">♪ 音效</span>
     <span class="btn off" id="stopChain">⤫ 收手</span>
+    <span class="btn off" id="dismount">▤ 下车</span>
     <span class="btn" id="clear">清空</span>
     <span class="btn" id="start">开战</span>
   </div>
@@ -105,15 +106,18 @@
   <details class="rules" id="rules" open>
     <summary>规 则</summary>
     <div class="legend">
-      <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵</b>，红黑交替各放一枚（步兵分两次放）</div>
+      <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车</b>，红黑交替各放一枚（步兵分两次放），共 20 步</div>
       <div class="row"><span class="k">狙击手</span> <b>本身不能动</b>，只能靠吃子移动；<b>上下左右斜 8 向无视距离、无视遮挡</b>直取任意敌子。<b>无视医院、单方面杀</b>：打医院或医院护住的棋子都不会同归于尽；但打<b>医院护住的棋子</b>只能<b>远程射击</b>（点它再点目标，目标爆开，自己原地不动）。<b>狙击手一旦阵亡</b>，其所属方下个回合<b>直接跳过</b>＝击杀方连走两步</div>
-      <div class="row"><span class="k">喷火兵</span> 正常走（正前／左前／右前各一格）；可<b>转 90°</b>（弹窗选顺逆、耗一回合），朝向决定<b>前方三格</b>：正前＋两个斜前。<b>喷火＝群体伤害</b>，一次烧掉三格内所有敌子、<b>自己原地不动</b>、<b>无视医院</b>。喷完<b>充能 3 个己方回合</b>：期间不能动、活靶子、不受医院保护</div>
+      <div class="row"><span class="k">喷火兵</span> 正常走（正前／左前／右前各一格）；可<b>转 90°</b>（弹窗选顺逆、耗一回合），朝向决定<b>前方三格</b>：正前＋两个斜前。<b>喷火＝群体伤害</b>，一次烧掉三格内所有敌子、<b>自己原地不动</b>、<b>无视医院</b>。<b>登上装甲车后照样能喷火</b>（按车上喷火兵自己的朝向算三格，车与人都原地不动）。喷完<b>充能 3 个己方回合</b>：期间不能动、活靶子、不受医院保护</div>
       <div class="row"><span class="k">医院</span> 自身周围 <b>8 格</b>走动；<b>护住身边 8 格的己方棋子</b>，<b>真的吃掉</b>它们才<b>同归于尽</b>。<b>元首不受护</b>；<b>打／吃医院本体不会反击、不会同归于尽</b>，也护不了自己；<b>大炮射线只是喷到不算</b>，落在空格也不算。医院一死其余棋子立刻失去保护</div>
       <div class="row"><span class="k">升变</span> 只有<b>步兵</b>能升变：<b>走到对方底线</b>或<b>累计吃掉对方 2 子</b> → 弹窗<b>自己选</b>：<b>✦ 精锐步兵</b>（周围 8 格 + 马步 8 格＝16 格，马不蹩腿）或 <b>➶ 冲锋兵</b>（只走自身九宫格 8 格，但<b>吃子后还能吃就一直吃、无次数限制</b>，点「⤫ 收手」才结束）。若升变那一步吃到医院护住的棋子，<b>照样同归于尽</b></div>
       <div class="row"><span class="k">大炮</span> <b>一次只朝一个方向</b>（上／右／下／左），这一向<b>无限格</b>射到底：<b>可越过棋子、没有遮挡</b>，空格可走、每个敌子都能打。点「↻ 转向」弹窗自选<b>顺时针／逆时针</b>，一次只转 <b>90°</b>（上转下要两次），<b>耗一回合</b></div>
       <div class="row"><span class="k">飞机</span> 竖／横两轴双向无限格、<b>遇子即停</b>（敌可吃己不可越）；转向直接对调，不弹窗</div>
-      <div class="row"><span class="k">胜利</span> 先摧毁对方元首，再让<b>两枚己方棋子</b>分别进驻<b>对方两个大本营</b>；<b>元首不得进入大本营</b></div>
-      <div class="row"><span class="k">棋盘</span> 中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>。其余格子都是普通格</div>
+      <div class="row"><span class="k">装甲车</span> 重型单位。<b>自身九宫格 8 格</b> ＋ 轻微碾：<b>向前 2 格 / 向后 2 格</b>（这两格上的敌子直接被碾过）、向左 1 格、向右 1 格；朝向固定不转。<b>登车</b>：除元首、医院外，己方棋子只要站在装甲车<b>九宫格范围内</b>，点那格装甲车即可登车，<b>耗一回合</b>；一次只载 1 枚。叠子走法＝<b>装甲车走法 ∪ 车上棋子走法</b>，两者都够得到时<b>按装甲车算</b>。<b>护盾</b>：敌方来吃叠子时只炸掉外层装甲车，<b>敌方棋子留在原地</b>（像刺了一刀），车上棋子留在原格活着；狙击远程射击、喷火群体烧同样只炸外层。放车上棋子下来也要<b>耗一回合</b>（点「▤ 下车」再点相邻空格）</div>
+      <div class="row"><span class="k">雷区</span> 中间两格<b>谁都不能进入、也不能越过</b>（踩到或经过就炸）；<b>只有飞机</b>能从上方飞过、但<b>不能降落</b>在雷区。大炮/狙击/坦克/装甲车的射线一律在雷区前截断</div>
+      <div class="row"><span class="k">胜利</span> ① 先摧毁对方元首，再让<b>两枚己方棋子</b>分别进驻<b>对方两个大本营</b>；<b>元首不得进入大本营</b>。② <b>全歼</b>：一方棋子被吃光，直接判负（叠子外层炸掉后车上棋子仍在，不算全歼）</div>
+      <div class="row"><span class="k">和棋</span> 轮到某方时若<b>无任何合法动作</b>（典型：只剩一个正在充能的喷火兵）→ 直接<b>和棋</b>结束，不判负、也不无限跳过回合</div>
+      <div class="row"><span class="k">棋盘</span> 10 列 × 11 行，中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>。其余格子都是普通格</div>
     </div>
   </details>
 
@@ -145,8 +149,8 @@
    棋子放在【格子中心】，不是网格线交点。
    行 0 在上（黑方），行 10 在下（红方）。
    布阵：红方 6..10 行 / 黑方 0..4 行；第 5 行中立。
-   每方 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵，
-   严格交替：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红B→黑B。
+   每方 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车，
+   严格交替：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红B→黑B→红A→黑A（20 步）。
    飞机 F：有朝向 d（'V' 竖 / 'H' 横），沿朝向双向无限格飞、遇子即停；转向耗一回合。
    大炮 C：朝向 d（U/R/D/L），仅该向无限格射到底；红默认 U、黑默认 D。
            可越过棋子、无遮挡规则（空格可走 / 每个敌子可打 / 己子越过去）。
@@ -164,7 +168,21 @@
            狙击手一旦阵亡，其所属方的下个回合被跳过（击杀方连走两步）。
    喷火兵 B：正常走；90° 顺逆转向（弹窗/耗一回合）；朝向前方三格群体烧敌子，
            原地不动、无视医院；喷完充能 3 个己方回合（不能动/活靶子/不受护）。
-   雷区：第 5 行中间两格（列 4、5）。
+   装甲车 A：重型单位。自身九宫格 8 格 + 轻微碾（向前 2 / 向后 2，碾掉这两格上的敌子；
+           向左 1 / 向右 1 已在九宫格里）。朝向固定：红 U、黑 D，不转。
+           登车：除元首/医院外，己方棋子站在 A 的九宫格范围内，点 A 那格即可登车，
+                 耗一回合，一次只载 1 枚（存于 p.rider）。
+           叠子走法 = A 走法 ∪ rider 走法；两者都够得到按 A 算（via:'car'），
+                 只有 rider 够得到才按 rider 算（via:'rider'），整体叠子一起移动。
+           护盾：敌方吃叠子 → 只炸掉外层 A，敌方棋子原地不动，rider 留原格活着；
+                 狙击远程射击 / 喷火群体烧同样只炸外层。
+           下车：点「▤ 下车」再点 A 相邻 8 格里的空格，耗一回合。
+   喷火兵可登上装甲车后照样喷火：burnerOf(host) 取出 rider 作为实际喷火者，
+           按 rider.d 的三格锥形烧，车与人都原地不动，rider.cd=3 充能。
+   全歼：一方棋盘上无任何棋子 → 直接判负（叠子外层炸掉后 rider 仍在，不算全歼）。
+   和棋：轮到某方但无任何合法动作（只剩充能中的喷火兵等）→ 和棋结束，避免死锁。
+   雷区：第 5 行中间两格（列 4、5）。谁都不能落在上面，也不能越过（踩到/经过就炸）；
+         唯一例外是飞机：可飞过、不可降落；所有其它射线遇雷区即截断。
    大本营：上下底线左右各一处（列 1..3 与 6..8）。
    ============================================================ */
 (function () {
@@ -324,10 +342,10 @@
   var turn = RED;
   var sel = null;
   var moves = [];
-  var hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 },
-                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 } };
-  // 硬限制：每方最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵
-  var CAP = { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 };
+  var hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 },
+                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 } };
+  // 硬限制：每方最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车
+  var CAP = { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 };
   function countOf(side, t) {
     var n = 0;
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++)
@@ -338,7 +356,7 @@
   function tName(t) {
     return t === 'K' ? '元首' : t === 'P' ? '步兵' : t === 'T' ? '坦克' :
            t === 'F' ? '飞机' : t === 'C' ? '大炮' : t === 'H' ? '医院' :
-           t === 'S' ? '狙击手' : '喷火兵';
+           t === 'S' ? '狙击手' : t === 'B' ? '喷火兵' : '装甲车';
   }
   /* 全部用纯文本几何/丁巴特符号，不用任何 emoji。
      FE0E 是「文本呈现」选择符，防止个别系统把符号渲染成彩色 emoji。 */
@@ -351,7 +369,8 @@
     C: '◎',   // 双圆
     H: '✚',   // 十字
     S: '⌖',   // 瞄准位（狙击手，纯文本符号）
-    B: '✺'    // 火花（喷火兵，纯文本符号）
+    B: '✺',   // 火花（喷火兵，纯文本符号）
+    A: '▤'    // 方框图（装甲车，纯文本符号）
   };
   var ELITE_SYM = '✦';                 // 精锐步兵：四角星，纯文本符号
   var CHARGE_SYM = '➶';                // 冲锋兵：箭头，纯文本符号（非 emoji）
@@ -361,12 +380,15 @@
             p && p.elite ? ELITE_SYM : (SYM[p.t] || '◆')) + TEXT_VS;
   }
   function label(p) {
-    return p && p.v === 'charge' ? '冲锋兵' :
-           p && p.elite ? '精锐步兵' : tName(p.t);
+    if (!p) return '棋子';
+    if (p.t === 'A' && p.rider) return '装甲车·' + label(p.rider);
+    return p.v === 'charge' ? '冲锋兵' :
+           p.elite ? '精锐步兵' : tName(p.t);
   }
   // 牌面窄，升变后只写两字；提示栏用全名
   function shortLabel(p) {
-    return p && p.v === 'charge' ? '冲锋' : p && p.elite ? '精锐' : tName(p.t);
+    return p && p.t === 'A' ? '装甲' :
+           p && p.v === 'charge' ? '冲锋' : p && p.elite ? '精锐' : tName(p.t);
   }
   function enforceCap() {
     ['red', 'black'].forEach(function (s) {
@@ -378,9 +400,10 @@
       hand[s].H = Math.max(0, CAP.H - countOf(s, 'H'));
       hand[s].S = Math.max(0, CAP.S - countOf(s, 'S'));
       hand[s].B = Math.max(0, CAP.B - countOf(s, 'B'));
+      hand[s].A = Math.max(0, CAP.A - countOf(s, 'A'));
     });
   }
-  // 布阵顺序：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红B→黑B（共 18 步）
+  // 布阵顺序：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红B→黑B→红A→黑A（共 20 步）
   var DEPLOY_ORDER = [
     { s: RED,   t: 'K' },
     { s: BLACK, t: 'K' },
@@ -399,7 +422,9 @@
     { s: RED,   t: 'S' },
     { s: BLACK, t: 'S' },
     { s: RED,   t: 'B' },
-    { s: BLACK, t: 'B' }
+    { s: BLACK, t: 'B' },
+    { s: RED,   t: 'A' },
+    { s: BLACK, t: 'A' }
   ];
   var deployStep = 0;
   function expectDeploy() {
@@ -412,6 +437,7 @@
   var chain = null;           // 冲锋兵连吃状态 {r,c,side}
   var promoOpen = false;      // 升变选兵种弹窗
   var promoTarget = null;     // 待升变的那枚棋子位置 {r,c}
+  var dismount = null;        // 下车放置状态 {r,c}：选中叠子点「▤ 下车」后等一个相邻空格
 
   function emptyBoard() {
     var b = [];
@@ -423,6 +449,10 @@
     return b;
   }
   function inB(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
+  /* 雷区：第 5 行中间两格（列 4、5）。谁都不能落在上面，也不能越过；
+     只有飞机可以从上方飞过、但不能降落在那里。 */
+  function isMine(r, c) { return r === 5 && (c === 4 || c === 5); }
+  function opponent(s) { return s === RED ? BLACK : RED; }
   function ownZone(side, r) { return side === RED ? (r >= 6 && r <= 10) : (r >= 0 && r <= 4); }
   function forwardOf(side) { return side === RED ? -1 : 1; }
 
@@ -437,8 +467,50 @@
   }
 
   /* ---------- 着法 ---------- */
-  function genMoves(r, c) {
-    var p = board[r][c], out = [];
+  /* 登车 + 落点收尾：统一滤掉落在雷区的点，并给「可登上己方空装甲车」的棋子加落点。
+     登车条件：该棋子不是元首/医院/装甲车，且装甲车就在它的九宫格范围内（相邻 8 格）。 */
+  function finishMoves(out, p, r, c, allowMount) {
+    var res = [], i;
+    for (i = 0; i < out.length; i++) {
+      if (isMine(out[i].r, out[i].c)) continue;     // 雷区不可降落
+      res.push(out[i]);
+    }
+    if (allowMount && p && p.t !== 'K' && p.t !== 'H' && p.t !== 'A') {
+      for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+        if (!dr && !dc) continue;
+        var mr = r + dr, mc = c + dc;
+        if (!inB(mr, mc) || isMine(mr, mc)) continue;
+        var mq = board[mr][mc];
+        if (mq && mq.t === 'A' && mq.s === p.s && !mq.rider)
+          res.push({ r: mr, c: mc, mount: true });
+      }
+    }
+    return res;
+  }
+  /* 叠子走法 = 装甲车走法 ∪ 车上棋子原本的走法，装甲车优先：
+     两者都够得到 → 按装甲车算（via:'car'）；只有车上棋子够得到 → 才按它算（via:'rider'）。 */
+  function genMoves(r, c, override) {
+    var p = override || board[r][c];
+    if (!p) return [];
+    if (p.rider && !override) {
+      if (p.rider.t === 'B' && p.rider.cd > 0) return [];   // 充能中的喷火兵乘车也不准动
+      var carOnly = { t: p.t, s: p.s, d: p.d };
+      var cm = finishMoves(rawMoves(r, c, carOnly), carOnly, r, c, false);
+      var rm = finishMoves(rawMoves(r, c, p.rider), p.rider, r, c, false);
+      var out = [], seen = {}, i;
+      for (i = 0; i < cm.length; i++) {
+        cm[i].via = 'car'; out.push(cm[i]); seen[cm[i].r + ',' + cm[i].c] = 1;
+      }
+      for (i = 0; i < rm.length; i++) {
+        var k = rm[i].r + ',' + rm[i].c;
+        if (!seen[k]) { rm[i].via = 'rider'; out.push(rm[i]); }
+      }
+      return out;
+    }
+    return finishMoves(rawMoves(r, c, override), p, r, c, !override);
+  }
+  function rawMoves(r, c, override) {
+    var p = override || board[r][c], out = [];
     if (!p) return out;
     var i, nr, nc, dirs;
 
@@ -450,6 +522,7 @@
       var cd = CANON_DIR[p.d] || CANON_DIR.U;
       var cr = r + cd[0], cc = c + cd[1];
       while (inB(cr, cc)) {
+        if (isMine(cr, cc)) break;            // 大炮射线不能越过雷区（经过就炸）
         var cq = board[cr][cc];
         if (!cq) out.push({ r: cr, c: cc });          // 空格：可走
         else if (cq.s !== p.s) out.push({ r: cr, c: cc }); // 敌子：可打（不拦路）
@@ -468,6 +541,7 @@
         var fdr = axis[i][0], fdc = axis[i][1];
         var fr = r + fdr, fc = c + fdc;
         while (inB(fr, fc)) {
+          if (isMine(fr, fc)) { fr += fdr; fc += fdc; continue; }  // 飞机在天上，飞过地雷、不降落
           var fq = board[fr][fc];
           if (fq) {
             if (fq.s !== p.s) out.push({ r: fr, c: fc });
@@ -490,6 +564,7 @@
       for (i = 0; i < 8; i++) {
         var sr = r + ray8[i][0], sc = c + ray8[i][1];
         while (inB(sr, sc)) {
+          if (isMine(sr, sc)) break;         // 狙击射线被雷区截断
           var sq = board[sr][sc];
           if (sq && sq.s !== p.s)
             out.push({ r: sr, c: sc, remote: isGuarded(sr, sc, sq.s) });
@@ -531,6 +606,7 @@
         var dr = eight[i][0], dc = eight[i][1];
         var rr = r + dr, cc = c + dc;
         while (inB(rr, cc)) {
+          if (isMine(rr, cc)) break;         // 坦克后步被雷区截断
           var q = board[rr][cc];
           if (q) {
             if (q.s !== p.s) out.push({ r: rr, c: cc });
@@ -538,6 +614,37 @@
           }
           rr += dr; cc += dc;
         }
+      }
+      return out;
+    }
+
+    /* 装甲车 A：自身九宫格 8 格 + 轻微碾（向前 2 / 向后 2 格，碾掉这两格上的敌子）。
+       向左 1 / 向右 1 本来就在九宫格里。朝向固定：红 U、黑 D，不转。
+       碾线遇雷区、己方子即停；落点若是敌子则正常吃，路径上的敌子记在 crush 里。 */
+    if (p.t === 'A') {
+      var a8 = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+      for (i = 0; i < 8; i++) {
+        nr = r + a8[i][0]; nc = c + a8[i][1];
+        if (!inB(nr, nc)) continue;
+        var aq = board[nr][nc];
+        if (aq && aq.s === p.s) continue;
+        out.push({ r: nr, c: nc });
+      }
+      var av = CANON_DIR[p.d] || CANON_DIR.U;              // 前
+      var ab = [-av[0], -av[1]];                          // 后
+      var axes = [av, ab];
+      for (i = 0; i < 2; i++) {
+        var stepR = axes[i][0], stepC = axes[i][1];
+        var crush = [];
+        var c1r = r + stepR, c1c = c + stepC;
+        var c2r = r + stepR * 2, c2c = c + stepC * 2;
+        if (!inB(c2r, c2c) || isMine(c1r, c1c) || isMine(c2r, c2c)) continue;
+        var q1 = board[c1r][c1c];
+        if (q1 && q1.s === p.s) continue;                  // 己方子挡住碾线
+        if (q1 && q1.s !== p.s) crush.push({ r: c1r, c: c1c });
+        var q2 = board[c2r][c2c];
+        if (q2 && q2.s === p.s) continue;
+        out.push({ r: c2r, c: c2c, crush: crush });
       }
       return out;
     }
@@ -658,13 +765,16 @@
   function doSnipe(from, to, p) {
     var victim = board[to.r][to.c];
     if (!victim) return false;
-    board[to.r][to.c] = null;
-    killSniper(victim);
+    var shielded = !!victim.rider;      // 装甲车护盾：只炸外层，车上棋子留在原格
+    if (shielded) board[to.r][to.c] = victim.rider;
+    else board[to.r][to.c] = null;
+    if (!shielded) killSniper(victim);
     sfxEat();                 // 远程射击＝吃子音
     burnFx.push({ r: to.r, c: to.c, born: pulse, snipe: true });
     sel = null; moves = [];
     var msg = (turn === RED ? '红方' : '黑方') + '狙击手远程射击！' +
-              label(victim) + ' 爆开（原地不动、无视医院）';
+              (shielded ? '只炸掉▤装甲车外层，' + label(victim.rider) + ' 留在原格（护盾）'
+                        : label(victim) + ' 爆开') + '（原地不动、无视医院）';
     var actor = turn;
     turn = (turn === RED ? BLACK : RED);
     var skMsg = takeSniperSkip();
@@ -674,6 +784,16 @@
     return true;
   }
 
+  /* 取出这一格里【实际能喷火的那枚喷火兵】：
+     普通喷火兵就是自己；装甲车叠子则取车上 rider（且必须是喷火兵、不在充能）。
+     返回 null 表示这格不能喷火。 */
+  function burnerOf(host) {
+    if (!host) return null;
+    var b = (host.t === 'A' && host.rider && host.rider.t === 'B') ? host.rider :
+            (host.t === 'B' ? host : null);
+    if (!b || b.cd > 0) return null;
+    return b;
+  }
   /* 喷火兵：返回朝向前方三格里【真的有敌子】的格子。
      喷到空格不算；只烧敌子，不烧己方；无视医院（不触发同归于尽）。 */
   function burnTargets(r, c, p) {
@@ -688,22 +808,26 @@
     return out;
   }
   /* 喷火：群体伤害，一次烧掉三格内全部敌子，自己原地不动、完好无损。
-     无视医院，也无视医院光环（不会同归于尽）。烧完进入 3 回合充能。 */
+     无视医院，也无视医院光环（不会同归于尽）。烧完进入 3 回合充能。
+     p 是【实际喷火兵】（可能是装甲车的 rider），棋盘格本身一律不动。 */
   function doBurn(r, c, p) {
     var targets = burnTargets(r, c, p);
     if (!targets.length) return false;
     var n = targets.length;
     for (var i = 0; i < n; i++) {
-      killSniper(board[targets[i].r][targets[i].c]);
-      board[targets[i].r][targets[i].c] = null;
+      var bq = board[targets[i].r][targets[i].c];
+      if (bq && bq.rider) board[targets[i].r][targets[i].c] = bq.rider;  // 只烧掉外层装甲车
+      else { killSniper(bq); board[targets[i].r][targets[i].c] = null; }
       burnFx.push({ r: targets[i].r, c: targets[i].c, born: pulse });
     }
-    p.cd = 3;                 // 充能 3 个己方回合
+    p.cd = 3;                 // 充能 3 个己方回合（p 可能是车上 rider）
     p.justBurned = true;      // 本回合刚烧，不消耗充能计数
     sfxEat();                 // 群体烧掉敌子＝吃子音（只响一次）
     sel = null; moves = [];
-    var msg = (turn === RED ? '红方' : '黑方') + '喷火兵喷火！烧掉 ' + n +
-        ' 枚敌子（无视医院）· 原地不动，接下来 3 个己方回合充能';
+    var onCar = (board[r][c] && board[r][c].t === 'A' && board[r][c].rider === p);
+    var msg = (turn === RED ? '红方' : '黑方') +
+        (onCar ? '▤装甲车上的喷火兵喷火！' : '喷火兵喷火！') + '烧掉 ' + n +
+        ' 处目标（无视医院；装甲车只炸外层）· 原地不动，接下来 3 个己方回合充能';
     var actor = turn;
     turn = (turn === RED ? BLACK : RED);
     var skMsg = takeSniperSkip();
@@ -746,11 +870,48 @@
     }
     return false;
   }
-  // 胜利：对方元首已摧毁 且 我方两子分别进驻对方两个大本营
+  // 棋盘上某方还有几枚棋子（叠子算 1 枚，rider 不单独计数）
+  function sideCount(side) {
+    var n = 0;
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++)
+      if (board[r][c] && board[r][c].s === side) n++;
+    return n;
+  }
+  /* 胜利：① 全歼（对方棋子被吃光）；
+            ② 对方元首已摧毁 且 我方两子分别进驻对方两个大本营。 */
   function checkWin() {
+    if (sideCount(BLACK) === 0) return RED;
+    if (sideCount(RED) === 0) return BLACK;
     if (!findKing(BLACK) && baseHeld(BLACK, 0, RED) && baseHeld(BLACK, 1, RED)) return RED;
     if (!findKing(RED) && baseHeld(RED, 0, BLACK) && baseHeld(RED, 1, BLACK)) return BLACK;
     return null;
+  }
+  // 结算文案：区分「全歼」和「占双营」
+  function winReason(win) {
+    var loser = opponent(win);
+    return (win === RED ? '红方' : '黑方') + '胜！' +
+      (sideCount(loser) === 0
+        ? (loser === RED ? '红方' : '黑方') + '全部棋子已被歼灭'
+        : '对方元首已摧毁，且两枚棋子进驻对方两个大本营');
+  }
+  /* 和棋：轮到某方却没有任何合法动作。
+     合法动作＝有走子/登车落点、能喷火、能转向、或能下车。
+     典型死锁：只剩一个正在充能的喷火兵（cd 只在自己行动后才递减，
+     不判和棋就会无限空转），这里直接结束对局。 */
+  function hasAnyAction(side) {
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+      var q = board[r][c];
+      if (!q || q.s !== side) continue;
+      if (genMoves(r, c).length) return true;            // 走子 / 吃子 / 登车
+      var b = burnerOf(q);
+      if (b && burnTargets(r, c, b).length) return true; // 喷火（含车上喷火兵）
+      if (q.t === 'F' || q.t === 'C' || (q.t === 'B' && !q.cd)) return true; // 可转向
+      if (q.t === 'A' && q.rider && dismountSpots(r, c).length) return true;  // 可下车
+    }
+    return false;
+  }
+  function checkDraw() {
+    return phase === 'battle' && !checkWin() && !hasAnyAction(turn);
   }
   function progressText() {
     var out = [];
@@ -974,7 +1135,8 @@
     roundRect(g, -w / 2, -h / 2, w, h, r); g.stroke();
 
     // 顶部阵营色条（精锐金色 / 冲锋橙红，一眼分得出升变结果）
-    g.fillStyle = p.v === 'charge' ? '#e8833c' :
+    g.fillStyle = p.t === 'A' ? (p.rider ? '#d9b45e' : '#8fa6ba') :
+                  p.v === 'charge' ? '#e8833c' :
                   p.elite ? '#e2b446' : (p.s === RED ? '#e2606a' : '#8b929c');
     roundRect(g, -w / 2 + 4, -h / 2 + 3.5, w - 8, 4, 2); g.fill();
 
@@ -996,23 +1158,31 @@
        原先以牌心旋转的长箭头，朝下（黑炮默认）会落到 y=8..19，
        正好压住 y=11 的名称文字 —— 这就是「卡到文字那边」的 bug。
        现在旋转中心固定在 (13,-14)，半径只有 5，四个朝向都碰不到文字和符号。 */
-    if (p.t === 'C' || p.t === 'B') {
+    if (p.t === 'C' || p.t === 'B' || p.t === 'A') {
       var ci = Math.max(0, CANON_SEQ.indexOf(p.d));
       g.save();
       g.translate(13, -14);
       g.rotate(ci * Math.PI / 2);        // 默认朝上，顺时针转
-      g.fillStyle = p.t === 'B' ? 'rgba(255,170,90,0.95)' : 'rgba(255,225,140,0.95)';
+      g.fillStyle = p.t === 'B' ? 'rgba(255,170,90,0.95)' :
+                    p.t === 'A' ? 'rgba(180,215,235,0.95)' : 'rgba(255,225,140,0.95)';
       g.beginPath();
       g.moveTo(0, -5); g.lineTo(3.2, 2.4); g.lineTo(-3.2, 2.4);
       g.closePath(); g.fill();
       g.restore();
     }
 
-    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' || p.t === 'B' ? 10 : 11) +
+    /* 载员徽标：固定在牌面左上角 (-15,-14)，与右上角罗盘对称，不碰中央符号和名称文字 */
+    if (p.t === 'A' && p.rider) {
+      g.fillStyle = 'rgba(255,236,180,0.95)';
+      g.font = 'bold 9px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
+      g.fillText(SYM[p.rider.t] || '◆', -15, -13);
+    }
+    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' || p.t === 'B' || p.t === 'A' ? 10 : 11) +
              'px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
     var dirTxt = p.t === 'F' ? (p.d === 'H' ? '←→' : '↑↓')
                : p.t === 'C' ? (ARROW[p.d] || '↑')
-               : p.t === 'B' ? (p.cd > 0 ? '充能' + p.cd : (ARROW[p.d] || '↑')) : '';
+               : p.t === 'B' ? (p.cd > 0 ? '充能' + p.cd : (ARROW[p.d] || '↑'))
+               : p.t === 'A' ? (p.rider ? '▸' : (ARROW[p.d] || '↑')) : '';
     g.fillText(shortLabel(p) + dirTxt, 0, 11);
     g.restore();
   }
@@ -1028,6 +1198,17 @@
         drawArrow(gx(sel.c), gy(sel.r), gx(moves[i].c), gy(moves[i].r),
           mySide === BLACK ? 'rgba(28,26,24,0.82)' : 'rgba(190,32,45,0.82)',
           board[moves[i].r][moves[i].c] ? 0.55 : 1);
+        // 登上己方装甲车：金环 + ▤ 标记，跟普通走子箭头区分开
+        if (moves[i].mount) {
+          g.save();
+          g.strokeStyle = 'rgba(226,180,70,0.95)'; g.lineWidth = 2;
+          g.beginPath(); g.arc(gx(moves[i].c), gy(moves[i].r), 15, 0, Math.PI * 2); g.stroke();
+          g.fillStyle = 'rgba(140,90,20,0.95)';
+          g.font = 'bold 11px "WenQuanYi Micro Hei",sans-serif';
+          g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText('▤', gx(moves[i].c), gy(moves[i].r) - 22);
+          g.restore();
+        }
         // 医院护住的敌子：加个金环，提醒「吃它会同归于尽」
         var tg = board[moves[i].r][moves[i].c];
         var myP = board[sel.r][sel.c];
@@ -1055,6 +1236,15 @@
           }
           g.restore();
         }
+      }
+    }
+    // 下车模式：相邻空格画金圈，表示可以把车上棋子放到这里
+    if (dismount) {
+      for (var di = 0; di < moves.length; di++) {
+        g.save();
+        g.strokeStyle = 'rgba(226,180,70,0.95)'; g.lineWidth = 2;
+        g.beginPath(); g.arc(gx(moves[di].c), gy(moves[di].r), 15, 0, Math.PI * 2); g.stroke();
+        g.restore();
       }
     }
     // 选中框（贴着格子边）
@@ -1177,6 +1367,12 @@
 
     if (phase === 'battle') {
       if (anim) return;
+      /* 下车放置模式：只能点高亮出来的相邻空格，点别处就取消 */
+      if (dismount) {
+        if (doDismount(r, c)) return;
+        dismount = null; sel = null; moves = [];
+        say('已取消下车 · 未消耗回合'); return;
+      }
       /* 冲锋兵连吃中：只能点还能吃的落点，或点「⤫ 收手」结束这一串。
          不给选别的子、不给走空格，避免连锁被中途岔开。 */
       if (chain) {
@@ -1188,14 +1384,17 @@
         return;
       }
       if (sel) {
-        // 喷火兵：点前方三格里的敌子 → 群体喷火，自己原地不动
+        // 喷火兵（含装甲车上的喷火兵）：点前方三格里的敌子 → 群体喷火，原地不动
         var sp = board[sel.r][sel.c];
-        if (sp && sp.t === 'B' && sp.s === turn && !sp.cd &&
-            burnTargets(sel.r, sel.c, sp).some(function (x) { return x.r === r && x.c === c; })) {
-          doBurn(sel.r, sel.c, sp); return;
+        var sb = sp && sp.s === turn ? burnerOf(sp) : null;
+        if (sb &&
+            burnTargets(sel.r, sel.c, sb).some(function (x) { return x.r === r && x.c === c; })) {
+          doBurn(sel.r, sel.c, sb); return;
         }
         for (var i = 0; i < moves.length; i++)
           if (moves[i].r === r && moves[i].c === c) {
+            // 登上己方空装甲车：耗一回合
+            if (moves[i].mount) { doMount(sel, moves[i]); return; }
             // 医院护住的目标：狙击手只能远程点射，原地不动让目标爆开
             if (moves[i].remote && sp && sp.t === 'S')
               doSnipe(sel, moves[i], sp);
@@ -1211,21 +1410,31 @@
           : (p.t === 'S' ? '，可无视距离越子狙杀' +
               (function(){ var n = 0; for (var j = 0; j < moves.length; j++) if (moves[j].remote) n++;
                            return n ? '（其中 ' + n + ' 处需远程射击）' : ''; })() : '');
+        if (p.t === 'A' && p.rider) {
+          extra += '（载 ' + label(p.rider) + '，走法叠加·车优先）';
+          var cb = burnerOf(p);
+          if (cb) extra += '，前方三格有 ' + burnTargets(r, c, cb).length + ' 个可烧目标';
+          else if (p.rider.t === 'B' && p.rider.cd) extra += '（车上喷火兵充能中 ' + p.rider.cd + '）';
+        }
         say((turn === RED ? '红方' : '黑方') + '选中了' + label(p) +
             '，可走 ' + moves.length + ' 处' + extra);
-      } else { sel = null; moves = []; }
+      } else {
+        sel = null; moves = [];
+        if (isMine(r, c)) say('雷区：谁都不能进入或越过（踩到/经过就炸）· 只有✈飞机能从上空飞过、但不能降落');
+      }
     }
   }
 
   function place(r, c, t) {
     var sideNow = turn;
     if (t === 'K' && isBaseCell(r, c)) { say('元首不得进入大本营，换个格子'); return; }
+    if (isMine(r, c)) { say('雷区不能放棋子，换个格子'); return; }
     if (!canPlace(sideNow, t)) {
-      say('上限：每人最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵，不能再放了');
+      say('上限：每人最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车，不能再放了');
       return;
     }
     // 飞机默认竖轴；大炮/喷火兵默认正对敌方（红朝上 U / 黑朝下 D）
-    var d0 = (t === 'C' || t === 'B') ? (sideNow === RED ? 'U' : 'D') : 'V';
+    var d0 = (t === 'C' || t === 'B' || t === 'A') ? (sideNow === RED ? 'U' : 'D') : 'V';
     var pc = { t: t, s: sideNow, d: d0 };
     if (t === 'B') pc.cd = 0;          // 喷火兵燃料：0＝可喷火
     board[r][c] = pc;
@@ -1241,14 +1450,105 @@
           ' 放' + tName(exp.t));
     } else {
       turn = RED;
-      say('双方布阵完毕（各 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵）· 点「开战」');
+      say('双方布阵完毕（各 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车）· 点「开战」');
     }
+  }
+
+  /* 装甲车护盾：敌方来吃叠子时，只炸掉外层装甲车，敌方棋子【留在原地不动】
+     （像射了一炮／刺了一刀），车上棋子留在原格活着。耗掉这一回合，下一轮直接轮到车方。
+     与医院「同归于尽」是两套：这里两边的人都不死，只掉一层壳。 */
+  function shieldHit(r, c, from, piece) {
+    var v = board[r][c];
+    if (!v || !v.rider) return false;
+    var rider = v.rider;
+    board[r][c] = rider;
+    sfxEat();
+    burnFx.push({ r: r, c: c, born: pulse, snipe: true });
+    sel = null; moves = [];
+    var sideTxt = turn === RED ? '红方' : '黑方';
+    var nextTxt = turn === RED ? '黑方' : '红方';
+    var msg = sideTxt + label(piece) + ' 刺中▤装甲车！外层被炸，' + label(rider) +
+              ' 留在原格（护盾）、攻击方原地不动 · 下一轮直接轮到' + nextTxt;
+    var actor = turn;
+    turn = opponent(actor);
+    var skMsg = takeSniperSkip();
+    afterTurn(actor);
+    if (phase !== 'over') say(msg + (skMsg ? '　｜　' + skMsg : ''));
+    return true;
+  }
+  /* 登车：己方棋子（元首/医院外）点在九宫格范围内的己方空装甲车 → 叠上去，耗一回合。 */
+  function doMount(from, to) {
+    var p = board[from.r][from.c], car = board[to.r][to.c];
+    if (!p || !car || car.t !== 'A' || car.rider || car.s !== p.s) return false;
+    if (p.t === 'K' || p.t === 'H' || p.t === 'A') return false;
+    board[from.r][from.c] = null;
+    car.rider = p;
+    sfxMove();
+    sel = null; moves = [];
+    var sideTxt = turn === RED ? '红方' : '黑方';
+    var msg = sideTxt + tName(p.t) + ' 登上▤装甲车（耗一回合）· 二者走法叠加、装甲车优先';
+    var actor = turn;
+    turn = opponent(actor);
+    var skMsg = takeSniperSkip();
+    afterTurn(actor);
+    if (phase !== 'over')
+      say(msg + (skMsg ? '　｜　' + skMsg : '') + '　｜　' + tipEl.textContent);
+    return true;
+  }
+  /* 下车放置模式：给出装甲车周围 8 格里的空格 */
+  function dismountSpots(r, c) {
+    var out = [];
+    for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+      if (!dr && !dc) continue;
+      var nr = r + dr, nc = c + dc;
+      if (inB(nr, nc) && !isMine(nr, nc) && !board[nr][nc]) out.push({ r: nr, c: nc });
+    }
+    return out;
+  }
+  function doDismount(r, c) {
+    if (!dismount) return false;
+    var car = board[dismount.r][dismount.c];
+    if (!car || !car.rider) { dismount = null; return false; }
+    var ok = false, spots = dismountSpots(dismount.r, dismount.c), i;
+    for (i = 0; i < spots.length; i++)
+      if (spots[i].r === r && spots[i].c === c) ok = true;
+    if (!ok) return false;
+    var rider = car.rider;
+    delete car.rider;
+    board[r][c] = rider;
+    dismount = null; sel = null; moves = [];
+    sfxMove();
+    var sideTxt = turn === RED ? '红方' : '黑方';
+    var msg = sideTxt + label(rider) + ' 从▤装甲车上下来（耗一回合）';
+    var actor = turn;
+    turn = opponent(actor);
+    var skMsg = takeSniperSkip();
+    afterTurn(actor);
+    if (phase !== 'over')
+      say(msg + (skMsg ? '　｜　' + skMsg : '') + '　｜　' + tipEl.textContent);
+    return true;
   }
 
   function doMove(from, to) {
     var piece = board[from.r][from.c];
     var victim = board[to.r][to.c];
     var wasElite = !!piece.elite;
+    if (!piece) return false;
+    // 装甲车护盾优先：敌方吃叠子只炸外层，攻击方原地不动，不进入常规吃子流程
+    if (victim && victim.rider && victim.s !== piece.s && !to.remote)
+      return shieldHit(to.r, to.c, from, piece);
+    // 碾子：装甲车前/后 2 格碾线，路径上的敌子先被碾掉（叠子只炸外层）
+    var crushed = 0;
+    if (to.crush && to.crush.length) {
+      for (var ki = 0; ki < to.crush.length; ki++) {
+        var kk = to.crush[ki], kp = board[kk.r][kk.c];
+        if (!kp || kp.s === piece.s) continue;
+        if (kp.rider) board[kk.r][kk.c] = kp.rider;
+        else { killSniper(kp); board[kk.r][kk.c] = null; }
+        crushed++;
+        burnFx.push({ r: kk.r, c: kk.c, born: pulse });
+      }
+    }
     // 必须在覆盖落点之前判定：只有【吃掉】医院 8 格内受护的棋子才同归于尽。
     // 「喷到」不算（射线扫过／空格落点），吃到医院本体也不算；victim 为空直接不触发。
     // 狙击手无视医院：吃受护棋子也不会同归于尽。
@@ -1297,7 +1597,9 @@
       var msg = victim && victim.t === 'K'
         ? sideTxt + '摧毁对方元首！还需两子进驻对方两个大本营才获胜'
         : sideTxt + label(piece) +
-          (victim ? ' 吃掉对方的' + label(victim) + '！' : ' 前进');
+          (victim ? ' 吃掉对方的' + label(victim) + '！' : ' 前进') +
+          (crushed ? '（碾过 ' + crushed + ' 枚）' : '') +
+          (to.via === 'rider' ? '　｜　按车上棋子走法' : '');
       if (needPromo) msg += '　｜　达成升变条件，请选兵种';
       say(msg);
     }
@@ -1318,11 +1620,12 @@
     closePromo();
     promoTarget = null;
     chain = null;
+    dismount = null;
     burnFx.length = 0;
     sniperDead.length = 0;
     board = emptyBoard();
-    hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 },
-                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1 } };
+    hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 },
+                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1 } };
     deployStep = 0;
     turn = RED; sel = null; moves = []; phase = 'deploy'; anim = null;
     enforceCap();
@@ -1331,6 +1634,7 @@
     document.getElementById('turn').classList.add('off');
     document.getElementById('burn').classList.add('off');
     document.getElementById('stopChain').classList.add('off');
+    document.getElementById('dismount').classList.add('off');
     say('已清空 · 红方先放元首');
   };
   document.getElementById('start').onclick = function () {
@@ -1342,7 +1646,7 @@
       return;
     }
     phase = 'battle'; turn = RED; sel = null; moves = [];
-    chain = null; closePromo(); promoTarget = null;
+    chain = null; dismount = null; closePromo(); promoTarget = null;
     document.getElementById('ph').textContent = '战斗阶段';
     document.getElementById('ph').classList.add('on');
     say('开战！红方先走');
@@ -1359,11 +1663,18 @@
     return p.s === turn &&
       (p.t === 'F' || p.t === 'C' || (p.t === 'B' && !p.cd));
   }
+  function dismountableSelected() {
+    if (!(phase === 'battle' && !anim && sel && board[sel.r][sel.c])) return false;
+    var p = board[sel.r][sel.c];
+    return p.s === turn && p.t === 'A' && !!p.rider &&
+      dismountSpots(sel.r, sel.c).length > 0;
+  }
   function burnableSelected() {
     if (!(phase === 'battle' && !anim && sel && board[sel.r][sel.c])) return false;
     var p = board[sel.r][sel.c];
-    return p.s === turn && p.t === 'B' && !p.cd &&
-      burnTargets(sel.r, sel.c, p).length > 0;
+    if (p.s !== turn) return false;
+    var b = burnerOf(p);       // 普通喷火兵 或 装甲车上的喷火兵
+    return !!b && burnTargets(sel.r, sel.c, b).length > 0;
   }
   function closeTurnModal() {
     modalOpen = false;
@@ -1470,13 +1781,22 @@
     }
   }
   document.getElementById('turn').onclick = turnPiece;
+  document.getElementById('dismount').onclick = function () {
+    if (phase === 'over' || modalOpen || promoOpen || chain || anim) return;
+    if (dismount) { dismount = null; sel = null; moves = []; say('已取消下车 · 未消耗回合'); return; }
+    if (!dismountableSelected()) { say('先选中自己载着棋子的▤装甲车，再点「▤ 下车」'); return; }
+    dismount = { r: sel.r, c: sel.c };
+    moves = dismountSpots(sel.r, sel.c);
+    say('下车：点▤装甲车周围高亮的一个空格放下' + label(board[sel.r][sel.c].rider) +
+        '（耗一回合）· 点别处取消');
+  };
   document.getElementById('burn').onclick = function () {
     if (phase === 'over' || modalOpen || promoOpen || chain || anim) return;
     if (!burnableSelected()) {
-      say('先选中自己的喷火兵，且前方三格要有敌子才能喷火'); return;
+      say('先选中自己的喷火兵（或载着喷火兵的装甲车），且前方三格要有敌子才能喷火'); return;
     }
     var p = board[sel.r][sel.c];
-    doBurn(sel.r, sel.c, p);
+    doBurn(sel.r, sel.c, burnerOf(p));
   };
   document.getElementById('mCw').onclick = function () { applyTurn(1); };
   document.getElementById('mCcw').onclick = function () { applyTurn(-1); };
@@ -1500,14 +1820,26 @@
         if (q.justBurned) q.justBurned = false;
         else q.cd--;
       }
+      // 车上的喷火兵同样要充能倒计时
+      if (q && q.rider && q.rider.t === 'B' && q.rider.s === justMoved && q.rider.cd > 0) {
+        if (q.rider.justBurned) q.rider.justBurned = false;
+        else q.rider.cd--;
+      }
     }
     // 吃掉元首不算赢：还要两枚己方棋子分别进驻对方两个大本营
     var win = checkWin();
     if (win) {
       phase = 'over'; sel = null; moves = []; flash = null;
       document.getElementById('ph').textContent = '对局结束';
-      say((win === RED ? '红方' : '黑方') +
-          '胜！对方元首已摧毁，且两枚棋子进驻对方两个大本营');
+      say(winReason(win));
+      return;
+    }
+    // 无子可动 → 和棋（例如只剩一个充能中的喷火兵）
+    if (checkDraw()) {
+      phase = 'over'; sel = null; moves = []; flash = null; chain = null; dismount = null;
+      document.getElementById('ph').textContent = '和棋';
+      say('和棋：' + (turn === RED ? '红方' : '黑方') +
+          '无任何合法动作（如仅剩充能中的喷火兵）· 对局结束');
       return;
     }
     if (!findKing(RED) || !findKing(BLACK)) {
@@ -1520,15 +1852,19 @@
   }
   function loop() {
     pulse++;
-    var canTurn = !!turnableSelected() && !modalOpen && !promoOpen && !chain;
-    var canBurn = !!burnableSelected() && !modalOpen && !promoOpen && !chain;
+    var canTurn = !!turnableSelected() && !modalOpen && !promoOpen && !chain && !dismount;
+    var canBurn = !!burnableSelected() && !modalOpen && !promoOpen && !chain && !dismount;
     var canStop = !!chain && !modalOpen && !promoOpen && !anim;
+    var canDismount = (!!dismountableSelected() || !!dismount) &&
+                      !modalOpen && !promoOpen && !chain && !anim;
     document.getElementById('turn').classList.toggle('on', canTurn);
     document.getElementById('turn').classList.toggle('off', !canTurn);
     document.getElementById('burn').classList.toggle('on', canBurn);
     document.getElementById('burn').classList.toggle('off', !canBurn);
     document.getElementById('stopChain').classList.toggle('on', canStop);
     document.getElementById('stopChain').classList.toggle('off', !canStop);
+    document.getElementById('dismount').classList.toggle('on', canDismount);
+    document.getElementById('dismount').classList.toggle('off', !canDismount);
     if (anim) {
       var done = false;
       if (anim.timeBased) {
@@ -1567,7 +1903,7 @@
         if (w0) {
           phase = 'over'; sel = null; moves = []; flash = null; chain = null;
           document.getElementById('ph').textContent = '对局结束';
-          say((w0 === RED ? '红方' : '黑方') + '胜！对方元首已摧毁，且两枚棋子进驻对方两个大本营');
+          say(winReason(w0));
         } else if (a.chain && !a.mutual) {
           var cp = board[a.key.r][a.key.c];
           if (cp && cp.s === a.actor && cp.v === 'charge') {
