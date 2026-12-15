@@ -116,11 +116,13 @@
     <span class="btn off" id="burn">✺ 喷火</span>
     <span class="btn off" id="bomb">✷ 轰炸</span>
     <span class="btn off" id="bombOk">✓ 确认轰炸</span>
+    <span class="btn off" id="mark">⊕ 标定</span>
     <span class="btn off" id="spy">布置间谍</span>
     <span class="btn on" id="snd">♪ 音效</span>
     <span class="btn off" id="stopChain">⤫ 收手</span>
     <span class="btn off" id="dismount">▤ 下车</span>
     <span class="btn" id="clear">清空</span>
+    <span class="btn" id="mode">⚙ 双人</span>
     <span class="btn" id="start">开战</span>
   </div>
 
@@ -129,7 +131,7 @@
   <details class="rules" id="rules" open>
     <summary>规 则</summary>
     <div class="legend">
-      <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车</b>，红黑交替各放一枚（步兵分两次放），共 22 步</div>
+      <div class="row"><span class="k">硬上限</span> 每方 <b>1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车 + 1 迫击炮</b>，红黑交替各放一枚（步兵分两次放），共 24 步</div>
       <div class="row"><span class="k">狙击手</span> <b>本身不能动</b>，只能靠吃子移动；<b>上下左右斜 8 向无视距离，能越过敌人</b>，一路所有敌子都能打；但<b>不能越过自己人</b>（见「堵枪口」），遇己方棋子即停。<b>无视医院、单方面杀</b>：打医院或医院护住的棋子都不会同归于尽；但打<b>医院护住的棋子</b>只能<b>远程射击</b>（点它再点目标，目标爆开，自己原地不动）。<b>狙击手一旦阵亡</b>，其所属方下个回合<b>直接跳过</b>＝击杀方连走两步</div>
       <div class="row"><span class="k">喷火兵</span> 正常走（正前／左前／右前各一格）；可<b>转 90°</b>（弹窗选顺逆、耗一回合），朝向决定<b>前方三格</b>：正前＋两个斜前。<b>喷火＝群体伤害</b>，一次烧掉三格内所有敌子、<b>自己原地不动</b>、<b>无视医院</b>。<b>登上装甲车后照样能喷火</b>（按车上喷火兵自己的朝向算三格，车与人都原地不动）。喷完<b>充能 3 个己方回合</b>：期间不能动、活靶子、不受医院保护</div>
       <div class="row"><span class="k">医院</span> 自身周围 <b>8 格</b>走动；<b>护住身边 8 格的己方棋子</b>，<b>真的吃掉</b>它们才<b>同归于尽</b>。<b>元首不受护</b>；<b>打／吃医院本体不会反击、不会同归于尽</b>，也护不了自己；<b>大炮射线只是喷到不算</b>，落在空格也不算。医院一死其余棋子立刻失去保护</div>
@@ -138,13 +140,15 @@
       <div class="row"><span class="k">飞机</span> 竖／横两轴双向无限格、<b>遇子即停</b>（敌可吃己不可越）；转向直接对调，不弹窗</div>
       <div class="row"><span class="k">装甲车</span> 重型单位。<b>自身九宫格 8 格</b> ＋ 轻微碾：<b>向前 2 格 / 向后 2 格</b>（这两格上的敌子直接被碾过）、向左 1 格、向右 1 格；朝向固定不转。<b>登车</b>：除元首、医院外，己方棋子只要站在装甲车<b>九宫格范围内</b>，点那格装甲车即可登车，<b>耗一回合</b>；一次只载 1 枚。叠子走法＝<b>装甲车走法 ∪ 车上棋子走法</b>，两者都够得到时<b>按装甲车算</b>。<b>护盾</b>：敌方来吃叠子时只炸掉外层装甲车，<b>敌方棋子留在原地</b>（像刺了一刀），车上棋子留在原格活着；狙击远程射击、喷火群体烧同样只炸外层。放车上棋子下来也要<b>耗一回合</b>（点「▤ 下车」再点相邻空格）</div>
       <div class="row"><span class="k">轰炸车</span> 重型火力单位，补上「面」这一维。<b>上下左右各一格</b>、<b>只能走空格、不能吃子</b>；点「✷ 轰炸」→ 点一格当 <b>3×3 中心</b> → 再点一次同格或点「✓ 确认轰炸」。<b>以自身为中心各方向 4 格的 9×9 内</b>任选 3×3（超出棋盘边裁掉），范围内<b>敌我通吃、元首也吃、连自己都会炸到</b>，装甲车叠子一起清掉。用后<b>装填 5 个己方回合</b>：期间<b>不能轰炸、但照常走空格</b>。<b>四邻全被堵死（走不了）时也不能轰炸</b></div>
+      <div class="row"><span class="k">迫击炮</span> 补上「<b>时间 × 区域</b>」这一维，<b>不打子、不截断射线、不给免疫</b>。<b>自身九宫格 8 格</b>、只走空格、不能吃子。选中后点「⊕ 标定」→ 在<b>自身 ±3（7×7）内</b>选一格发射炮弹（有抛物线动画），该格画上<b>✕ 与斜纹</b>、角上写剩余回合，成为<b>封锁格</b>，持续 <b>3 个己方回合</b>：期间<b>敌方棋子不能进入或停留，己方棋子随便进、随便走、随便吃</b>。只能标<b>空格或己方子</b>的格（有敌子的格不能标），避开<b>雷区与双方元首九宫格</b>；<b>每方同时最多 1 个封锁格</b>。标定后<b>装填 1 个己方回合</b>：期间不能再标定，但仍能走空格。<b>迫击炮阵亡不解除已落地的封锁</b>；未暴露的间谍按<b>实际阵营</b>算敌方，同样进不去。封锁格<b>能破「堵枪口」</b>——对方拿子塞进射线保元首，迫击炮直接从空中给己方开一扇单侧门</div>
       <div class="row"><span class="k">堵枪口</span> 所有穿透类统一口径：<b>不能越过自己人，能越过敌人</b>。大炮射线、狙击射线遇己方棋子即停（也不能打自己人），敌方棋子可打且一路越过扫到底；装甲车碾线同样不能越过己方棋子。<b>未暴露的间谍一律算「自己人」</b>——它披着对方阵营的外皮，敌方射线既打不掉它、也越不过它。于是对方瞄元首时，把间谍埋进敌方阵营的那条射线上，<b>枪口就这么被堵住</b>；反过来，己方棋子挡了自家枪口，就得先让开射线</div>
       <div class="row"><span class="k">间谍</span> <b>布阵阶段不能放</b>，开战后「布置间谍」按钮才亮，每方 <b>1 枚</b>、<b>耗一回合</b>，必须放在<b>对方阵营</b>（避开雷区与双方元首九宫格）。牌面<b>外围是归属色、中间那块是对方色</b>：看外圈认阵营、看中块认身份。<b>对方看得见它是间谍，但不能吃它</b>（喷火、狙击、清场都伤不到）；它<b>不配靠近元首</b>，不得进入任何一方元首九宫格。走法是<b>自身九宫格 8 格</b>；<b>第一次吃掉敌子后身份暴露</b>，彻底变成普通己方棋子，之后就能被吃</div>
       <div class="row"><span class="k">雷区</span> 中间两格<b>谁都不能进入、也不能越过</b>（踩到或经过就炸）；<b>只有飞机</b>能从上方飞过、但<b>不能降落</b>在雷区。大炮/狙击/坦克/装甲车的射线一律在雷区前截断</div>
       <div class="row"><span class="k">胜利</span> ① 先摧毁对方元首，再让<b>两枚己方棋子</b>分别进驻<b>对方两个大本营</b>；<b>元首不得进入大本营</b>。② <b>全歼</b>：一方棋子被吃光，直接判负（叠子外层炸掉后车上棋子仍在，不算全歼）</div>
       <div class="row"><span class="k">困毙</span> 轮到某方时若<b>无任何合法动作</b>（典型：轰炸车四邻全被堵、或只剩充能中的喷火兵）→ 该方<b>直接判负</b>，不判和棋。理由：四对一封死已是必败盘面，若判和，劣势方就能故意把子送到对面把不可能赢的局搓成和</div>
       <div class="row"><span class="k">地形</span> 共 <b>3 种 × 红黑各 2 块 = 12 格</b>，<b>上下对称 + 左右对称</b>；红方半场格底微红、黑方半场微黑，格内不写字，右下角画符号。<b>✚ 治疗区</b>：站在上面的棋子<b>不能被吃</b>（含喷火、狙击、装甲车碾、轰炸清场）；<b>元首与医院可以进入，但不受保护</b>。<b>╳ 反坦克阻碍区</b>：<b>坦克、装甲车、大炮</b>不能到、也不能经过（射线与碾线在此截断）。<b>⌖ 防空区</b>：<b>飞机、狙击手</b>不能到、也不能经过（飞行线与狙击射线在此截断）</div>
-      <div class="row"><span class="k">棋谱</span> 用<b>坐标＋汉字</b>记事，不用符号。列为 <b>A 到 J</b>、行为 <b>1 到 11</b>（红方底线为 1 行，黑方底线为 11 行），例如 <b>E10</b>。每一步动作记一行：布阵落子、走子吃子、喷火、狙击、轰炸、转向、登车下车、护盾、升变、收手、<b>布置间谍与身份暴露</b>都写清楚<b>坐标与棋子名</b>；特殊地形一律以坐标区分是哪一块，不单独写地形名。点「悔棋」退回上一手，点谱中某行回到该步之前；隐式状态（装填、充能、载员、朝向、连吃、跳过回合）随快照一起回退</div>
+      <div class="row"><span class="k">人机</span> 点「⚙ 双人」切成 <b>⚙ 人机</b>（切换会重开一局）：<b>你执红，电脑执黑</b>。布阵阶段电脑自动摆黑方 12 枚；开战后它会<b>走子、吃子、转向、喷火、轰炸、登车下车、⊕ 标定封锁、布置间谍、连吃收手、升变选兵种</b>——所有动作都走同一套记谱与悔棋，随时能悔棋看它怎么想。它按一张<b>可改的分数表</b>挑动作：吃子加分、送子扣分，<b>守大本营</b>与卡对方必经点另算，元首阵亡转入赛跑后权重自动换挡</div>
+      <div class="row"><span class="k">棋谱</span> 用<b>坐标＋汉字</b>记事，不用符号。列为 <b>A 到 J</b>、行为 <b>1 到 11</b>（红方底线为 1 行，黑方底线为 11 行），例如 <b>E10</b>。每一步动作记一行：布阵落子、走子吃子、喷火、狙击、轰炸、转向、登车下车、护盾、升变、收手、<b>布置间谍与身份暴露、迫击炮标定封锁</b>都写清楚<b>坐标与棋子名</b>；特殊地形一律以坐标区分是哪一块，不单独写地形名。点「悔棋」退回上一手，点谱中某行回到该步之前；隐式状态（装填、充能、载员、朝向、连吃、跳过回合）随快照一起回退</div>
       <div class="row"><span class="k">棋盘</span> 边缘已标<b>列 A 到 J、行 1 到 11</b>，与棋谱坐标一一对应。10 列 × 11 行，中间两格是<b>雷区</b>；上下底线各有<b>两个大本营</b>；12 格特殊地形与雷区、大本营互不重叠，其余是普通格</div>
     </div>
   </details>
@@ -183,8 +187,8 @@
    棋子放在【格子中心】，不是网格线交点。
    行 0 在上（黑方），行 10 在下（红方）。
    布阵：红方 6..10 行 / 黑方 0..4 行；第 5 行中立。
-   每方 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车，
-   严格交替：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红A→黑A→红G→黑G（22 步）。
+   每方 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车 + 1 迫击炮，
+   严格交替：红K→黑K→红P→黑P→红P→黑P→红T→黑T→…→红A→黑A→红G→黑G→红M→黑M（24 步）。
    飞机 F：有朝向 d（'V' 竖 / 'H' 横），沿朝向双向无限格飞、遇子即停；转向耗一回合。
    大炮 C：朝向 d（U/R/D/L），仅该向无限格射到底；红默认 U、黑默认 D。
            可越过棋子、无遮挡规则（空格可走 / 每个敌子可打 / 己子越过去）。
@@ -238,6 +242,20 @@
            避开雷区与双方元首九宫格（不配靠近元首）。p.spy=true 表示未暴露：
            对方看得见但任何敌方攻击都不能移除它；牌面外围归属色、中块对方色。
            走自身九宫格 8 格；第一次吃掉敌子后 p.spy=false、p.exposed=true，成为普通棋子。
+   迫击炮 M：补上「时间 × 区域」这一维，不打子 / 不截断射线 / 不给免疫。
+           自身九宫格 8 格、只走空格、不能吃子。
+           选中后点「⊕ 标定」→ 自身 ±3（7×7）内选一格发射炮弹（抛物线动画），
+           该格成为封锁格 blockades[{r,c,side,left}]，画 ✕ + 斜纹 + 剩余回合，持续 3 个己方回合。
+           效果只有一条：敌方棋子不能进入或停留，己方棋子随便进。
+           只能标空格或己方子的格（有敌子不能标），避开雷区与双方元首九宫格，每方同时最多 1 个。
+           标定后 cd=1 + justMarked：装填 1 个己方回合（不能再标定，仍可走空格）。
+           迫击炮阵亡不解除已落地封锁；未暴露间谍按实际阵营算敌方，同样进不去。
+           封锁格目标/剩余回合/归属方进 grab/restore 快照，跳谱重放一致。
+   人机：mode='pvp' 双人（与原版完全一致）/ 'pve' 人机（AI 执黑，AI_SIDE=BLACK）。
+           AI 不重写任何规则：aiActions() 把所有「一手」枚举成纯数据动作，
+           aiRun() 通过 onTap 模拟点击 + 现有按钮 onclick 执行，于是记谱/快照/动画/afterTurn 全部复用。
+           评估用一张集中、可增删的 AI_CFG 分数表：吃子、送子、守大本营、赛跑进度、特殊动作。
+           调度在 loop 里按帧延迟触发，动画/弹窗/连吃期间不插手。
    ============================================================ */
 (function () {
   'use strict';
@@ -416,10 +434,10 @@
   var turn = RED;
   var sel = null;
   var moves = [];
-  var hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 },
-                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 } };
-  // 硬限制：每方最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车
-  var CAP = { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 };
+  var hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1, M: 1 },
+                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1, M: 1 } };
+  // 硬限制：每方最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车 + 1 迫击炮
+  var CAP = { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1, M: 1 };
   function countOf(side, t) {
     var n = 0;
     for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++)
@@ -431,7 +449,8 @@
     return t === 'K' ? '元首' : t === 'P' ? '步兵' : t === 'T' ? '坦克' :
            t === 'F' ? '飞机' : t === 'C' ? '大炮' : t === 'H' ? '医院' :
            t === 'S' ? '狙击手' : t === 'B' ? '喷火兵' :
-           t === 'A' ? '装甲车' : t === 'G' ? '轰炸车' : '间谍';
+           t === 'A' ? '装甲车' : t === 'G' ? '轰炸车' :
+           t === 'M' ? '迫击炮' : '间谍';
   }
   /* 全部用纯文本几何/丁巴特符号，不用任何 emoji。
      FE0E 是「文本呈现」选择符，防止个别系统把符号渲染成彩色 emoji。 */
@@ -447,6 +466,7 @@
     B: '✺',   // 火花（喷火兵，纯文本符号）
     A: '▤',   // 方框图（装甲车，纯文本符号）
     G: '⊗',   // 圈叉（轰炸车：范围打击，纯文本符号）
+    M: '⊕',   // 带十字圆（迫击炮：标定落点，纯文本符号）
     I: '◐'    // 半明半暗（间谍：外围归属色、中块对方色）
   };
   var ELITE_SYM = '✦';                 // 精锐步兵：四角星，纯文本符号
@@ -467,6 +487,7 @@
     return p && p.t === 'A' ? '装甲' :
            p && p.t === 'G' ? (p.cd > 0 ? '装填' + p.cd : '轰炸') :
            p && p.t === 'I' ? '间谍' :
+           p && p.t === 'M' ? (p.cd > 0 ? '装填' + p.cd : '迫击') :
            p && p.v === 'charge' ? '冲锋' : p && p.elite ? '精锐' : tName(p.t);
   }
   function enforceCap() {
@@ -481,9 +502,10 @@
       hand[s].B = Math.max(0, CAP.B - countOf(s, 'B'));
       hand[s].A = Math.max(0, CAP.A - countOf(s, 'A'));
       hand[s].G = Math.max(0, CAP.G - countOf(s, 'G'));
+      hand[s].M = Math.max(0, CAP.M - countOf(s, 'M'));
     });
   }
-  // 布阵顺序：…→红A→黑A→红G→黑G（共 22 步）
+  // 布阵顺序：…→红A→黑A→红G→黑G→红M→黑M（共 24 步）
   var DEPLOY_ORDER = [
     { s: RED,   t: 'K' },
     { s: BLACK, t: 'K' },
@@ -506,7 +528,9 @@
     { s: RED,   t: 'A' },
     { s: BLACK, t: 'A' },
     { s: RED,   t: 'G' },
-    { s: BLACK, t: 'G' }
+    { s: BLACK, t: 'G' },
+    { s: RED,   t: 'M' },
+    { s: BLACK, t: 'M' }
   ];
   var deployStep = 0;
   function expectDeploy() {
@@ -529,6 +553,66 @@
   var BOMB_CD = 5;           // 轰炸后装填：接下来 5 个己方回合不能轰炸
   var spyLeft = { red: 1, black: 1 };   // 间谍不占布阵编制，开战后每方各 1 枚
   var spyPlace = null;        // 布置间谍状态 {side}：开战后点「布置间谍」才亮
+  var BLOCK_TURNS = 3;       // 封锁格持续 3 个己方回合
+  var MARK_RANGE = 3;        // 标定范围：自身 ±3（7×7）
+  var SHELL_FRAMES = 14;     // 炮弹抛物线动画帧数
+  var blockades = [];         // 封锁格 [{r,c,side,left,fresh}]，每方同时最多 1 个
+  var mark = null;            // 标定瞄准状态 {r,c}：选中迫击炮点「⊕ 标定」后进入
+  var shell = null;           // 炮弹动画 {from,to,born}：纯视觉，不进快照
+  var expireMsg = '';         // 本回合刚解除的封锁，追加到回合提示末尾
+
+  /* ==========================================================
+     人机 · 可改的分数表
+     想让电脑更偏某种打法，直接在下面加项 / 改数字就行。
+     每一项的读法：aiScoreAction() 里把对应数值乘上权重累加，分越高越优先走。
+     ========================================================== */
+  var mode = 'pvp';                 // 'pvp' 双人 / 'pve' 人机
+  var AI_SIDE = BLACK;              // 电脑执黑，玩家执红
+  var AI_DELAY = 3;                 // 每步延迟 3 个渲染帧（静止时约 300ms），别瞬移
+  var aiDelay = 0;
+  var aiDriving = false;        // AI 正在模拟点击：让 onTap 的抢跑保护放行
+  var aiLast = '';                  // 上一手说明，显示在提示栏
+  var AI_CFG = {
+    /* 棋子身价：吃掉它值多少分 / 自己丢了扣多少分 */
+    value: { K: 1000, S: 90, C: 78, G: 72, M: 66, A: 60, F: 52, T: 50,
+             H: 46, B: 40, I: 30, P: 16 },
+    /* 动作基础分：让电脑愿意用特殊键，而不是只会走子 */
+    act: {
+      move: 0, capture: 1.0, crush: 0.9, mount: 6, dismount: 4,
+      burn: 8, bomb: 8, mark: 10, spy: 14, turn: 2,
+      stopChain: 1, promo: 6, snipe: 1.2, shield: 0.6
+    },
+    /* 全局权重 */
+    w: {
+      capture: 1.0,        // 吃子：吃到的身价 × 此权重
+      risk: 0.55,          // 送子：走完后这枚子若能被对方打到，按身价 × 此权重扣
+      guardBase: 26,       // 守大本营：己方营里有敌方棋子，每枚扣这么多
+      guardNear: 3,        // 敌方棋子每靠近己方营一格，额外扣
+      baseAttack: 9,       // 己方棋子每靠近对方大本营一格，加
+      baseHold: 40,        // 己方棋子真的进驻对方大本营，每枚加
+      raceMul: 2.4,        // 任意元首阵亡（赛跑阶段）后，大本营相关项整体乘这个
+      kingThreat: 60,      // 己方元首正被将军，扣
+      blockade: 12,        // 己方还有有效封锁格，每个加
+      enemyBlockade: 10,   // 对方还有有效封锁格，每个扣
+      mobility: 0.4,       // 己方合法动作数 × 此权重（防把自己走死）
+      spyAlive: 8,         // 己方还有未暴露间谍，加
+      center: 0.5,         // 轻微往棋盘中间靠，免得原地打转
+      jitter: 6            // 同分动作随机扰动幅度，避免每局一模一样
+    },
+    /* 布阵偏好：黑方落子时按这些项打分 */
+    deploy: { kingBack: 14, nearBase: 3, spread: 2, jitter: 8 }
+  };
+
+  /* 身价：升变过的步兵按对应档次算，叠子算车+车上棋子，间谍未暴露略加 */
+  function aiValue(p) {
+    if (!p) return 0;
+    var v = AI_CFG.value[p.t] || AI_CFG.value.P;
+    if (p.elite) v += 24;
+    if (p.v === 'charge') v += 30;
+    if (p.rider) v += aiValue(p.rider);
+    if (p.t === 'I' && p.spy) v += 10;
+    return v;
+  }
 
   /* ---------- 棋谱 / 悔棋 ----------
      记法：国际象棋式坐标（列 A~J、行 1~11，红方底线为 1 行）＋ 纯汉字动作，不造任何符号。
@@ -561,6 +645,7 @@
                      center: bomb.center ? { r: bomb.center.r, c: bomb.center.c } : null } : null,
       promoOpen: promoOpen,
       spyLeft: { red: spyLeft.red, black: spyLeft.black },
+      blockades: JSON.parse(JSON.stringify(blockades)),
       spyPlace: null,              // 临时 UI 态，回滚后清掉
       promoTarget: promoTarget ? { r: promoTarget.r, c: promoTarget.c } : null,
       modalOpen: modalOpen,
@@ -585,6 +670,8 @@
     spyLeft = { red: (s.spyLeft ? s.spyLeft.red : 1),
                 black: (s.spyLeft ? s.spyLeft.black : 1) };
     spyPlace = null;
+    blockades = s.blockades ? s.blockades : [];
+    mark = null; shell = null;
     promoOpen = s.promoOpen; promoTarget = s.promoTarget; modalOpen = s.modalOpen;
     sniperDead = s.sniperDead.slice();
     anim = null; burnFx.length = 0; flash = null;
@@ -694,6 +781,41 @@
     return !!q && q.t !== 'K' && q.t !== 'H';
   }
   function opponent(s) { return s === RED ? BLACK : RED; }
+  /* ---------- 迫击炮 · 封锁格 ----------
+     时间 × 区域：敌方棋子不能进入或停留，己方棋子随便进。
+     不打子、不截断射线、不给免疫；射线只「穿过」不算进入，轰炸清场也不算进入。 */
+  function blockadeAt(r, c) {
+    for (var i = 0; i < blockades.length; i++)
+      if (blockades[i].r === r && blockades[i].c === c) return blockades[i];
+    return null;
+  }
+  function blockedFor(p, r, c) {
+    var bl = blockadeAt(r, c);
+    return !!bl && !!p && p.s !== bl.side;
+  }
+  function hasBlockade(side) {
+    for (var i = 0; i < blockades.length; i++)
+      if (blockades[i].side === side) return true;
+    return false;
+  }
+  /* 可标定的格：自身 ±3（7×7）内，空格或己方子，避开雷区、双方元首九宫格、已有封锁格。
+     有敌子的格不能标（不抢杀伤的活）；地形格可以标（封锁与地形互不排斥）。 */
+  function markSquares(r, c, p) {
+    var out = [];
+    if (!p || p.t !== 'M' || p.cd > 0 || hasBlockade(p.s)) return out;
+    for (var dr = -MARK_RANGE; dr <= MARK_RANGE; dr++)
+      for (var dc = -MARK_RANGE; dc <= MARK_RANGE; dc++) {
+        if (!dr && !dc) continue;
+        var nr = r + dr, nc = c + dc;
+        if (!inB(nr, nc) || isMine(nr, nc)) continue;
+        if (inRoyalRing(nr, nc, RED) || inRoyalRing(nr, nc, BLACK)) continue;
+        if (blockadeAt(nr, nc)) continue;
+        var q = board[nr][nc];
+        if (q && q.s !== p.s) continue;       // 有敌子的格不能标
+        out.push({ r: nr, c: nc });
+      }
+    return out;
+  }
   /* 未暴露的间谍：对方看得见，但任何敌方攻击都移除不了它 */
   function unremovable(p) { return !!(p && p.t === 'I' && p.spy); }
   /* 某格是否落在 side 方元首的九宫格内（含元首所在格）；元首已阵亡则无禁区 */
@@ -725,6 +847,7 @@
       if (terrainBlockedFor(p, m.r, m.c)) continue;     // 反坦克／防空区：该兵种不可落地
       if (terrainProtected(m.r, m.c)) continue;         // 治疗区：站在上面的棋子不能被吃
       if (unremovable(board[m.r][m.c])) continue;       // 未暴露的间谍：对方不能吃
+      if (blockedFor(p, m.r, m.c)) continue;             // 敌方封锁格：不能进入
       res.push(m);
     }
     if (allowMount && p && p.t !== 'K' && p.t !== 'H' && p.t !== 'A' &&
@@ -735,7 +858,8 @@
         if (!inB(mr, mc) || isMine(mr, mc)) continue;
         if (terrainBlockedFor(p, mr, mc)) continue;   // 登车者也不能登上禁区里的车
         var mq = board[mr][mc];
-        if (mq && mq.t === 'A' && mq.s === p.s && !mq.rider)
+        if (mq && mq.t === 'A' && mq.s === p.s && !mq.rider &&
+            !blockedFor(p, mr, mc))
           res.push({ r: mr, c: mc, mount: true });
       }
     }
@@ -886,6 +1010,18 @@
       var gd = [[-1, 0], [1, 0], [0, -1], [0, 1]];
       for (i = 0; i < 4; i++) {
         nr = r + gd[i][0]; nc = c + gd[i][1];
+        if (!inB(nr, nc) || board[nr][nc]) continue;
+        out.push({ r: nr, c: nc });
+      }
+      return out;
+    }
+
+    /* 迫击炮 M：自身九宫格 8 格、只走空格、不能吃子。
+       唯一攻击手段是「⊕ 标定」（doMark），这里完全不看 cd：装填期间照样能走空格。 */
+    if (p.t === 'M') {
+      var m8 = [[-1,-1],[-1,0],[-1,1],[0,-1],[0,1],[1,-1],[1,0],[1,1]];
+      for (i = 0; i < 8; i++) {
+        nr = r + m8[i][0]; nc = c + m8[i][1];
         if (!inB(nr, nc) || board[nr][nc]) continue;
         out.push({ r: nr, c: nc });
       }
@@ -1237,6 +1373,7 @@
       if (!ownZone(enemy, r)) continue;
       if (board[r][c] || isMine(r, c)) continue;
       if (inRoyalRing(r, c, enemy) || inRoyalRing(r, c, side)) continue;
+      if (blockedFor({ s: side }, r, c)) continue;     // 间谍按实际阵营算，进不去敌方封锁格
       out.push({ r: r, c: c });
     }
     return out;
@@ -1261,6 +1398,43 @@
           (skMsg ? '　｜　' + skMsg : ''));
     return true;
   }
+  /* 执行标定：发射炮弹 → 生成封锁格 → 装填 → 换手 → 回合结算。
+     不打子、不截断射线；只把「这块地 3 个己方回合内归谁」写进 blockades。 */
+  function doMark(r, c) {
+    if (!mark) return false;
+    var p = board[mark.r][mark.c];
+    if (!p || p.t !== 'M' || p.cd > 0 || hasBlockade(p.s)) return false;
+    var sq = markSquares(mark.r, mark.c, p), ok = false, i;
+    for (i = 0; i < sq.length; i++)
+      if (sq[i].r === r && sq[i].c === c) ok = true;
+    if (!ok) return false;
+    record(head() + '迫击炮 从 ' + coord(mark.r, mark.c) + ' 标定 ' +
+           coord(r, c) + ' 封锁 ' + BLOCK_TURNS + ' 回合' + terrainNote(r, c));
+    blockades.push({ r: r, c: c, side: p.s, left: BLOCK_TURNS, fresh: true });
+    p.cd = 1; p.justMarked = true;
+    shell = { from: { x: gx(mark.c), y: gy(mark.r) },
+              to: { x: gx(c), y: gy(r) }, born: pulse };
+    sfxEat();
+    mark = null; sel = null; moves = [];
+    var actor = turn;
+    turn = opponent(actor);
+    var skMsg = takeSniperSkip();
+    afterTurn(actor);
+    var msg = sideTxt(actor) + '迫击炮在 ' + coord(r, c) + ' 落下封锁：' +
+              sideTxt(opponent(actor)) + '不能进入，' + sideTxt(actor) +
+              '随便走 · 持续 ' + BLOCK_TURNS + ' 个己方回合';
+    if (phase !== 'over')
+      say(tipEl.textContent + '　｜　' + msg + (skMsg ? '　｜　' + skMsg : ''));
+    return true;
+  }
+  /* 标定瞄准模式下哪些格能选（供按钮态与困毙判定复用） */
+  function markableSelected() {
+    if (!(phase === 'battle' && !anim && sel && board[sel.r][sel.c])) return false;
+    var p = board[sel.r][sel.c];
+    return p.s === turn && p.t === 'M' &&
+           markSquares(sel.r, sel.c, p).length > 0;
+  }
+
   function drawSpyOverlay() {
     if (!spyPlace) return;
     var g = ctx, sq = spySquares(spyPlace.side), i;
@@ -1275,6 +1449,92 @@
     g.font = 'bold 11px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
     g.textAlign = 'center'; g.textBaseline = 'middle';
     for (i = 0; i < sq.length; i++) g.fillText('谍', gx(sq[i].c), gy(sq[i].r));
+    g.restore();
+  }
+
+  /* 封锁格：✕ + 斜纹 + 右上角剩余回合，颜色随归属方。
+     画在棋子之前（棋子在格心会盖住中间的 ✕，但边框与角标仍可见）。 */
+  function drawBlockades() {
+    var g = ctx;
+    for (var i = 0; i < blockades.length; i++) {
+      var bl = blockades[i], x = lineX(bl.c), y = lineY(bl.r), k;
+      var ink = bl.side === RED ? 'rgba(168,34,48,' : 'rgba(34,34,38,';
+      g.save();
+      g.fillStyle = ink + '0.13)';
+      g.fillRect(x + 1, y + 1, CELL - 2, CELL - 2);
+      g.beginPath(); g.rect(x + 1, y + 1, CELL - 2, CELL - 2); g.clip();
+      g.strokeStyle = ink + '0.30)'; g.lineWidth = 2;
+      g.beginPath();
+      for (k = -CELL; k < CELL * 2; k += 9) {
+        g.moveTo(x + k, y); g.lineTo(x + k - CELL, y + CELL);
+      }
+      g.stroke();
+      g.restore();
+      g.save();
+      g.strokeStyle = ink + '0.95)'; g.lineWidth = 3.2; g.lineCap = 'round';
+      g.beginPath();
+      g.moveTo(gx(bl.c) - 13, gy(bl.r) - 13); g.lineTo(gx(bl.c) + 13, gy(bl.r) + 13);
+      g.moveTo(gx(bl.c) + 13, gy(bl.r) - 13); g.lineTo(gx(bl.c) - 13, gy(bl.r) + 13);
+      g.stroke();
+      g.strokeStyle = ink + '0.75)'; g.lineWidth = 2;
+      g.setLineDash([5, 3]);
+      g.strokeRect(x + 3, y + 3, CELL - 6, CELL - 6);
+      g.setLineDash([]);
+      g.fillStyle = bl.side === RED ? '#8d1e2c' : '#232327';
+      g.font = 'bold 12px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
+      g.textAlign = 'right'; g.textBaseline = 'top';
+      g.fillText(String(bl.left), x + CELL - 5, y + 4);
+      g.restore();
+    }
+  }
+  /* 标定瞄准层：金圈里写「封」，一眼看出能选哪些格 */
+  function drawMarkOverlay() {
+    if (!mark) return;
+    var p = board[mark.r][mark.c], g = ctx;
+    if (!p) return;
+    var sq = markSquares(mark.r, mark.c, p), i;
+    g.save();
+    for (i = 0; i < sq.length; i++) {
+      var x = lineX(sq[i].c), y = lineY(sq[i].r);
+      g.fillStyle = 'rgba(226,180,70,0.14)';
+      g.fillRect(x + 3, y + 3, CELL - 6, CELL - 6);
+      g.strokeStyle = 'rgba(226,180,70,0.85)'; g.lineWidth = 1.6;
+      g.setLineDash([4, 3]);
+      g.beginPath(); g.arc(gx(sq[i].c), gy(sq[i].r), 17, 0, Math.PI * 2); g.stroke();
+      g.setLineDash([]);
+      g.fillStyle = 'rgba(140,90,20,0.95)';
+      g.font = 'bold 11px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText('封', gx(sq[i].c), gy(sq[i].r));
+    }
+    g.restore();
+  }
+  /* 炮弹抛物线：小弹点沿弧线飞到落点，末端一圈冲击环。纯视觉，不进快照。 */
+  function drawShell() {
+    if (!shell) return;
+    var age = pulse - shell.born, g = ctx;
+    if (age > SHELL_FRAMES) { shell = null; return; }
+    var t = Math.min(1, age / SHELL_FRAMES);
+    var x = shell.from.x + (shell.to.x - shell.from.x) * t;
+    var y = shell.from.y + (shell.to.y - shell.from.y) * t - Math.sin(Math.PI * t) * 30;
+    g.save();
+    g.globalAlpha = 1 - t * 0.35;
+    g.strokeStyle = 'rgba(226,180,70,0.55)'; g.lineWidth = 2;
+    g.beginPath();
+    for (var k = 0; k <= 12; k++) {
+      var u = Math.max(0, t - 0.22 + k * 0.22 / 12);
+      var px = shell.from.x + (shell.to.x - shell.from.x) * u;
+      var py = shell.from.y + (shell.to.y - shell.from.y) * u - Math.sin(Math.PI * u) * 30;
+      if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.stroke();
+    g.fillStyle = '#f0c24a';
+    g.beginPath(); g.arc(x, y, 5, 0, Math.PI * 2); g.fill();
+    if (t >= 0.9) {
+      var e = (t - 0.9) / 0.1;
+      g.strokeStyle = 'rgba(255,180,80,' + (1 - e) + ')'; g.lineWidth = 3;
+      g.beginPath(); g.arc(shell.to.x, shell.to.y, 5 + 24 * e, 0, Math.PI * 2); g.stroke();
+    }
     g.restore();
   }
 
@@ -1335,7 +1595,7 @@
         : '对方元首已摧毁，且两枚棋子进驻对方两个大本营');
   }
   /* 困毙：轮到某方却没有任何合法动作。
-     合法动作＝有走子/登车落点、能喷火、能转向、能下车、或能轰炸。
+     合法动作＝有走子/登车落点、能喷火、能转向、能下车、能轰炸、或能标定封锁。
      典型死锁：只剩一个正在充能的喷火兵，或轰炸车四邻全被堵死。
      afterTurn 里据此【直接判负】，不再判和棋。 */
   function hasAnyAction(side) {
@@ -1349,6 +1609,7 @@
       if (q.t === 'F' || q.t === 'C' || (q.t === 'B' && !q.cd)) return true; // 可转向
       if (q.t === 'A' && q.rider && dismountSpots(r, c).length) return true;  // 可下车
       if (q.t === 'G' && !q.cd && !bombBlocked(r, c) && hasBombTarget(r, c)) return true; // 可轰炸
+      if (q.t === 'M' && markSquares(r, c, q).length) return true;            // 可标定封锁
     }
     return false;
   }
@@ -1654,7 +1915,8 @@
     roundRect(g, -w / 2, -h / 2, w, h, r); g.stroke();
 
     // 顶部阵营色条（精锐金色 / 冲锋橙红，一眼分得出升变结果）
-    g.fillStyle = p.t === 'G' ? '#e08a3c' :
+    g.fillStyle = p.t === 'M' ? '#c9a24a' :
+                  p.t === 'G' ? '#e08a3c' :
                   p.t === 'A' ? (p.rider ? '#d9b45e' : '#8fa6ba') :
                   p.v === 'charge' ? '#e8833c' :
                   p.elite ? '#e2b446' : (p.s === RED ? '#e2606a' : '#8b929c');
@@ -1707,7 +1969,7 @@
       g.font = 'bold 9px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
       g.fillText(SYM[p.rider.t] || '◆', -15, -13);
     }
-    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' || p.t === 'B' || p.t === 'A' || p.t === 'G' ? 10 : 11) +
+    g.font = 'bold ' + (p.t === 'F' || p.t === 'C' || p.t === 'B' || p.t === 'A' || p.t === 'G' || p.t === 'M' ? 10 : 11) +
              'px "WenQuanYi Micro Hei","Microsoft YaHei",sans-serif';
     var dirTxt = p.t === 'F' ? (p.d === 'H' ? '←→' : '↑↓')
                : p.t === 'C' ? (ARROW[p.d] || '↑')
@@ -1763,6 +2025,8 @@
     drawBaseHold();
     drawBombOverlay();
     drawSpyOverlay();
+    drawBlockades();
+    drawMarkOverlay();
     var g = ctx, i, r, c;
 
     // 可走处：黑子黑色箭头，红子红色箭头
@@ -1881,6 +2145,7 @@
       g.restore();
     }
     drawAnim();
+    drawShell();
   }
 
   /* 走子动画：飞 → 落地回弹 → 被吃子淡出，三段都带缓动 */
@@ -1939,6 +2204,7 @@
 
   function onTap(pos) {
     if (modalOpen || promoOpen || !pos || phase === 'over') return;
+    if (mode === 'pve' && turn === AI_SIDE && !aiDriving) return;  // 人机：电脑回合玩家不许抢跑
     var r = pos.r, c = pos.c, p = board[r][c];
 
     if (phase === 'deploy') {
@@ -1996,6 +2262,12 @@
         if (placeSpy(r, c)) return;
         spyPlace = null; sel = null; moves = [];
         say('已取消布置间谍 · 未消耗回合'); return;
+      }
+      /* 标定瞄准模式：点金圈里的格子发射炮弹，点别处取消（不耗回合） */
+      if (mark) {
+        if (doMark(r, c)) return;
+        mark = null; sel = null; moves = [];
+        say('已取消标定 · 未消耗回合'); return;
       }
       if (bomb) {
         var cs = bombCenters(bomb.r, bomb.c);
@@ -2067,6 +2339,12 @@
                         : (bombBlocked(r, c) ? '（四邻全被堵，走不了也不能轰炸）'
                                             : '，可点「✷ 轰炸」选 3×3 范围');
         }
+        if (p.t === 'M') {
+          extra += p.cd ? '（装填中，还需 ' + p.cd + ' 个己方回合，但仍可走空格）'
+                        : (markSquares(r, c, p).length
+                           ? '，可点「⊕ 标定」在 ±3 内选一格封锁'
+                           : '，附近暂无可标定的格子');
+        }
         if (p.t === 'A' && p.rider) {
           extra += '（载 ' + label(p.rider) + '，走法叠加·车优先）';
           var cb = burnerOf(p);
@@ -2095,7 +2373,7 @@
       say('『' + terrainName(th) + '』：' + terrainRule(th) + '，' + tName(t) + '不能放在这里'); return;
     }
     if (!canPlace(sideNow, t)) {
-      say('上限：每人最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车，不能再放了');
+      say('上限：每人最多 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车 + 1 迫击炮，不能再放了');
       return;
     }
     // 飞机默认竖轴；大炮/喷火兵默认正对敌方（红朝上 U / 黑朝下 D）
@@ -2103,6 +2381,7 @@
     var pc = { t: t, s: sideNow, d: d0 };
     if (t === 'B') pc.cd = 0;          // 喷火兵燃料：0＝可喷火
     if (t === 'G') pc.cd = 0;          // 轰炸车装填：0＝可轰炸
+    if (t === 'M') pc.cd = 0;          // 迫击炮装填：0＝可标定
     record('布阵 ' + actNo() + ' ' + sideTxt(sideNow) + ' ' + tName(t) +
            ' 放在 ' + coord(r, c) + terrainNote(r, c));
     board[r][c] = pc;
@@ -2118,7 +2397,7 @@
           ' 放' + tName(exp.t));
     } else {
       turn = RED;
-      say('双方布阵完毕（各 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车）· 点「开战」');
+      say('双方布阵完毕（各 1 元首 + 2 步兵 + 1 坦克 + 1 飞机 + 1 大炮 + 1 医院 + 1 狙击手 + 1 喷火兵 + 1 装甲车 + 1 轰炸车 + 1 迫击炮）· 点「开战」');
     }
   }
 
@@ -2175,7 +2454,8 @@
       if (!dr && !dc) continue;
       var nr = r + dr, nc = c + dc;
       if (inB(nr, nc) && !isMine(nr, nc) && !board[nr][nc] &&
-          !terrainBlockedFor(rider, nr, nc)) out.push({ r: nr, c: nc });
+          !terrainBlockedFor(rider, nr, nc) &&
+          !blockedFor(rider, nr, nc)) out.push({ r: nr, c: nc });
     }
     return out;
   }
@@ -2326,11 +2606,13 @@
     dismount = null;
     bomb = null;
     spyLeft = { red: 1, black: 1 }; spyPlace = null;
+    blockades.length = 0; mark = null; shell = null;
+    aiDelay = 0; aiLast = '';
     burnFx.length = 0;
     sniperDead.length = 0;
     board = emptyBoard();
-    hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 },
-                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1 } };
+    hand = { red: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1, M: 1 },
+                black: { K: 1, P: 2, T: 1, F: 1, C: 1, H: 1, S: 1, B: 1, A: 1, G: 1, M: 1 } };
     deployStep = 0;
     turn = RED; sel = null; moves = []; phase = 'deploy'; anim = null;
     enforceCap();
@@ -2343,6 +2625,7 @@
     document.getElementById('bomb').classList.add('off');
     document.getElementById('bombOk').classList.add('off');
     document.getElementById('spy').classList.add('off');
+    document.getElementById('mark').classList.add('off');
     btnState = {};
     logLines.length = 0; snap.length = 0; renderLog();
     say('已清空 · 红方先放元首');
@@ -2358,10 +2641,23 @@
     record('开战 ' + actNo() + ' 红方先走');
     phase = 'battle'; turn = RED; sel = null; moves = [];
     chain = null; dismount = null; bomb = null; spyPlace = null;
+    mark = null; shell = null;
     closePromo(); promoTarget = null;
     document.getElementById('ph').textContent = '战斗阶段';
     document.getElementById('ph').classList.add('on');
     say('开战！红方先走');
+  };
+
+  /* 双人 / 人机切换：切换即重开一局，避免中途状态错乱。
+     主界面以后由玩家自己接，这里只留一个最小入口。 */
+  document.getElementById('mode').onclick = function () {
+    mode = (mode === 'pvp') ? 'pve' : 'pvp';
+    this.textContent = (mode === 'pve') ? '⚙ 人机' : '⚙ 双人';
+    document.getElementById('clear').onclick();
+    aiDelay = 0;
+    say(mode === 'pve'
+      ? '人机模式 · 你执红，电脑执黑 · 电脑会自动布阵，开战后按分数表选动作'
+      : '双人模式 · 红黑双方都由你操作');
   };
 
   /* 转向：原地不动、消耗一回合（惩罚）
@@ -2432,7 +2728,8 @@
       var nr = r + ch8[i][0], nc = c + ch8[i][1];
       if (!inB(nr, nc)) continue;
       var q = board[nr][nc];
-      if (q && q.s !== p.s && !terrainProtected(nr, nc) && !unremovable(q))
+      if (q && q.s !== p.s && !terrainProtected(nr, nc) && !unremovable(q) &&
+          !blockedFor(p, nr, nc))
         out.push({ r: nr, c: nc });
     }
     return out;
@@ -2534,6 +2831,26 @@
     if (!bomb || !bomb.center) { say('先点「✷ 轰炸」再选一格当 3×3 中心'); return; }
     doBomb(bomb.r, bomb.c, bomb.center);
   };
+  document.getElementById('mark').onclick = function () {
+    if (phase === 'over' || modalOpen || promoOpen || chain || anim) return;
+    if (mark) {
+      mark = null; sel = null; moves = [];
+      say('已取消标定 · 未消耗回合'); return;
+    }
+    if (phase !== 'battle') { say('开战后、选中自己的迫击炮才能标定'); return; }
+    if (!markableSelected()) {
+      var mp = sel && board[sel.r][sel.c];
+      if (mp && mp.t === 'M' && mp.cd > 0)
+        say('迫击炮装填中，还需 ' + mp.cd + ' 个己方回合才能再标定');
+      else if (mp && mp.t === 'M' && hasBlockade(mp.s))
+        say('每方同时最多 1 个封锁格，等当前封锁到期再说');
+      else say('先选中自己的⊕迫击炮（装填完毕、附近无可封锁格），再点「⊕ 标定」');
+      return;
+    }
+    mark = { r: sel.r, c: sel.c };
+    bomb = null; dismount = null; spyPlace = null; moves = [];
+    say('标定：自身 ±3（7×7）内点一格当封锁格（金圈可选）· 耗一回合 · 点别处取消');
+  };
   document.getElementById('spy').onclick = function () {
     if (phase === 'over' || modalOpen || promoOpen || chain || anim) return;
     if (spyPlace) {
@@ -2545,7 +2862,7 @@
     var sq = spySquares(turn);
     if (!sq.length) { say('对方阵营没有可布置的空格（雷区与元首九宫格除外）'); return; }
     spyPlace = { side: turn };
-    bomb = null; dismount = null; sel = null; moves = [];
+    bomb = null; dismount = null; mark = null; sel = null; moves = [];
     say('布置间谍：点金圈里的空格（对方阵营，避开雷区与元首九宫格）· 耗一回合 · 点别处取消');
   };
   document.getElementById('mCw').onclick = function () { applyTurn(1); };
@@ -2559,10 +2876,15 @@
     }
   });
 
+  /* 回合提示统一出口：把本回合刚到期的封锁追加在末尾，不被后面的 say 冲掉 */
+  function announce(s) {
+    say(s + (expireMsg ? '　｜　' + expireMsg : ''));
+  }
   function afterTurn(actor) {
     /* 喷火兵充能：在「刚行动完那一方」的回合末扣 1。
        刚喷火那一回合带 justBurned 标记不扣，于是接下来正好 3 个己方回合不能动。
        狙击手阵亡可能额外跳过一个回合，所以刚行动方由调用处显式传入。 */
+    expireMsg = '';
     var justMoved = actor || (turn === RED ? BLACK : RED);
     for (var br = 0; br < ROWS; br++) for (var bc = 0; bc < COLS; bc++) {
       var q = board[br][bc];
@@ -2580,39 +2902,373 @@
         if (q.justBombed) q.justBombed = false;
         else q.cd--;
       }
+      // 迫击炮装填：标定后 1 个己方回合不能再标定，但仍可走空格（rawMoves 不看 cd）
+      if (q && q.t === 'M' && q.s === justMoved && q.cd > 0) {
+        if (q.justMarked) q.justMarked = false;
+        else q.cd--;
+      }
+      if (q && q.rider && q.rider.t === 'M' && q.rider.s === justMoved && q.rider.cd > 0) {
+        if (q.rider.justMarked) q.rider.justMarked = false;
+        else q.rider.cd--;
+      }
+    }
+    /* 封锁格倒计时：只在归属方自己回合末扣 1。刚落地那回合带 fresh 不扣，
+       于是正好覆盖接下来 3 个己方回合（对手的 3 手进不来）。
+       倒计时与归属方都在快照里，悔棋／跳谱重放一致。 */
+    for (var bi = blockades.length - 1; bi >= 0; bi--) {
+      var bl = blockades[bi];
+      if (bl.fresh) { bl.fresh = false; continue; }
+      if (bl.side !== justMoved) continue;
+      bl.left--;
+      if (bl.left <= 0) {
+        blockades.splice(bi, 1);
+        expireMsg = '封锁 ' + coord(bl.r, bl.c) + ' 到期解除';
+      }
     }
     // 吃掉元首不算赢：还要两枚己方棋子分别进驻对方两个大本营
     var win = checkWin();
     if (win) {
       phase = 'over'; sel = null; moves = []; flash = null;
       document.getElementById('ph').textContent = '对局结束';
-      say(winReason(win));
+      announce(winReason(win));
       return;
     }
     // 无子可动 → 困毙判负（不判和棋，防止劣势方故意搓和）
     if (checkDraw()) {
       var stuck = turn, stuckWin = opponent(stuck);
       phase = 'over'; sel = null; moves = []; flash = null;
-      chain = null; dismount = null; bomb = null; spyPlace = null;
+      chain = null; dismount = null; bomb = null; spyPlace = null; mark = null;
       document.getElementById('ph').textContent = '对局结束';
-      say('困毙判负：' + (stuck === RED ? '红方' : '黑方') +
+      announce('困毙判负：' + (stuck === RED ? '红方' : '黑方') +
           '无任何合法动作（如轰炸车四邻全被堵死）→ ' +
           (stuckWin === RED ? '红方' : '黑方') + '胜！');
       return;
     }
     if (!findKing(RED) || !findKing(BLACK)) {
       flash = null;
-      say(progressText() + '　·　' + (turn === RED ? '红方' : '黑方') + '行动');
+      announce(progressText() + '　·　' + (turn === RED ? '红方' : '黑方') + '行动');
       return;
     }
-    if (inCheck(turn)) { flash = { side: turn }; say((turn === RED ? '红方' : '黑方') + '元首被将军！'); }
-    else { flash = null; say((turn === RED ? '红方' : '黑方') + '行动'); }
+    if (inCheck(turn)) { flash = { side: turn }; announce((turn === RED ? '红方' : '黑方') + '元首被将军！'); }
+    else { flash = null; announce((turn === RED ? '红方' : '黑方') + '行动'); }
   }
+  /* ==========================================================
+     人机核心：动作枚举 → 打分 → 用 onTap / 现有按钮执行
+     关键：AI 不重写任何规则，也不直接动 board / 棋谱。
+     它只是把「一手」摊平成数据，再模拟一次真实点击，
+     于是记谱、快照、动画、afterTurn、悔棋全部和双人模式一模一样。
+     ========================================================== */
+  function aiDistToBases(r, c, bases) {
+    var best = 99;
+    for (var i = 0; i < bases.length; i++)
+      for (var j = 0; j < bases[i].cs.length; j++)
+        best = Math.min(best, Math.max(Math.abs(r - bases[i].r), Math.abs(c - bases[i].cs[j])));
+    return best;
+  }
+  function aiInOpBase(r, c, side) {
+    var bs = basesOf(opponent(side));
+    for (var i = 0; i < bs.length; i++)
+      if (bs[i].r === r && bs[i].cs.indexOf(c) >= 0) return true;
+    return false;
+  }
+  /* 当前局面下，对方所有棋子能打到的格。一次算完给全部动作共用（近似，够贪心用）。
+     挡枪口会改变射线，所以这是近似而非精确推演 —— 换来的好处是手机上不卡。 */
+  function aiThreatMap(side) {
+    var map = {}, enemy = opponent(side);
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+      var q = board[r][c];
+      if (!q || q.s !== enemy) continue;
+      var ms = genMoves(r, c);
+      for (var i = 0; i < ms.length; i++) map[ms[i].r + ',' + ms[i].c] = 1;
+    }
+    return map;
+  }
+  /* 盘面静态分：守大本营、赛跑进度、元首威胁、封锁格、机动性。
+     元首一旦阵亡，大本营相关项整体乘 raceMul —— 局面价值会整个翻转。 */
+  function aiBoardScore(side) {
+    var w = AI_CFG.w, enemy = opponent(side), sc = 0;
+    var race = !findKing(RED) || !findKing(BLACK);
+    var mul = race ? w.raceMul : 1;
+    var myBases = basesOf(side), opBases = basesOf(enemy);
+    for (var bi = 0; bi < myBases.length; bi++) {
+      var bb = myBases[bi];
+      for (var k = 0; k < bb.cs.length; k++) {
+        var q0 = board[bb.r][bb.cs[k]];
+        if (q0 && q0.s === enemy) sc -= w.guardBase * mul;   // 营里有敌人，重扣
+      }
+    }
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+      var q = board[r][c];
+      if (!q) continue;
+      if (q.s === enemy) {
+        var d = aiDistToBases(r, c, myBases);
+        if (d <= 4) sc -= (5 - d) * w.guardNear * mul;        // 敌人越靠近我方营越危险
+      } else {
+        var d2 = aiDistToBases(r, c, opBases);
+        if (d2 <= 4) sc += (5 - d2) * w.baseAttack * mul;     // 我方越靠近对方营越好
+        if (aiInOpBase(r, c, side) && q.t !== 'K') sc += w.baseHold * mul;
+        if (q.t === 'I' && q.spy) sc += w.spyAlive;
+        sc += w.mobility;
+      }
+    }
+    if (findKing(side) && inCheck(side)) sc -= w.kingThreat;
+    for (var i = 0; i < blockades.length; i++)
+      sc += blockades[i].side === side ? w.blockade : -w.enemyBlockade;
+    return sc;
+  }
+  /* 落点本身的吸引力：靠近对方大本营 / 真的进营 / 轻微往中间靠 */
+  function aiLocalScore(r, c, side) {
+    var w = AI_CFG.w, d = aiDistToBases(r, c, basesOf(opponent(side)));
+    var sc = Math.max(0, 6 - d) * w.baseAttack * 0.35;
+    if (aiInOpBase(r, c, side)) sc += w.baseHold;
+    sc += (4 - Math.abs(c - 4.5)) * w.center;
+    return sc;
+  }
+  /* 封锁格值不值：卡对方进攻路线 + 靠近己方营（守大本营）+ 落在对方枪口上 */
+  function aiMarkScore(r, c, side, threat) {
+    var w = AI_CFG.w, enemy = opponent(side), sc = 0;
+    sc += Math.max(0, 6 - aiDistToBases(r, c, basesOf(side))) * w.guardNear * 1.6;
+    sc += Math.max(0, 6 - aiDistToBases(r, c, basesOf(enemy))) * w.baseAttack * 0.3;
+    if (threat[r + ',' + c]) sc += w.blockade * 0.8;         // 封住对方能打到的格
+    for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+      var q = board[r + dr] && board[r + dr][c + dc];
+      if (q && q.s === enemy) sc += aiValue(q) * 0.10;        // 贴着敌方重子封路
+    }
+    return sc;
+  }
+  /* 间谍落点值不值：埋在敌方阵营，靠近敌方重子、能堵对方射线 */
+  function aiSpyScore(r, c, side, threat) {
+    var enemy = opponent(side), sc = 0;
+    if (threat[r + ',' + c]) sc += AI_CFG.w.blockade * 1.2;
+    for (var dr = -2; dr <= 2; dr++) for (var dc = -2; dc <= 2; dc++) {
+      var q = board[r + dr] && board[r + dr][c + dc];
+      if (q && q.s === enemy) sc += aiValue(q) * 0.08;
+    }
+    return sc;
+  }
+
+  /* ---------- 全部「一手」摊平成纯数据动作 ---------- */
+  function aiActions(side) {
+    var acts = [], r, c, i, q, ms, b;
+    /* 中途状态优先：连吃、升变弹窗、转向弹窗都必须先收掉 */
+    if (chain && chain.side === side) {
+      for (i = 0; i < moves.length; i++) acts.push({ k: 'chainMove', to: moves[i] });
+      acts.push({ k: 'stopChain' });
+      return acts;
+    }
+    if (promoOpen) {
+      acts.push({ k: 'promo', kind: 'charge' }, { k: 'promo', kind: 'elite' });
+      return acts;
+    }
+    if (modalOpen) {
+      acts.push({ k: 'turnModal', dir: 1 }, { k: 'turnModal', dir: -1 });
+      return acts;
+    }
+    /* 布置间谍：开战后按钮才会亮，AI 也得会用 */
+    if (spyLeft[side] > 0) {
+      var sq = spySquares(side);
+      for (i = 0; i < sq.length; i++) acts.push({ k: 'spy', r: sq[i].r, c: sq[i].c });
+    }
+    for (r = 0; r < ROWS; r++) for (c = 0; c < COLS; c++) {
+      q = board[r][c];
+      if (!q || q.s !== side) continue;
+      /* 走子 / 吃子 / 登车 / 狙击远程射击 */
+      ms = genMoves(r, c);
+      for (i = 0; i < ms.length; i++) {
+        var k = ms[i].mount ? 'mount'
+              : (ms[i].remote && q.t === 'S') ? 'snipe' : 'move';
+        acts.push({ k: k, from: { r: r, c: c }, to: ms[i] });
+      }
+      /* 喷火（含装甲车上的喷火兵） */
+      b = burnerOf(q);
+      if (b && burnTargets(r, c, b).length) acts.push({ k: 'burn', r: r, c: c });
+      /* 轰炸：每个可选 3×3 中心都算一个动作 */
+      if (q.t === 'G' && !q.cd && !bombBlocked(r, c) && hasBombTarget(r, c)) {
+        var cs = bombCenters(r, c);
+        for (i = 0; i < cs.length; i++)
+          acts.push({ k: 'bomb', r: r, c: c, tr: cs[i].r, tc: cs[i].c });
+      }
+      /* ⊕ 标定封锁 */
+      if (q.t === 'M') {
+        var mq = markSquares(r, c, q);
+        for (i = 0; i < mq.length; i++)
+          acts.push({ k: 'mark', r: r, c: c, tr: mq[i].r, tc: mq[i].c });
+      }
+      /* 下车：每个相邻空格都算一个动作 */
+      if (q.t === 'A' && q.rider) {
+        var ds = dismountSpots(r, c);
+        for (i = 0; i < ds.length; i++)
+          acts.push({ k: 'dismount', r: r, c: c, tr: ds[i].r, tc: ds[i].c });
+      }
+      /* 转向：飞机直转；大炮 / 喷火兵弹窗选顺逆 */
+      if (q.t === 'F') acts.push({ k: 'turnF', r: r, c: c });
+      else if (q.t === 'C' || (q.t === 'B' && !q.cd)) {
+        acts.push({ k: 'turnCB', r: r, c: c, dir: 1 },
+                  { k: 'turnCB', r: r, c: c, dir: -1 });
+      }
+    }
+    return acts;
+  }
+
+  /* ---------- 单个动作的收益估算（不执行、不碰棋谱） ---------- */
+  function aiActionGain(act, side, threat) {
+    var w = AI_CFG.w, A = AI_CFG.act, sc = 0, i, q, victim, cells, b;
+    switch (act.k) {
+      case 'move': case 'snipe': case 'chainMove': case 'mount':
+        if (act.k === 'mount') { sc += A.mount; break; }
+        if (act.k === 'chainMove') { sc += A.capture * 0.5; }
+        victim = board[act.to.r][act.to.c];
+        var pc = board[act.from.r][act.from.c];
+        if (victim) {
+          /* 装甲车护盾：只炸外层，收益打折 */
+          var got = victim.rider ? aiValue(victim) * A.shield : aiValue(victim);
+          sc += got * w.capture * (act.k === 'snipe' ? A.snipe : A.capture);
+        }
+        if (act.to.crush) {
+          for (i = 0; i < act.to.crush.length; i++) {
+            var cp = board[act.to.crush[i].r][act.to.crush[i].c];
+            if (cp && cp.s !== side) sc += aiValue(cp) * w.capture * A.crush;
+          }
+        }
+        sc += aiLocalScore(act.to.r, act.to.c, side);
+        if (pc && threat[act.to.r + ',' + act.to.c])
+          sc -= aiValue(pc) * w.risk;                // 别把值钱的子往对方枪口送
+        break;
+      case 'burn':
+        b = burnerOf(board[act.r][act.c]);
+        var bt = b ? burnTargets(act.r, act.c, b) : [];
+        for (i = 0; i < bt.length; i++) {
+          q = board[bt[i].r][bt[i].c];
+          if (q && q.s !== side) sc += aiValue(q) * w.capture * 0.8;
+        }
+        sc += A.burn;
+        break;
+      case 'bomb':
+        cells = bombCells({ r: act.tr, c: act.tc });
+        for (i = 0; i < cells.length; i++) {
+          q = board[cells[i].r][cells[i].c];
+          if (!q || terrainProtected(cells[i].r, cells[i].c)) continue;
+          if (q.s === side) sc -= aiValue(q) * w.capture;     // 敌我通吃，别炸自己人
+          else sc += aiValue(q) * w.capture;
+        }
+        sc += A.bomb;
+        break;
+      case 'mark':
+        sc = aiMarkScore(act.tr, act.tc, side, threat) + A.mark;
+        break;
+      case 'spy':
+        sc = aiSpyScore(act.r, act.c, side, threat) + A.spy;
+        break;
+      case 'turnF': case 'turnCB': case 'turnModal':
+        sc = A.turn;
+        break;
+      case 'dismount': sc = A.dismount + aiLocalScore(act.tr, act.tc, side) * 0.4; break;
+      case 'stopChain': sc = A.stopChain; break;
+      case 'promo': sc = A.promo + (act.kind === 'charge' ? 4 : 0); break;
+    }
+    return sc;
+  }
+
+  /* ---------- 执行：模拟真实点击，复用全部现有流程 ---------- */
+  function aiRun(act) {
+    var d = document, needSel = ['move','snipe','mount','burn','bomb','mark','spy',
+                                 'dismount','turnF','turnCB'].indexOf(act.k) >= 0;
+    if (needSel) { sel = null; moves = []; }
+    var tap = function (r, c) { onTap({ r: r, c: c }); };
+    var click = function (id) { var e = d.getElementById(id); if (e && e.onclick) e.onclick(); };
+    aiDriving = true;
+    try {
+    switch (act.k) {
+      case 'move': case 'snipe': case 'mount':
+        tap(act.from.r, act.from.c); tap(act.to.r, act.to.c); break;
+      case 'chainMove': tap(act.to.r, act.to.c); break;
+      case 'stopChain': click('stopChain'); break;
+      case 'burn': tap(act.r, act.c); click('burn'); break;
+      case 'bomb':
+        tap(act.r, act.c); click('bomb'); tap(act.tr, act.tc); click('bombOk'); break;
+      case 'mark': tap(act.r, act.c); click('mark'); tap(act.tr, act.tc); break;
+      case 'spy': click('spy'); tap(act.r, act.c); break;
+      case 'dismount': tap(act.r, act.c); click('dismount'); tap(act.tr, act.tc); break;
+      case 'turnF': tap(act.r, act.c); click('turn'); break;
+      case 'turnCB':
+        tap(act.r, act.c); click('turn'); click(act.dir > 0 ? 'mCw' : 'mCcw'); break;
+      case 'turnModal': click(act.dir > 0 ? 'mCw' : 'mCcw'); break;
+      case 'promo': click(act.kind === 'charge' ? 'pCharge' : 'pElite'); break;
+    }
+    } finally { aiDriving = false; }
+  }
+  function aiActLabel(act) {
+    switch (act.k) {
+      case 'move': case 'snipe': case 'mount': case 'chainMove':
+        return '走子 ' + coord(act.to.r, act.to.c);
+      case 'burn': return '喷火'; case 'bomb': return '轰炸 ' + coord(act.tr, act.tc);
+      case 'mark': return '标定封锁 ' + coord(act.tr, act.tc);
+      case 'spy': return '布置间谍 ' + coord(act.r, act.c);
+      case 'dismount': return '下车'; case 'turnF': case 'turnCB': return '转向';
+      case 'promo': return '升变'; case 'stopChain': return '收手';
+      default: return act.k;
+    }
+  }
+  /* ---------- 布阵：电脑自动摆黑方 12 枚 ---------- */
+  function aiDeployScore(r, c, side, t, threat) {
+    var D = AI_CFG.deploy, sc = 0;
+    var back = side === BLACK ? r : ROWS - 1 - r;      // 离己方底线多近
+    if (t === 'K') sc += D.kingBack * (5 - Math.min(5, back)) / 5;
+    sc += Math.max(0, 5 - aiDistToBases(r, c, basesOf(side))) * D.nearBase;
+    /* 别和己方已有棋子挤成一坨 */
+    for (var dr = -1; dr <= 1; dr++) for (var dc = -1; dc <= 1; dc++) {
+      var q = board[r + dr] && board[r + dr][c + dc];
+      if (q && q.s === side) sc -= D.spread;
+    }
+    /* 元首／高价值子尽量别落在对方现成射线上 */
+    if (threat[r + ',' + c]) sc -= (t === 'K' ? 90 : aiValue({ t: t }) * 0.5);
+    return sc + (Math.random() - 0.5) * D.jitter;
+  }
+  function aiDeploy() {
+    var exp = expectDeploy();
+    if (!exp || exp.s !== AI_SIDE || phase !== 'deploy') return false;
+    var cells = [], threat = aiThreatMap(AI_SIDE);
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+      if (!ownZone(AI_SIDE, r) || board[r][c] || isMine(r, c)) continue;
+      if (exp.t === 'K' && isBaseCell(r, c)) continue;
+      if (terrainBlockedFor({ t: exp.t }, r, c)) continue;
+      cells.push({ r: r, c: c, s: aiDeployScore(r, c, AI_SIDE, exp.t, threat) });
+    }
+    if (!cells.length) return false;
+    var best = cells[0];
+    for (var i = 1; i < cells.length; i++) if (cells[i].s > best.s) best = cells[i];
+    aiLast = '电脑布阵 ' + tName(exp.t) + ' ' + coord(best.r, best.c);
+    aiDriving = true;
+    try { onTap({ r: best.r, c: best.c }); } finally { aiDriving = false; }
+    return true;
+  }
+  /* ---------- 一步：枚举 → 打分 → 执行 ---------- */
+  function aiStep() {
+    if (mode !== 'pve' || phase === 'over') return false;
+    if (phase === 'deploy') return aiDeploy();
+    if (phase !== 'battle' || turn !== AI_SIDE || anim) return false;
+    var acts = aiActions(AI_SIDE);
+    if (!acts.length) return false;
+    var threat = aiThreatMap(AI_SIDE);
+    var base = aiBoardScore(AI_SIDE);
+    var best = null, bestS = -Infinity;
+    for (var i = 0; i < acts.length; i++) {
+      var sc = base + aiActionGain(acts[i], AI_SIDE, threat) +
+               (Math.random() - 0.5) * AI_CFG.w.jitter;
+      if (sc > bestS) { bestS = sc; best = acts[i]; }
+    }
+    aiLast = '电脑 ' + aiActLabel(best);
+    aiRun(best);
+    /* 把它的选择追加到提示栏，方便看清它在想啥 */
+    if (phase !== 'over') say(tipEl.textContent + '　｜　' + aiLast);
+    return true;
+  }
+
   function loop(ts) {
     requestAnimationFrame(loop);
     /* 帧率节流：动画/特效期间上限 30fps，静止时 10fps。
        原来每帧都重画整块棋盘 + 4 次 DOM toggle，手机上必掉帧。 */
-    var busy = !!anim || burnFx.length > 0;
+    var busy = !!anim || burnFx.length > 0 || !!shell;
     var gap = busy ? FRAME_MS : IDLE_MS;
     if (lastFrame && ts - lastFrame < gap) return;
     lastFrame = ts;
@@ -2626,12 +3282,14 @@
                   !chain && !dismount && !anim;
     var canBombOk = !!bomb && !!bomb.center && !modalOpen && !promoOpen && !anim;
     var canSpy = phase === 'battle' && !anim && !modalOpen && !promoOpen &&
-                 !chain && !dismount && !bomb && spyLeft[turn] > 0 &&
+                 !chain && !dismount && !bomb && !mark && spyLeft[turn] > 0 &&
                  spySquares(turn).length > 0;
+    var canMark = !!markableSelected() && !modalOpen && !promoOpen &&
+                  !chain && !dismount && !bomb && !spyPlace;
     // 只有按钮态真的变了才碰 DOM
     var bs = { turn: canTurn, burn: canBurn, stopChain: canStop,
               dismount: canDismount, bomb: canBomb, bombOk: canBombOk,
-              spy: canSpy || !!spyPlace };
+              spy: canSpy || !!spyPlace, mark: canMark || !!mark };
     for (var bid in bs) {
       if (btnState[bid] === bs[bid]) continue;
       btnState[bid] = bs[bid];
@@ -2701,6 +3359,17 @@
           // 升变在回合结算后弹窗，让玩家自己选精锐步兵 / 冲锋兵
           if (a.needPromo && phase !== 'over') openPromo(a.key.r, a.key.c);
         }
+      }
+    }
+    /* 人机调度：动画 / 弹窗 / 连吃由 aiStep 内部处理，这里只按帧控节奏。
+       布阵阶段自动摆黑方 12 枚；战斗阶段轮到黑方才出手。 */
+    if (mode === 'pve' && phase !== 'over' && !anim &&
+        ((phase === 'deploy' && expectDeploy() && expectDeploy().s === AI_SIDE) ||
+         (phase === 'battle' && turn === AI_SIDE))) {
+      if (aiDelay > 0) aiDelay--;
+      else {
+        var did = aiStep();
+        aiDelay = did ? AI_DELAY : AI_DELAY * 3;
       }
     }
     draw();
